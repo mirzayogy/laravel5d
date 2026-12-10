@@ -1,0 +1,36 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Profile;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Profile>
+ */
+class ProfileFactory extends Factory
+{
+    public function definition(): array
+    {
+        return [
+            'user_id' => User::factory()->state(['role' => 'tenant']),
+            'gender' => fake()->randomElement(['male', 'female']),
+            'phone' => fake()->numerify('08##########'),
+            'address' => fake()->address(),
+            'occupation' => fake()->randomElement(['Mahasiswa', 'Karyawan', 'Wiraswasta']),
+            'emergency_contact' => fake()->numerify('08##########'),
+            'avatar' => null,
+        ];
+    }
+
+    public function male(): static
+    {
+        return $this->state(['gender' => 'male']);
+    }
+
+    public function female(): static
+    {
+        return $this->state(['gender' => 'female']);
+    }
+}
