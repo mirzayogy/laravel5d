@@ -1,23 +1,22 @@
 <?php
 
-use App\Http\Controllers\PeriodeController;
-use App\Http\Controllers\ProdiController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\FacilityController;
+use App\Http\Controllers\MaintenanceRequestController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\RoomController;
+use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+// P03: halaman daftar dan detail (baca saja). CRUD ditambahkan pada P04.
 
+Route::redirect('/', '/properties');
 
-Route::get('/', function () {
-    return view('dashboard');
-});
-Route::view('/dashboard', 'dashboard')->name('dashboard');
-Route::view('/tables', 'tables')->name('tables');
-Route::view('/edit', 'edit')->name('edit');
-
-Route::resource('periode', PeriodeController::class);
-Route::get('/laporan/periode', [PeriodeController::class, 'cetak'])->name('laporan.periode');
-
-Route::resource('prodi', ProdiController::class)->except('show');
-Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
+Route::resource('properties', PropertyController::class)->only(['index', 'show']);
+Route::resource('rooms', RoomController::class)->only(['index', 'show']);
+Route::resource('facilities', FacilityController::class)->only(['index', 'show']);
+Route::resource('tenants', TenantController::class)->only(['index', 'show']);
+Route::resource('bookings', BookingController::class)->only(['index', 'show']);
+Route::resource('payments', PaymentController::class)->only(['index', 'show']);
+Route::resource('maintenance-requests', MaintenanceRequestController::class)->only(['index', 'show']);
