@@ -4,7 +4,7 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Starter Page</title>
+    <title>NailArt & Lash | Starter Page</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -55,7 +55,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Starter Page" />
+    <meta name="title" content="NailArt & Lash | Starter Page" />
     <meta name="author" content="ColorlibHQ" />
     <meta name="description"
         content="AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind." />
@@ -178,16 +178,16 @@
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                             <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}"
-                                class="user-image rounded-circle shadow" alt="Alexander Pierce" />
-                            <span class="d-none d-md-inline">Alexander Pierce</span>
+                                class="user-image rounded-circle shadow" alt="Nadiya Syafa" />
+                            <span class="d-none d-md-inline">Nadiya Syafa</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <!--begin::User Image-->
                             <li class="user-header text-bg-primary">
                                 <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}"
-                                    class="rounded-circle shadow" alt="Alexander Pierce" />
+                                    class="rounded-circle shadow" alt="Nadiya Syafa" />
                                 <p>
-                                    Alexander Pierce - Web Developer
+                                    Nadiya Syafa - Web Developer
                                     <small>Member since Nov. 2023</small>
                                 </p>
                             </li>
@@ -235,7 +235,7 @@
                         class="brand-image opacity-75 shadow" />
                     <!--end::Brand Image-->
                     <!--begin::Brand Text-->
-                    <span class="brand-text fw-light">AdminLTE 4</span>
+                    <span class="brand-text fw-light">NailArt & Lash</span>
                     <!--end::Brand Text-->
                 </a>
                 <!--end::Brand Link-->

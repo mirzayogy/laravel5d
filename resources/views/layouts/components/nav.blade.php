@@ -75,16 +75,16 @@
             <li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                     <img src="./dist/assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
-                        alt="Alexander Pierce" />
-                    <span class="d-none d-md-inline">Alexander Pierce</span>
+                        alt="Nadiya Syafa" />
+                    <span class="d-none d-md-inline">Nadiya Syafa</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                     <!--begin::User Image-->
                     <li class="user-header text-bg-primary">
                         <img src="./dist/assets/img/user2-160x160.jpg" class="rounded-circle shadow"
-                            alt="Alexander Pierce" />
+                            alt="Nadiya Syafa" />
                         <p>
-                            Alexander Pierce - Web Developer
+                            Nadiya Syafa - Web Developer
                             <small>Member since Nov. 2023</small>
                         </p>
                     </li>
