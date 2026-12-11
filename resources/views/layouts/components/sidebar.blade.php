@@ -31,6 +31,12 @@
                         <p>Layanan</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ url('/beauticians') }}" class="nav-link {{ request()->is('beauticians*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-person-hearts"></i>
+                        <p>Beautician</p>
+                    </a>
+                </li>
 
 
             </ul>
