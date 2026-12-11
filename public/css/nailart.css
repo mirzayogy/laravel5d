@@ -205,3 +205,22 @@ html[data-bs-theme="dark"] .user-menu .user-footer .btn { background: #3A2A4D; c
 .badge-inactive { background: #FFD9E0; color: #A63D58; }
 html[data-bs-theme="dark"] .badge-active { background: #254A3E; color: #BFEBD8; }
 html[data-bs-theme="dark"] .badge-inactive { background: #55303C; color: #FFC7D3; }
+
+/* --- label status booking --- */
+.badge-pending   { background: #FFE5D4; color: #8A5A1F; }
+.badge-confirmed { background: #E4D9FF; color: #4F3A8A; }
+.badge-completed { background: #D4F5E9; color: #2F6B54; }
+.badge-canceled  { background: #FFD9E0; color: #A63D58; }
+html[data-bs-theme="dark"] .badge-pending   { background: #6B5530; color: #FFE3B8; }
+html[data-bs-theme="dark"] .badge-confirmed { background: #4A3A7A; color: #E4D9FF; }
+html[data-bs-theme="dark"] .badge-completed { background: #254A3E; color: #BFEBD8; }
+html[data-bs-theme="dark"] .badge-canceled  { background: #55303C; color: #FFC7D3; }
+
+/* --- pilihan layanan --- */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
+.service-option { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem 1rem; border: 1px solid #FFD6E8; border-radius: 16px; cursor: pointer; background: #fff; transition: background .15s; }
+.service-option:hover { background: #FFF1F7; }
+.service-option input { margin-top: .3rem; accent-color: #F7A8C8; }
+html[data-bs-theme="dark"] .service-option { background: #231D30; border-color: #4A3A5E; }
+html[data-bs-theme="dark"] .service-option:hover { background: #2F2740; }
+.table-responsive { border-radius: 0 0 18px 18px; }

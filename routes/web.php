@@ -32,3 +32,5 @@ Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.p
 Route::resource('categories', CategoryController::class)->except('show');
 Route::resource('services', ServiceController::class)->except('show');
 Route::resource('beauticians', \App\Http\Controllers\BeauticianController::class)->except('show');
+
+Route::resource('bookings', \App\Http\Controllers\BookingController::class)->except('show');
