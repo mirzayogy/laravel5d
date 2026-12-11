@@ -53,3 +53,148 @@ body, .app-wrapper, .app-main { background: var(--na-cream) !important; color: v
 
 .table thead th { background: var(--na-lavender); color: var(--na-text); border: none; }
 .form-control, .form-select { border-radius: 12px; border: 1px solid var(--na-pink); }
+/* --- perbaikan navbar dan menu profil --- */
+[data-bs-theme="dark"] {
+  --bs-body-color: #5B4B63;
+  --bs-body-bg: #FFF8F3;
+  --bs-emphasis-color: #5B4B63;
+  --bs-secondary-color: #8A7893;
+  --bs-border-color: #FFD6E8;
+}
+.app-header .nav-link,
+.app-header .nav-link span,
+.app-header .nav-link i { color: var(--na-text) !important; }
+
+.user-menu .dropdown-menu { border: none; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(201,182,242,.35); }
+.user-menu .user-header { background: linear-gradient(135deg, #F7A8C8, #C9B6F2) !important; }
+.user-menu .user-footer { background: #fff !important; }
+.user-menu .user-footer .btn { border: 1px solid #F7A8C8; color: #5B4B63; background: #fff; }
+.user-menu .user-body a { color: #D9669B; }
+
+/* --- font --- */
+:root, [data-bs-theme] { --bs-body-font-family: 'Poppins', sans-serif; }
+body, .app-wrapper, .nav-link, .btn, .form-control, .form-select, .table { font-family: 'Poppins', sans-serif !important; }
+h1, h2, h3, h4, .brand-text, .hero-title { font-family: 'Playfair Display', serif !important; }
+
+/* --- dashboard --- */
+.hero {
+  background: linear-gradient(135deg, #FFD6E8 0%, #E4D9FF 60%, #D4F5E9 100%);
+  border-radius: 28px; padding: 2.5rem; position: relative; overflow: hidden; margin-bottom: 1.5rem;
+}
+.hero::after {
+  content: ""; position: absolute; right: -60px; top: -60px;
+  width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.45);
+}
+.hero-title { font-size: 2.3rem; font-weight: 700; color: #5B4B63; margin-bottom: .5rem; }
+.hero p { color: #7A6884; max-width: 520px; margin-bottom: 1.2rem; }
+.hero .btn-light { background: #fff; color: #D9669B; font-weight: 500; padding: .55rem 1.3rem; }
+
+.stat-card {
+  background: #fff; border-radius: 22px; padding: 1.4rem; display: flex; align-items: center; gap: 1rem;
+  box-shadow: 0 8px 22px rgba(201,182,242,.25); transition: transform .2s; height: 100%;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 1.5rem; color: #5B4B63; }
+.stat-number { font-size: 1.9rem; font-weight: 600; line-height: 1; color: #5B4B63; }
+.stat-label { color: #8A7893; font-size: .88rem; }
+
+.quick-card {
+  background: #fff; border-radius: 22px; padding: 1.6rem; box-shadow: 0 8px 22px rgba(201,182,242,.25);
+  display: flex; justify-content: space-between; align-items: center; height: 100%;
+}
+.quick-card h5 { margin: 0 0 .25rem; color: #5B4B63; }
+.quick-card p { margin: 0; color: #8A7893; font-size: .9rem; }
+
+/* --- perbaikan tombol dan kartu --- */
+.card-header::after { display: none !important; }
+.card-header { display: flex !important; align-items: center; justify-content: space-between; }
+.card-header .card-title { float: none; margin: 0; }
+
+.btn { font-weight: 500; padding: .4rem 1rem; }
+.btn-primary   { background: #F7A8C8; color: #5B4B63; }
+.btn-primary:hover { background: #F28DB7; color: #5B4B63; }
+.btn-warning   { background: #FFE3B8; color: #8A5A1F; }
+.btn-warning:hover { background: #FFD494; color: #8A5A1F; }
+.btn-danger    { background: #FFC7D3; color: #A63D58; }
+.btn-danger:hover { background: #FFB0C2; color: #A63D58; }
+.btn-secondary { background: #E4D9FF; color: #5B4B63; }
+.btn-secondary:hover { background: #D6C7FA; color: #5B4B63; }
+.btn-sm { padding: .25rem .8rem; }
+
+.form-control:focus, .form-select:focus {
+  border-color: #F7A8C8 !important;
+  box-shadow: 0 0 0 .25rem rgba(247,168,200,.35) !important;
+  background: #fff;
+}
+.alert { border: none; border-radius: 16px; }
+.alert-success { background: #D4F5E9; color: #2F6B54; }
+.alert-danger  { background: #FFD9E0; color: #A63D58; }
+
+/* ===== MODE DARK (plum pastel) ===== */
+html[data-bs-theme="dark"] {
+  --bs-body-color: #F3E8F7;
+  --bs-body-bg: #1F1A2B;
+  --bs-emphasis-color: #FFFFFF;
+  --bs-secondary-color: #CBB9D6;
+  --bs-border-color: #4A3A5E;
+  --bs-link-color: #F7A8C8;
+}
+html[data-bs-theme="dark"] body,
+html[data-bs-theme="dark"] .app-wrapper,
+html[data-bs-theme="dark"] .app-main { background: #1F1A2B !important; color: #F3E8F7; }
+
+html[data-bs-theme="dark"] .app-sidebar { background: linear-gradient(180deg, #3A2A4D 0%, #2A2338 100%) !important; }
+html[data-bs-theme="dark"] .app-sidebar .brand-text,
+html[data-bs-theme="dark"] .app-sidebar .nav-link,
+html[data-bs-theme="dark"] .app-sidebar .nav-header,
+html[data-bs-theme="dark"] .app-sidebar .nav-icon { color: #F3E8F7 !important; }
+html[data-bs-theme="dark"] .app-sidebar .nav-link:hover { background: rgba(247,168,200,.15) !important; }
+html[data-bs-theme="dark"] .app-sidebar .nav-link.active { background: #F7A8C8 !important; box-shadow: none; }
+html[data-bs-theme="dark"] .app-sidebar .nav-link.active,
+html[data-bs-theme="dark"] .app-sidebar .nav-link.active .nav-icon,
+html[data-bs-theme="dark"] .app-sidebar .nav-link.active p { color: #3A2A4D !important; }
+
+html[data-bs-theme="dark"] .app-header { background: #2A2338 !important; border-bottom: 2px solid #4A3A5E; }
+html[data-bs-theme="dark"] .app-header .nav-link,
+html[data-bs-theme="dark"] .app-header .nav-link span,
+html[data-bs-theme="dark"] .app-header .nav-link i { color: #F3E8F7 !important; }
+
+html[data-bs-theme="dark"] .card,
+html[data-bs-theme="dark"] .info-box,
+html[data-bs-theme="dark"] .small-box,
+html[data-bs-theme="dark"] .stat-card,
+html[data-bs-theme="dark"] .quick-card { background: #2A2338 !important; color: #F3E8F7; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; }
+html[data-bs-theme="dark"] .card-header { background: #3A2A4D !important; color: #FFE3F0; }
+
+html[data-bs-theme="dark"] .hero { background: linear-gradient(135deg, #5A3A63 0%, #3E3A68 60%, #2F5A55 100%); }
+html[data-bs-theme="dark"] .hero::after { background: rgba(255,255,255,.08); }
+html[data-bs-theme="dark"] .hero-title { color: #FFE3F0; }
+html[data-bs-theme="dark"] .hero p { color: #E3D3EC; }
+html[data-bs-theme="dark"] .hero .btn-light { background: #F7A8C8; color: #3A2A4D; }
+html[data-bs-theme="dark"] .stat-number,
+html[data-bs-theme="dark"] .quick-card h5 { color: #FFFFFF; }
+html[data-bs-theme="dark"] .stat-label,
+html[data-bs-theme="dark"] .quick-card p { color: #CBB9D6; }
+
+html[data-bs-theme="dark"] .table { --bs-table-color: #F3E8F7; --bs-table-bg: transparent; --bs-table-striped-bg: #2F2740; --bs-table-striped-color: #F3E8F7; --bs-table-border-color: #3E3250; }
+html[data-bs-theme="dark"] .table > :not(caption) > * > * { color: #F3E8F7; border-color: #3E3250; }
+html[data-bs-theme="dark"] .table thead th { background: #3E3250; color: #FFE3F0; }
+
+html[data-bs-theme="dark"] .form-control,
+html[data-bs-theme="dark"] .form-select { background: #231D30; color: #F3E8F7; border-color: #4A3A5E; }
+html[data-bs-theme="dark"] .form-control::placeholder { color: #9C8AA8; }
+html[data-bs-theme="dark"] .form-control:focus,
+html[data-bs-theme="dark"] .form-select:focus { background: #231D30; }
+
+html[data-bs-theme="dark"] .btn-secondary { background: #4A3A5E; color: #F3E8F7; }
+html[data-bs-theme="dark"] .btn-warning { background: #6B5530; color: #FFE3B8; }
+html[data-bs-theme="dark"] .btn-danger { background: #6B3345; color: #FFC7D3; }
+html[data-bs-theme="dark"] .alert-success { background: #254A3E; color: #BFEBD8; }
+html[data-bs-theme="dark"] .alert-danger { background: #55303C; color: #FFC7D3; }
+
+html[data-bs-theme="dark"] .dropdown-menu { background: #2A2338; color: #F3E8F7; }
+html[data-bs-theme="dark"] .dropdown-item { color: #F3E8F7; }
+html[data-bs-theme="dark"] .dropdown-item:hover { background: #3A2A4D; }
+html[data-bs-theme="dark"] .user-menu .user-header { background: linear-gradient(135deg, #5A3A63, #3E3A68) !important; }
+html[data-bs-theme="dark"] .user-menu .user-footer { background: #2A2338 !important; }
+html[data-bs-theme="dark"] .user-menu .user-footer .btn { background: #3A2A4D; color: #F3E8F7; border-color: #F7A8C8; }

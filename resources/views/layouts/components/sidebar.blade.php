@@ -32,7 +32,6 @@
                     </a>
                 </li>
 
-                <li class="nav-header">TRANSAKSI</li>
 
             </ul>
         </nav>
