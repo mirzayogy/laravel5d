@@ -1,108 +1,51 @@
-<!--begin::Sidebar-->
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-    <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
-        <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
-            <!--begin::Brand Image-->
-            <img src="./dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
-            <!--end::Brand Image-->
-            <!--begin::Brand Text-->
-            <span class="brand-text fw-light">AdminLTE 4</span>
-            <!--end::Brand Text-->
+        <a href="{{ url('/dashboard') }}" class="brand-link">
+            <img src="{{ asset('dist/assets/img/AdminLTELogo.png') }}" alt="Logo" class="brand-image opacity-75 shadow" />
+            <span class="brand-text fw-light">NailArt & Lash</span>
         </a>
-        <!--end::Brand Link-->
     </div>
-    <!--end::Sidebar Brand-->
-    <!--begin::Sidebar Wrapper-->
+
     <div class="sidebar-wrapper">
-        <nav class="mt-2" aria-label="Main navigation">
-            <!--begin::Sidebar Menu-->
-            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
+        <nav class="mt-2">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+
                 <li class="nav-item">
-                    <a href="/" class="nav-link active">
-                        <i class="nav-icon bi bi-speedometer"></i>
+                    <a href="{{ url('/dashboard') }}" class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-speedometer2"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
+
+                <li class="nav-header">DATA MASTER</li>
+
                 <li class="nav-item">
-                    <a href="{{ route('tables') }}" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-text"></i>
-                        <p>
-                            Tables
-                        </p>
+                    <a href="{{ url('/categories') }}" class="nav-link {{ request()->is('categories*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-tags"></i>
+                        <p>Kategori</p>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-table"></i>
-                        <p>
-                            DataTables
-                        </p>
+                    <a href="{{ url('/services') }}" class="nav-link {{ request()->is('services*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-stars"></i>
+                        <p>Layanan</p>
                     </a>
                 </li>
-                <li class="nav-item {{ request()->routeIs('prodi.*', 'periode.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('prodi.*', 'periode.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-box-seam-fill"></i>
-                        <p>
-                            Data Master
-                            <span class="nav-badge badge text-bg-secondary me-3">12</span>
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
+                <li class="nav-item">
+                    <a href="{{ url('/beauticians') }}" class="nav-link {{ request()->is('beauticians*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-person-hearts"></i>
+                        <p>Beautician</p>
                     </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="{{ route('periode.index') }}" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Periode</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('prodi.index') }}" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Program Studi</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Master 1</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Master 2</p>
-                            </a>
-                        </li>
-                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url('/bookings') }}" class="nav-link {{ request()->is('bookings*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-calendar-check"></i>
+                        <p>Booking</p>
+                    </a>
                 </li>
 
 
-                <li class="nav-header">LAPORAN</li>
-                <li class="nav-item">
-                    <a href="{{ route('laporan.periode') }}" target="_blank" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Laporan Periode</p>
-                    </a>
-                    <a href="{{ route('laporan.prodi') }}" target="_blank" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Laporan Prodi</p>
-                    </a>
-                </li>
             </ul>
-            <!--end::Sidebar Menu-->
-
-            <!-- Docs CTA (bottom of sidebar) -->
-            <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
-                <a href="./docs/introduction.html"
-                    class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-book" aria-hidden="true"></i>
-                    View documentation
-                </a>
-            </div>
         </nav>
     </div>
-    <!--end::Sidebar Wrapper-->
 </aside>
-<!--end::Sidebar-->
