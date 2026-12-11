@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             PeriodeSeeder::class,
             ProdiSeeder::class,
             CategorySeeder::class,
+            DemoSeeder::class,
         ]);
     }
 }
