@@ -1,14 +1,25 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Beautician;
+use App\Models\Booking;
+use App\Models\Category;
+use App\Models\Service;
 
-Route::get('/', function () {
-    return view('home');
-});
+Route::redirect('/', '/dashboard');
+Route::view('/home', 'home')->name('home');
 
-Route::view('/dashboard', 'dashboard')->name('dashboard');
+Route::get('/dashboard', function () {
+    return view('dashboard', [
+        'totalBooking'    => Booking::count(),
+        'totalService'    => Service::count(),
+        'totalBeautician' => Beautician::count(),
+        'totalCategory'   => Category::count(),
+    ]);
+})->name('dashboard');
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');
 
@@ -17,3 +28,4 @@ Route::get('/laporan/periode', [PeriodeController::class, 'cetak'])->name('lapor
 
 Route::resource('prodi', ProdiController::class)->except('show');
 Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
+Route::resource('categories', CategoryController::class)->except('show');

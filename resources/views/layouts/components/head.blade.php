@@ -90,3 +90,4 @@
     <!--end::Required Plugin(AdminLTE)-->
 </head>
 <!--end::Head-->
+<link rel="stylesheet" href="{{ asset('css/nailart.css') }}">
