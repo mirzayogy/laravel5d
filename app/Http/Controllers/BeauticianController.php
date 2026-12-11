@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Beautician;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class BeauticianController extends Controller
 {
@@ -13,6 +14,7 @@ class BeauticianController extends Controller
             'name'      => 'required|string|max:100',
             'specialty' => 'nullable|string|max:150',
             'status'    => 'required|in:active,inactive',
+            'photo'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 
@@ -29,7 +31,13 @@ class BeauticianController extends Controller
 
     public function store(Request $request)
     {
-        Beautician::create($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('beauticians', 'public');
+        }
+
+        Beautician::create($data);
 
         return redirect()->route('beauticians.index')
             ->with('success', 'Beautician berhasil ditambahkan');
@@ -42,7 +50,18 @@ class BeauticianController extends Controller
 
     public function update(Request $request, Beautician $beautician)
     {
-        $beautician->update($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+
+        if ($request->hasFile('photo')) {
+            if ($beautician->photo) {
+                Storage::disk('public')->delete($beautician->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('beauticians', 'public');
+        } else {
+            unset($data['photo']);
+        }
+
+        $beautician->update($data);
 
         return redirect()->route('beauticians.index')
             ->with('success', 'Beautician berhasil diubah');
@@ -55,6 +74,10 @@ class BeauticianController extends Controller
         } catch (\Illuminate\Database\QueryException $e) {
             return redirect()->route('beauticians.index')
                 ->with('error', 'Beautician tidak bisa dihapus karena sudah punya booking');
+        }
+
+        if ($beautician->photo) {
+            Storage::disk('public')->delete($beautician->photo);
         }
 
         return redirect()->route('beauticians.index')

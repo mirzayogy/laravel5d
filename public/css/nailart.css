@@ -224,3 +224,9 @@ html[data-bs-theme="dark"] .badge-canceled  { background: #55303C; color: #FFC7D
 html[data-bs-theme="dark"] .service-option { background: #231D30; border-color: #4A3A5E; }
 html[data-bs-theme="dark"] .service-option:hover { background: #2F2740; }
 .table-responsive { border-radius: 0 0 18px 18px; }
+
+/* --- foto kecil --- */
+.thumb { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: inline-grid; place-items: center; }
+.thumb-lg { width: 96px; height: 96px; border-radius: 20px; }
+.thumb-empty { background: #FFD6E8; color: #5B4B63; font-weight: 600; }
+html[data-bs-theme="dark"] .thumb-empty { background: #4A3A5E; color: #FFE3F0; }

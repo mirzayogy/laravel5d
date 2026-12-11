@@ -23,13 +23,24 @@
     <div class="card">
       <div class="card-header"><h3 class="card-title mb-0">Form Layanan</h3></div>
 
-      <form action="{{ $service->exists ? route('services.update', $service) : route('services.store') }}" method="POST">
+      <form action="{{ $service->exists ? route('services.update', $service) : route('services.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @if ($service->exists)
           @method('PUT')
         @endif
 
         <div class="card-body">
+
+          <div class="mb-3">
+            <label for="photo" class="form-label">Foto (opsional, maks 2 MB)</label>
+            @if ($service->photo)
+              <div class="mb-2"><img src="{{ asset('storage/' . $service->photo) }}" alt="Foto" class="thumb thumb-lg"></div>
+            @endif
+            <input type="file" name="photo" id="photo" accept="image/*" class="form-control @error('photo') is-invalid @enderror">
+            @error('photo')
+              <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+          </div>
 
           <div class="mb-3">
             <label for="category_id" class="form-label">Kategori</label>

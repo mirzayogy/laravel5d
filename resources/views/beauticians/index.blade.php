@@ -36,7 +36,7 @@
           <thead>
             <tr>
               <th style="width:60px">No</th>
-              <th>Nama</th>
+              <th style="width:80px">Foto</th><th>Nama</th>
               <th>Spesialisasi</th>
               <th>Status</th>
               <th style="width:180px">Aksi</th>
@@ -46,7 +46,7 @@
             @forelse ($beauticians as $beautician)
               <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $beautician->name }}</td>
+                <td>@if ($beautician->photo)<img src="{{ asset('storage/' . $beautician->photo) }}" alt="" class="thumb">@else<span class="thumb thumb-empty">{{ strtoupper(substr($beautician->name, 0, 1)) }}</span>@endif</td><td>{{ $beautician->name }}</td>
                 <td>{{ $beautician->specialty ?: '-' }}</td>
                 <td>
                   @if ($beautician->status === 'active')
@@ -65,7 +65,7 @@
                 </td>
               </tr>
             @empty
-              <tr><td colspan="5" class="text-center text-muted py-4">Belum ada beautician.</td></tr>
+              <tr><td colspan="6" class="text-center text-muted py-4">Belum ada beautician.</td></tr>
             @endforelse
           </tbody>
         </table>

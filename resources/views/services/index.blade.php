@@ -36,7 +36,7 @@
           <thead>
             <tr>
               <th style="width:60px">No</th>
-              <th>Nama</th>
+              <th style="width:80px">Foto</th><th>Nama</th>
               <th>Kategori</th>
               <th>Harga</th>
               <th>Durasi</th>
@@ -47,7 +47,7 @@
             @forelse ($services as $service)
               <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $service->name }}</td>
+                <td>@if ($service->photo)<img src="{{ asset('storage/' . $service->photo) }}" alt="" class="thumb">@else<span class="thumb thumb-empty">{{ strtoupper(substr($service->name, 0, 1)) }}</span>@endif</td><td>{{ $service->name }}</td>
                 <td>{{ $service->category->name ?? '-' }}</td>
                 <td>Rp {{ number_format($service->price, 0, ',', '.') }}</td>
                 <td>{{ $service->duration_minutes }} menit</td>
@@ -61,7 +61,7 @@
                 </td>
               </tr>
             @empty
-              <tr><td colspan="6" class="text-center text-muted py-4">Belum ada layanan.</td></tr>
+              <tr><td colspan="7" class="text-center text-muted py-4">Belum ada layanan.</td></tr>
             @endforelse
           </tbody>
         </table>
