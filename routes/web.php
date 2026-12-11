@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
+use App\Http\Controllers\ServiceController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Beautician;
 use App\Models\Booking;
@@ -29,3 +30,4 @@ Route::get('/laporan/periode', [PeriodeController::class, 'cetak'])->name('lapor
 Route::resource('prodi', ProdiController::class)->except('show');
 Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
 Route::resource('categories', CategoryController::class)->except('show');
+Route::resource('services', ServiceController::class)->except('show');
