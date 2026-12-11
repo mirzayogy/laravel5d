@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(PeriodeSeeder::class);
         $this->call(ProdiSeeder::class);
+        $this->call(KostAreaSeeder::class);
     }
 }
