@@ -581,9 +581,9 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
 .wcard::before { width: 340px; height: 340px; right: -170px; bottom: -220px; }
 .wcard::after  { width: 260px; height: 260px; right: -60px; bottom: -200px; background: rgba(255, 255, 255, .06); }
 .wcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.wcard-name { font-size: 22px; font-weight: 800; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wcard-name { min-width: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wcard-type {
-    flex-shrink: 0; padding: 3px 10px; border-radius: 999px;
+    flex-shrink: 0; margin-left: auto; padding: 3px 10px; border-radius: 999px;
     background: rgba(255, 255, 255, .18); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
 }
 .wcard-balance { font-size: 28px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -595,7 +595,12 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
 .wstack .wcard:not(:last-child) .wcard-balance,
 .wstack .wcard:not(:last-child) .wcard-foot { visibility: hidden; }
 .wstack .wcard:hover, .wstack .wcard:focus-visible { transform: translateY(-8px); }
-.wstack .wcard:not(:last-child):hover .wcard-balance { visibility: visible; }
+.wcard-peek { display: none; }
+.wstack .wcard:not(:last-child) .wcard-peek {
+    display: block; flex-shrink: 0; margin: 4px 0 0 auto;
+    font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.wstack .wcard:not(:last-child) .wcard-peek + .wcard-type { margin-left: 0; }
 
 /* Halaman tanpa navigasi: form tampil sebagai panel dari bawah */
 .is-sheet { background: rgba(15, 23, 42, .45); }
