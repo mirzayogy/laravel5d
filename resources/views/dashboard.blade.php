@@ -21,6 +21,40 @@
     </div>
 </header>
 
+@php
+    $user = auth()->user();
+    $steps = [
+        ['done' => $totalAccounts > 0, 'title' => 'Tambah kartu pertama', 'sub' => 'Uang tunai, rekening bank, atau e-wallet beserta saldonya', 'url' => route('accounts.create')],
+        ['done' => $totalTransactions > 0, 'title' => 'Catat transaksi pertama', 'sub' => 'Misalnya makan siang hari ini', 'url' => route('transactions.create')],
+        ['done' => $user->hasVerifiedEmail(), 'title' => $user->email ? 'Verifikasi email' : 'Tambahkan email', 'sub' => 'Supaya PIN bisa dipulihkan jika lupa', 'url' => route('profile')],
+    ];
+    // Panduan tampil sampai kartu & transaksi pertama ada
+    $onboarding = ! ($steps[0]['done'] && $steps[1]['done']);
+@endphp
+
+@if ($onboarding)
+    <section class="panel onboarding" aria-labelledby="onboarding-title">
+        <h2 id="onboarding-title" class="section-title">Mulai pakai Sakuria</h2>
+        <p class="list-sub">{{ collect($steps)->where('done', true)->count() }} dari {{ count($steps) }} langkah selesai</p>
+        <ol class="list">
+            @foreach ($steps as $i => $step)
+                <li>
+                    <a href="{{ $step['url'] }}" class="list-item {{ $step['done'] ? 'is-done' : '' }}">
+                        <span class="cat-icon {{ $step['done'] ? 'income' : '' }}" aria-hidden="true">
+                            @if ($step['done']) <x-icon name="check" size="18" /> @else {{ $i + 1 }} @endif
+                        </span>
+                        <span class="list-body">
+                            <span class="list-title">{{ $step['title'] }}@if ($step['done'])<span class="sr-only"> (selesai)</span>@endif</span>
+                            <span class="list-sub">{{ $step['sub'] }}</span>
+                        </span>
+                        <x-icon name="chevron-right" size="18" />
+                    </a>
+                </li>
+            @endforeach
+        </ol>
+    </section>
+@endif
+
 <section class="panel summary" aria-label="Ringkasan saldo">
     <div class="summary-label">Total Saldo</div>
     <div class="summary-value money">{{ $rp($totalBalance) }}</div>
@@ -38,7 +72,7 @@
     <a href="{{ route('reports.index') }}" class="pill"><x-icon name="bar-chart" size="18" /> Laporan</a>
 </nav>
 
-@unless (auth()->user()->hasVerifiedEmail())
+@unless ($onboarding || auth()->user()->hasVerifiedEmail())
     <a href="{{ route('profile') }}" class="panel budget-alert is-warn">
         <x-icon name="alert-circle" size="20" />
         <span class="list-body">

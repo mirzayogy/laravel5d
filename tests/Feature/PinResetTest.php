@@ -68,7 +68,7 @@ class PinResetTest extends TestCase
         ]);
         $user = User::where('email', 'sari@example.com')->firstOrFail();
         Notification::assertSentTo($user, VerifyEmail::class, fn ($n) => $n->toMail($user)->subject === 'Verifikasi email Sakuria');
-        $this->get(route('dashboard'))->assertSee('Verifikasi emailmu');
+        $this->get(route('dashboard'))->assertSee('Verifikasi email');
 
         $url = URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
         $this->get($url)->assertRedirect(route('profile'));

@@ -27,6 +27,24 @@ class ExampleTest extends TestCase
             ->get('/')->assertRedirect(route('dashboard'));
     }
 
+    public function test_new_user_onboarding_until_first_card_and_transaction(): void
+    {
+        $user = $this->userWithCategories();
+        $this->actingAs($user);
+
+        $this->get(route('dashboard'))->assertSee('Mulai pakai Sakuria')->assertSee('0 dari 3 langkah selesai')
+            ->assertDontSee('Verifikasi emailmu'); // tidak dobel dengan langkah email
+
+        $account = \App\Models\Account::create(['name' => 'Dompet', 'type' => 'cash', 'balance' => 0]);
+        $this->get(route('dashboard'))->assertSee('1 dari 3 langkah selesai');
+
+        \App\Models\Transaction::create([
+            'account_id' => $account->id, 'category_id' => Category::where('type', 'expense')->value('id'),
+            'type' => 'expense', 'amount' => 10, 'transaction_date' => now()->toDateString(),
+        ]);
+        $this->get(route('dashboard'))->assertDontSee('Mulai pakai Sakuria')->assertSee('Tambahkan email');
+    }
+
     public function test_guest_sees_landing_page_with_pwa_manifest(): void
     {
         $this->get('/')->assertOk()
