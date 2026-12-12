@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1D4ED8">
+    <title>@yield('title', 'UangKu')</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    {{-- Terapkan tema tersimpan sedini mungkin (mengurangi kedip) --}}
+    <script>
+        try {
+            var t = localStorage.getItem('uangku-theme');
+            if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+</head>
+<body>
+<div class="phone">
+    {{-- Beranda punya header sendiri; halaman lain pakai bar atas, tombol kembali hanya di sub-halaman --}}
+    @unless (request()->routeIs('dashboard'))
+        <header class="app-bar">
+            @hasSection('back')
+                <a href="@yield('back')" class="icon-btn" aria-label="Kembali"><x-icon name="arrow-left" /></a>
+            @endif
+            <h1 class="app-bar-title">@yield('title')</h1>
+        </header>
+    @endunless
+
+    <main class="app-main">
+        @if (session('success'))
+            <div class="alert alert-success" role="status">
+                <x-icon name="check-circle" size="20" />
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-error" role="alert">
+                <x-icon name="alert-circle" size="20" />
+                <span>{{ session('error') }}</span>
+            </div>
+        @endif
+
+        @yield('content')
+    </main>
+
+    @php
+        $tabs = [
+            ['dashboard', 'dashboard', 'home', 'Beranda'],
+            ['transactions.index', 'transactions.index', 'list', 'Riwayat'],
+            null, // tombol tambah di tengah
+            ['accounts.index', 'accounts.*', 'wallet', 'Akun'],
+            ['profile', 'profile', 'user', 'Saya'],
+        ];
+    @endphp
+    <nav class="tabbar" aria-label="Menu utama">
+        @foreach ($tabs as $tab)
+            @if ($tab === null)
+                <a href="{{ route('transactions.create') }}" class="tab-fab" aria-label="Tambah transaksi">
+                    <x-icon name="plus" size="28" />
+                </a>
+            @else
+                @php $active = request()->routeIs($tab[1]); @endphp
+                <a href="{{ route($tab[0]) }}" class="tab {{ $active ? 'is-active' : '' }}"
+                   @if ($active) aria-current="page" @endif>
+                    <x-icon :name="$tab[2]" size="22" />
+                    <span>{{ $tab[3] }}</span>
+                </a>
+            @endif
+        @endforeach
+    </nav>
+</div>
+</body>
+</html>

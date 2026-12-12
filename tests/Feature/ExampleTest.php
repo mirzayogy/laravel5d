@@ -2,18 +2,73 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Account;
+use App\Models\Category;
+use App\Models\Transaction;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
-    {
-        $response = $this->get('/');
+    use RefreshDatabase;
 
-        $response->assertStatus(200);
+    private function userWithCategories(): User
+    {
+        $user = User::factory()->create();
+        $user->categories()->createMany(Category::DEFAULTS);
+
+        return $user;
+    }
+
+    public function test_home_redirects_to_dashboard(): void
+    {
+        $this->actingAs($this->userWithCategories())
+            ->get('/')->assertRedirect(route('dashboard'));
+    }
+
+    public function test_transaction_flow_keeps_balance_in_sync(): void
+    {
+        $user = $this->userWithCategories();
+        $this->actingAs($user);
+        $food = $user->categories()->where('name', 'Makan & Minum')->value('id');
+        $salary = $user->categories()->where('name', 'Gaji')->value('id');
+
+        $this->post(route('accounts.store'), ['name' => 'Dompet', 'type' => 'cash', 'balance' => 100000])
+            ->assertRedirect(route('accounts.index'));
+        $account = Account::firstOrFail();
+        $this->assertSame($user->id, $account->user_id);
+
+        $this->post(route('transactions.store'), [
+            'account_id' => $account->id,
+            'type' => 'expense',
+            'category_id' => $food,
+            'amount' => 25000,
+            'transaction_date' => now()->toDateString(),
+        ])->assertRedirect(route('transactions.index'));
+        $this->assertEquals(75000, $account->fresh()->balance);
+
+        // Kategori income tidak boleh dipakai untuk expense
+        $this->post(route('transactions.store'), [
+            'account_id' => $account->id, 'type' => 'expense', 'category_id' => $salary,
+            'amount' => 1, 'transaction_date' => now()->toDateString(),
+        ])->assertSessionHasErrors('category_id');
+
+        $trx = Transaction::firstOrFail();
+        foreach (['dashboard', 'accounts.index', 'accounts.create', 'transactions.index', 'transactions.create', 'profile', 'budgets.index', 'reports.index'] as $page) {
+            $this->get(route($page))->assertOk();
+        }
+        $this->get(route('accounts.edit', $account))->assertOk();
+        $this->get(route('transactions.edit', $trx))->assertOk();
+
+        // Tampilan mobile: nama user di Beranda, transaksi tampil sebagai item daftar
+        $this->get(route('dashboard'))->assertSee($user->name)->assertSee('Makan &amp; Minum', false);
+        $this->get(route('transactions.index'))->assertSee(route('transactions.edit', $trx));
+        // Aksi cepat "Pemasukan" memilih tipe income di form
+        $this->get(route('transactions.create', ['type' => 'income']))
+            ->assertSee('id="type_income" value="income" checked', false);
+
+        $this->delete(route('transactions.destroy', $trx));
+        $this->assertEquals(100000, $account->fresh()->balance);
     }
 }
