@@ -38,6 +38,17 @@
     <a href="{{ route('reports.index') }}" class="pill"><x-icon name="bar-chart" size="18" /> Laporan</a>
 </nav>
 
+@unless (auth()->user()->hasVerifiedEmail())
+    <a href="{{ route('profile') }}" class="panel budget-alert is-warn">
+        <x-icon name="alert-circle" size="20" />
+        <span class="list-body">
+            <span class="list-title">{{ auth()->user()->email ? 'Verifikasi emailmu' : 'Tambahkan email' }}</span>
+            <span class="list-sub">Supaya PIN bisa dipulihkan jika kamu lupa</span>
+        </span>
+        <x-icon name="chevron-right" size="18" />
+    </a>
+@endunless
+
 {{-- Peringatan anggaran --}}
 @php
     $over = $budgetStates['over'] ?? 0;

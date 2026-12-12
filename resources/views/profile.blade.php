@@ -17,9 +17,13 @@
     @csrf
     @method('PUT')
     <h2 class="label">Email untuk lupa PIN</h2>
-    @unless ($user->email)
+    @if (! $user->email)
         <p class="list-sub">Kamu belum punya email. Tanpa email, PIN yang terlupa tidak bisa dipulihkan.</p>
-    @endunless
+    @elseif ($user->hasVerifiedEmail())
+        <p class="list-sub"><x-icon name="check-circle" size="16" /> Terverifikasi</p>
+    @else
+        <p class="list-sub">Belum diverifikasi. Buka tautan di email agar email ini bisa dipakai saat lupa PIN.</p>
+    @endif
     <div class="field">
         <label class="label" for="email">Email</label>
         <input class="input @error('email') is-invalid @enderror" type="email" name="email" id="email"
@@ -36,6 +40,13 @@
     </div>
     <button type="submit" class="btn btn-block">Simpan Email</button>
 </form>
+
+@if ($user->email && ! $user->hasVerifiedEmail())
+    <form action="{{ route('verification.send') }}" method="POST">
+        @csrf
+        <button type="submit" class="btn btn-ghost btn-block">Kirim ulang email verifikasi</button>
+    </form>
+@endif
 
 <form action="{{ route('pin.update') }}" method="POST" class="panel form-card">
     @csrf

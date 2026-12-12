@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Transaction;
 use App\Models\User;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -77,6 +78,7 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $this->sendVerification($user);
 
         return redirect()->route('dashboard');
     }
@@ -114,9 +116,43 @@ class AuthController extends Controller
             'email_pin.current_password' => 'PIN salah.',
         ]);
 
-        $request->user()->update(['email' => $data['email']]);
+        $user = $request->user();
+        if ($user->email === $data['email']) {
+            return back()->with('success', 'Email tidak berubah.');
+        }
 
-        return back()->with('success', 'Email berhasil disimpan.');
+        // Email baru wajib diverifikasi ulang sebelum bisa dipakai reset PIN
+        $user->forceFill(['email' => $data['email'], 'email_verified_at' => null])->save();
+        $this->sendVerification($user);
+
+        return back()->with('success', 'Email disimpan. Cek kotak masuk untuk verifikasi.');
+    }
+
+    public function verifyEmail(EmailVerificationRequest $request)
+    {
+        $request->fulfill();
+
+        return redirect()->route('profile')->with('success', 'Email berhasil diverifikasi.');
+    }
+
+    public function resendVerification(Request $request)
+    {
+        if ($request->user()->hasVerifiedEmail() || ! $request->user()->email) {
+            return back();
+        }
+        $this->sendVerification($request->user());
+
+        return back()->with('success', 'Tautan verifikasi dikirim ulang. Cek juga folder spam.');
+    }
+
+    /** Gagal kirim email tidak boleh menggagalkan daftar/simpan; pengguna bisa kirim ulang dari halaman Saya */
+    private function sendVerification(User $user): void
+    {
+        try {
+            $user->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     public function showForgotPin()
@@ -131,7 +167,10 @@ class AuthController extends Controller
             'email.email'    => 'Format email tidak valid.',
         ]);
 
-        Password::sendResetLink($request->only('email'));
+        // Hanya email terverifikasi: email salah ketik tidak boleh bisa mengambil alih akun
+        if (User::where('email', $request->email)->whereNotNull('email_verified_at')->exists()) {
+            Password::sendResetLink($request->only('email'));
+        }
 
         // Pesan sama apa pun hasilnya, agar orang tidak bisa mengecek email mana yang terdaftar
         return back()->with('success', 'Jika email itu terdaftar, tautan untuk membuat PIN baru sudah dikirim. Cek juga folder spam.');
