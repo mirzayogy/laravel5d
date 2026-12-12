@@ -3,8 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Account;
+use App\Models\Category;
 use App\Models\Transaction;
-use Database\Seeders\CategorySeeder;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -12,23 +13,36 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
+    private function userWithCategories(): User
+    {
+        $user = User::factory()->create();
+        $user->categories()->createMany(Category::DEFAULTS);
+
+        return $user;
+    }
+
     public function test_home_redirects_to_dashboard(): void
     {
-        $this->get('/')->assertRedirect(route('dashboard'));
+        $this->actingAs($this->userWithCategories())
+            ->get('/')->assertRedirect(route('dashboard'));
     }
 
     public function test_transaction_flow_keeps_balance_in_sync(): void
     {
-        $this->seed(CategorySeeder::class);
+        $user = $this->userWithCategories();
+        $this->actingAs($user);
+        $food = $user->categories()->where('name', 'Makan & Minum')->value('id');
+        $salary = $user->categories()->where('name', 'Gaji')->value('id');
 
         $this->post(route('accounts.store'), ['name' => 'Dompet', 'type' => 'cash', 'balance' => 100000])
             ->assertRedirect(route('accounts.index'));
         $account = Account::firstOrFail();
+        $this->assertSame($user->id, $account->user_id);
 
         $this->post(route('transactions.store'), [
             'account_id' => $account->id,
             'type' => 'expense',
-            'category_id' => 3, // Food & Dining (expense)
+            'category_id' => $food,
             'amount' => 25000,
             'transaction_date' => now()->toDateString(),
         ])->assertRedirect(route('transactions.index'));
@@ -36,7 +50,7 @@ class ExampleTest extends TestCase
 
         // Kategori income tidak boleh dipakai untuk expense
         $this->post(route('transactions.store'), [
-            'account_id' => $account->id, 'type' => 'expense', 'category_id' => 1,
+            'account_id' => $account->id, 'type' => 'expense', 'category_id' => $salary,
             'amount' => 1, 'transaction_date' => now()->toDateString(),
         ])->assertSessionHasErrors('category_id');
 

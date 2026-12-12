@@ -139,13 +139,19 @@ class TransactionController extends Controller
     private function validated(Request $request): array
     {
         return $request->validate([
-            'account_id' => ['required', 'integer', 'exists:accounts,id'],
+            'account_id' => [
+                'required',
+                'integer',
+                Rule::exists('accounts', 'id')->where('user_id', $request->user()->id),
+            ],
             'type'       => ['required', Rule::in(['income', 'expense'])],
             // Kategori harus ada DAN tipenya cocok dengan tipe transaksi
             'category_id' => [
                 'required',
                 'integer',
-                Rule::exists('categories', 'id')->where('type', $request->input('type')),
+                Rule::exists('categories', 'id')
+                    ->where('user_id', $request->user()->id)
+                    ->where('type', $request->input('type')),
             ],
             'amount'           => ['required', 'numeric', 'min:0.01', 'max:9999999999999'],
             'transaction_date' => ['required', 'date'],

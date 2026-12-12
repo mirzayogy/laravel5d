@@ -49,6 +49,15 @@
             <x-icon name="arrow-left-right" />
             <span>Kelola Transaksi</span>
         </a>
+
+        <span class="nav-label">{{ auth()->user()->name }}</span>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="nav-link nav-logout">
+                <x-icon name="log-out" />
+                <span>Keluar</span>
+            </button>
+        </form>
     </nav>
 </aside>
 
