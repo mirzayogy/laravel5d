@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#1D4ED8">
     <title>@yield('title', 'Sakuria')</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @include('partials.pwa')
     {{-- Terapkan tema tersimpan sedini mungkin (mengurangi kedip) --}}
     <script>
         try {

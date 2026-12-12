@@ -11,6 +11,8 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ReportController;
 
 Route::view('/privasi', 'privacy')->name('privacy');
+// Tamu melihat halaman depan, pengguna yang sudah masuk langsung ke Beranda
+Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : view('welcome'))->name('home');
 
 // Prefix ketiga di throttle memisahkan kuota per aksi (tanpa itu semua route berbagi satu kuota per IP/user)
 
@@ -30,7 +32,6 @@ Route::middleware('guest')->group(function () {
 
 // Halaman yang wajib login
 Route::middleware('auth')->group(function () {
-    Route::get('/', fn () => redirect()->route('dashboard'));
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('accounts', AccountController::class);
     Route::resource('transactions', TransactionController::class)->except('show');

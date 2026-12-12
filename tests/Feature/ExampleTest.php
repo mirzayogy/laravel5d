@@ -27,6 +27,20 @@ class ExampleTest extends TestCase
             ->get('/')->assertRedirect(route('dashboard'));
     }
 
+    public function test_guest_sees_landing_page_with_pwa_manifest(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Daftar Gratis')
+            ->assertSee(route('register'))
+            ->assertSee('manifest.webmanifest');
+
+        $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
+        $this->assertSame('Sakuria', $manifest['name']);
+        foreach ($manifest['icons'] as $icon) {
+            $this->assertFileExists(public_path(ltrim($icon['src'], '/')));
+        }
+    }
+
     public function test_transaction_flow_keeps_balance_in_sync(): void
     {
         $user = $this->userWithCategories();

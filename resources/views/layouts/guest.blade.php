@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') · Sakuria</title>
+    <meta name="theme-color" content="#1D4ED8">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @include('partials.pwa')
     <script>
         try {
             var t = localStorage.getItem('uangku-theme');
@@ -16,7 +18,7 @@
     <main class="auth-page">
         <div class="auth-card panel">
             <div class="auth-brand">
-                <span class="brand-mark"><x-icon name="wallet" size="22" /></span>
+                <img class="brand-mark" src="{{ asset('icons/icon.svg') }}" alt="" width="38" height="38">
                 <span>Sakuria</span>
             </div>
             @if (session('success'))
