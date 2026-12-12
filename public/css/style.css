@@ -471,7 +471,7 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
     transition: border-color .15s, background .15s;
 }
 .emoji-grid label:hover { border-color: var(--muted); }
-.emoji-grid input:checked + label { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--ring); }
+.emoji-grid input:checked + label { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--ring); color: var(--primary-text); }
 .emoji-grid input:focus-visible + label { outline: 3px solid rgba(96, 165, 250, .75); outline-offset: 2px; }
 
 /* ---------- 8. ANGGARAN & LAPORAN ---------- */

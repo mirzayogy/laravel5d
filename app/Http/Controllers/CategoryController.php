@@ -75,7 +75,7 @@ class CategoryController extends Controller
                     ->where('type', $request->input('type'))
                     ->ignore($category),
             ],
-            'icon' => ['nullable', 'string', 'max:16'],
+            'icon' => ['nullable', Rule::in(array_keys(Category::ICONS))],
             'monthly_budget' => ['nullable', 'numeric', 'min:1', 'max:9999999999999'],
         ], [
             'name.required' => 'Nama kategori wajib diisi.',

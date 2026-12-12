@@ -67,7 +67,7 @@
             <input type="radio" name="category_id" id="cat_{{ $category->id }}" value="{{ $category->id }}"
                    @checked($currentCategory === (string) $category->id) required>
             <label for="cat_{{ $category->id }}" class="choice cat-choice" data-type="{{ $category->type }}">
-                <span aria-hidden="true">{{ $category->icon ?: '•' }}</span> {{ $category->name }}
+                <span aria-hidden="true"><x-cat-icon :icon="$category->icon" :label="$category->name" :size="16" /></span> {{ $category->name }}
             </label>
         @endforeach
         <a href="{{ route('categories.create', ['type' => $currentType]) }}" class="choice choice-new">+ Kategori</a>
