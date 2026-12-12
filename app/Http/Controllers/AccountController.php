@@ -76,7 +76,9 @@ class AccountController extends Controller
 
     public function destroy(Account $account)
     {
-        $account->delete();
+        $receipts = $account->transactions()->whereNotNull('receipt_path')->pluck('receipt_path')->all();
+        $account->delete(); // transaksi ikut terhapus lewat cascade
+        \Illuminate\Support\Facades\Storage::disk('local')->delete($receipts);
 
         return redirect()->route('accounts.index')->with('success', 'Akun berhasil dihapus.');
     }

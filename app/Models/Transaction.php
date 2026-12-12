@@ -19,6 +19,7 @@ class Transaction extends Model
         'transaction_date',
         'type',
         'description',
+        'receipt_path',
     ];
 
     protected $casts = [

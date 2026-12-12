@@ -8,6 +8,7 @@ use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class TransactionController extends Controller
@@ -46,6 +47,9 @@ class TransactionController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
+        if ($request->hasFile('receipt')) {
+            $data['receipt_path'] = $this->storeReceipt($request);
+        }
 
         Transaction::record($data);
 
@@ -65,6 +69,12 @@ class TransactionController extends Controller
     public function update(Request $request, Transaction $transaction)
     {
         $data = $this->validated($request);
+        $oldReceipt = $transaction->receipt_path;
+        if ($request->hasFile('receipt')) {
+            $data['receipt_path'] = $this->storeReceipt($request);
+        } elseif ($request->boolean('remove_receipt')) {
+            $data['receipt_path'] = null;
+        }
 
         DB::transaction(function () use ($transaction, $data) {
             // Ambil ulang dengan lock agar data lama untuk rollback saldo pasti terbaru
@@ -85,6 +95,11 @@ class TransactionController extends Controller
             $transaction->update($data);
         });
 
+        // Hapus file lama hanya setelah data tersimpan
+        if ($oldReceipt && array_key_exists('receipt_path', $data) && $data['receipt_path'] !== $oldReceipt) {
+            Storage::disk('local')->delete($oldReceipt);
+        }
+
         return redirect()->route('transactions.index')
             ->with('success', 'Transaksi berhasil diperbarui.');
     }
@@ -100,6 +115,10 @@ class TransactionController extends Controller
 
             $transaction->delete();
         });
+
+        if ($transaction->receipt_path) {
+            Storage::disk('local')->delete($transaction->receipt_path);
+        }
 
         return redirect()->route('transactions.index')
             ->with('success', 'Transaksi berhasil dihapus.');
@@ -171,11 +190,33 @@ class TransactionController extends Controller
             });
     }
 
+    /** Foto struk hanya bisa dibuka pemiliknya (route binding memakai scope user) */
+    public function receipt(Transaction $transaction)
+    {
+        abort_unless($transaction->receipt_path && Storage::disk('local')->exists($transaction->receipt_path), 404);
+
+        return Storage::disk('local')->response($transaction->receipt_path, null, ['Cache-Control' => 'private, max-age=3600', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    private function storeReceipt(Request $request): string
+    {
+        return $request->file('receipt')->store('receipts/' . $request->user()->id, 'local');
+    }
+
     private function validated(Request $request): array
     {
-        return $request->validate(self::rules($request) + [
+        $data = $request->validate(self::rules($request) + [
             'transaction_date' => ['required', 'date'],
+            'receipt'          => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ], [
+            'receipt.mimes' => 'Foto struk harus berupa JPG, PNG, atau WEBP.',
+            'receipt.max'      => 'Ukuran foto struk maksimal 5 MB.',
+            // Server menolak file di atas upload_max_filesize sebelum sampai ke aturan 'max'
+            'receipt.uploaded' => 'Foto struk gagal diunggah, kemungkinan ukurannya terlalu besar. Coba foto dengan resolusi lebih kecil.',
         ]);
+        unset($data['receipt']);
+
+        return $data;
     }
 
     /** Aturan bersama transaksi & transaksi berulang: akun dan kategori harus milik user, tipe kategori harus cocok */

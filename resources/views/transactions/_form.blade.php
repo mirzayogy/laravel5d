@@ -80,6 +80,19 @@
            value="{{ old('transaction_date', $transaction?->transaction_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}" required>
 </div>
 
+<div class="field receipt-field">
+    <label class="label" for="receipt">Foto struk <span class="label-opt">(opsional, maks. 5 MB)</span></label>
+    @if ($transaction?->receipt_path)
+        <a href="{{ route('transactions.receipt', $transaction) }}" target="_blank" rel="noopener" class="receipt-thumb">
+            <img src="{{ route('transactions.receipt', $transaction) }}" alt="Foto struk transaksi ini" loading="lazy">
+        </a>
+        <label class="check"><input type="checkbox" name="remove_receipt" value="1"> Hapus foto struk</label>
+    @endif
+    <input class="input @error('receipt') is-invalid @enderror" type="file" name="receipt" id="receipt" accept="image/jpeg,image/png,image/webp"
+           @error('receipt') aria-invalid="true" aria-describedby="receipt-error" @enderror>
+    @error('receipt') <div class="error-text" id="receipt-error">{{ $message }}</div> @enderror
+</div>
+
 <button type="submit" class="btn btn-block" style="margin-top: 24px;">{{ $submitLabel }}</button>
 
 {{-- Ganti tipe: lepas pilihan kategori yang kini tersembunyi --}}

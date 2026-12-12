@@ -224,6 +224,7 @@ class AuthController extends Controller
             Transaction::where('user_id', $user->id)->delete();
             $user->delete(); // akun, kategori, transfer ikut terhapus lewat cascadeOnDelete
         });
+        \Illuminate\Support\Facades\Storage::disk('local')->deleteDirectory('receipts/' . $user->id);
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
