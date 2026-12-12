@@ -50,6 +50,12 @@ class Category extends Model
         ];
     }
 
+    /** Kategori sistem untuk selisih saldo saat saldo akun diubah manual; dibuat saat pertama dibutuhkan */
+    public static function adjustment(string $type): self
+    {
+        return static::firstOrCreate(['name' => 'Penyesuaian Saldo', 'type' => $type]);
+    }
+
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
