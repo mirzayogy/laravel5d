@@ -53,7 +53,4 @@
     @enderror
 </div>
 
-<div class="form-actions">
-    <button type="submit" class="btn">{{ $submitLabel }}</button>
-    <a href="{{ route('accounts.index') }}" class="btn btn-ghost">Batal</a>
-</div>
+<button type="submit" class="btn btn-block">{{ $submitLabel }}</button>

@@ -1,25 +1,28 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Akun')
+@section('title', 'Ubah Akun')
+@section('back', route('accounts.index'))
 
 @section('content')
-<div class="container">
-    <div class="page-head">
-        <div>
-            <h1 class="page-title">Edit Akun</h1>
-            <p class="page-sub">Ubah data akun {{ $account->name }}.</p>
-        </div>
-        <a href="{{ route('accounts.index') }}" class="btn btn-ghost"><x-icon name="arrow-left" size="18" /> Kembali</a>
-    </div>
+<form action="{{ route('accounts.update', $account) }}" method="POST" class="panel form-card">
+    @csrf
+    @method('PUT')
+    @include('accounts._form', [
+        'submitLabel'  => 'Perbarui Akun',
+        'balanceLabel' => 'Saldo',
+        'balanceHint'  => 'Mengubah saldo di sini tidak tercatat sebagai transaksi. Untuk koreksi yang tercatat, gunakan menu Transaksi.',
+    ])
+</form>
 
-    <form action="{{ route('accounts.update', $account->id) }}" method="POST" class="panel form-card">
+<div class="danger-zone">
+    <a href="{{ route('transactions.index', ['account_id' => $account->id]) }}" class="btn btn-ghost btn-block">
+        <x-icon name="list" size="18" /> Lihat Riwayat Akun Ini
+    </a>
+    <form action="{{ route('accounts.destroy', $account) }}" method="POST" style="margin-top: 10px;"
+          onsubmit="return confirm('Yakin ingin menghapus akun ini? Semua transaksi pada akun ini juga akan ikut terhapus.')">
         @csrf
-        @method('PUT')
-        @include('accounts._form', [
-            'submitLabel'  => 'Perbarui Akun',
-            'balanceLabel' => 'Saldo',
-            'balanceHint'  => 'Mengubah saldo di sini tidak tercatat sebagai transaksi. Untuk koreksi yang tercatat, gunakan menu Transaksi.',
-        ])
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger btn-block"><x-icon name="trash" size="18" /> Hapus Akun</button>
     </form>
 </div>
 @endsection

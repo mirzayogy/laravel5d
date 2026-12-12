@@ -21,5 +21,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('accounts', AccountController::class);
     Route::resource('transactions', TransactionController::class)->except('show');
+    Route::view('/saya', 'profile')->name('profile');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

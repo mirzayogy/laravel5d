@@ -55,11 +55,18 @@ class ExampleTest extends TestCase
         ])->assertSessionHasErrors('category_id');
 
         $trx = Transaction::firstOrFail();
-        foreach (['dashboard', 'accounts.index', 'accounts.create', 'transactions.index', 'transactions.create'] as $page) {
+        foreach (['dashboard', 'accounts.index', 'accounts.create', 'transactions.index', 'transactions.create', 'profile'] as $page) {
             $this->get(route($page))->assertOk();
         }
         $this->get(route('accounts.edit', $account))->assertOk();
         $this->get(route('transactions.edit', $trx))->assertOk();
+
+        // Tampilan mobile: nama user di Beranda, transaksi tampil sebagai item daftar
+        $this->get(route('dashboard'))->assertSee($user->name)->assertSee('Makan &amp; Minum', false);
+        $this->get(route('transactions.index'))->assertSee(route('transactions.edit', $trx));
+        // Aksi cepat "Pemasukan" memilih tipe income di form
+        $this->get(route('transactions.create', ['type' => 'income']))
+            ->assertSee('id="type_income" value="income" checked', false);
 
         $this->delete(route('transactions.destroy', $trx));
         $this->assertEquals(100000, $account->fresh()->balance);

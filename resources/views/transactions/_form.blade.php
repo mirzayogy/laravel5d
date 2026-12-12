@@ -12,7 +12,9 @@
     </div>
 @endif
 
-@php $currentType = old('type', $transaction?->type ?? 'expense'); @endphp
+@php
+    $currentType = old('type', $transaction?->type ?? (request('type') === 'income' ? 'income' : 'expense'));
+@endphp
 
 <div class="field">
     <span class="label" id="type-label">Tipe Transaksi</span>
@@ -70,10 +72,7 @@
               placeholder="Contoh: makan siang, gaji bulanan...">{{ old('description', $transaction?->description) }}</textarea>
 </div>
 
-<div class="form-actions">
-    <button type="submit" class="btn">{{ $submitLabel }}</button>
-    <a href="{{ route('transactions.index') }}" class="btn btn-ghost">Batal</a>
-</div>
+<button type="submit" class="btn btn-block">{{ $submitLabel }}</button>
 
 {{-- Dropdown kategori menyesuaikan tipe transaksi --}}
 <script>

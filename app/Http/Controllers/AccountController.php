@@ -39,7 +39,7 @@ class AccountController extends Controller
             'type' => $request->type
         ]);
 
-        return redirect()->route('accounts.index');
+        return redirect()->route('accounts.index')->with('success', 'Akun berhasil ditambahkan.');
     }
 
     // Menampilkan form edit data (INI YANG HILANG)
@@ -63,13 +63,13 @@ class AccountController extends Controller
             'type' => $request->type
         ]);
 
-        return redirect()->route('accounts.index');
+        return redirect()->route('accounts.index')->with('success', 'Akun berhasil diperbarui.');
     }
 
     // Menghapus data dari database
     public function destroy(Account $account)
     {
         $account->delete();
-        return redirect()->route('accounts.index');
+        return redirect()->route('accounts.index')->with('success', 'Akun berhasil dihapus.');
     }
 }
