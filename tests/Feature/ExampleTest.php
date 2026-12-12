@@ -55,7 +55,7 @@ class ExampleTest extends TestCase
         ])->assertSessionHasErrors('category_id');
 
         $trx = Transaction::firstOrFail();
-        foreach (['dashboard', 'accounts.index', 'accounts.create', 'transactions.index', 'transactions.create', 'profile'] as $page) {
+        foreach (['dashboard', 'accounts.index', 'accounts.create', 'transactions.index', 'transactions.create', 'profile', 'budgets.index', 'reports.index'] as $page) {
             $this->get(route($page))->assertOk();
         }
         $this->get(route('accounts.edit', $account))->assertOk();

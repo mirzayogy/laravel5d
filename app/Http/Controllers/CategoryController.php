@@ -62,7 +62,7 @@ class CategoryController extends Controller
 
     private function validated(Request $request, ?Category $category = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'type' => ['required', Rule::in(['income', 'expense'])],
             'name' => [
                 'required', 'string', 'max:50',
@@ -73,10 +73,19 @@ class CategoryController extends Controller
                     ->ignore($category),
             ],
             'icon' => ['nullable', 'string', 'max:16'],
+            'monthly_budget' => ['nullable', 'numeric', 'min:1', 'max:9999999999999'],
         ], [
             'name.required' => 'Nama kategori wajib diisi.',
             'name.unique'   => 'Kategori dengan nama ini sudah ada.',
             'type.required' => 'Pilih tipe kategori.',
+            'monthly_budget.min' => 'Anggaran minimal Rp 1, atau kosongkan jika tanpa batas.',
         ]);
+
+        // Anggaran hanya berlaku untuk kategori pengeluaran
+        if ($data['type'] !== 'expense') {
+            $data['monthly_budget'] = null;
+        }
+
+        return $data;
     }
 }

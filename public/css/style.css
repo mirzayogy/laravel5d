@@ -42,6 +42,11 @@
     --expense-border: #FECACA;
     --expense-solid: #B91C1C;
 
+    --chart-income: #047857;
+    --chart-expense: #B91C1C;
+    --warn: #C2410C;
+    --warn-soft: #FFEDD5;
+
     --green-soft: #D1FAE5;  --green-text: #065F46;
     --blue-soft: #DBEAFE;   --blue-text: #1E40AF;
     --orange-soft: #FFEDD5; --orange-text: #9A3412;
@@ -79,6 +84,11 @@
     --expense-soft: rgba(248, 113, 113, .14);
     --expense-strong: #FCA5A5;
     --expense-border: rgba(248, 113, 113, .35);
+
+    --chart-income: #059669;
+    --chart-expense: #EF4444;
+    --warn: #FDBA74;
+    --warn-soft: rgba(251, 146, 60, .18);
 
     --green-soft: rgba(16, 185, 129, .18);  --green-text: #6EE7B7;
     --blue-soft: rgba(59, 130, 246, .2);    --blue-text: #93C5FD;
@@ -490,3 +500,49 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
 .emoji-grid label:hover { border-color: var(--muted); }
 .emoji-grid input:checked + label { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--ring); }
 .emoji-grid input:focus-visible + label { outline: 3px solid rgba(96, 165, 250, .75); outline-offset: 2px; }
+
+/* ---------- 8. ANGGARAN & LAPORAN ---------- */
+.budget-alert {
+    display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px;
+    color: var(--text); text-decoration: none;
+}
+.budget-alert > svg:first-child { color: var(--primary-text); flex-shrink: 0; }
+.budget-alert.is-warn { background: var(--warn-soft); border-color: transparent; }
+.budget-alert.is-warn > svg:first-child { color: var(--warn); }
+.budget-alert.is-over { background: var(--expense-soft); border-color: var(--expense-border); }
+.budget-alert.is-over > svg:first-child { color: var(--expense); }
+
+.meter-row { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 14px; }
+.meter-head { display: flex; align-items: center; gap: 12px; }
+.meter-state { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--text-2); }
+.meter-state.is-warn { color: var(--warn); }
+.meter-state.is-over { color: var(--expense); }
+.meter { display: block; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.meter-fill { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+.meter-fill.is-warn { background: #EA580C; }
+.meter-fill.is-over { background: var(--expense); }
+.meter-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+
+.month-nav { display: flex; align-items: center; justify-content: space-between; padding: 4px; margin-bottom: 12px; }
+.chart-card { padding: 16px; margin-bottom: 12px; }
+.chart-card .section-title { margin-bottom: 12px; }
+.hbars { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.hbar-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; }
+.hbar-meta > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbar-meta > span:last-child { white-space: nowrap; }
+.hbar-track { height: 10px; }
+.hbar-fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--chart-expense); }
+
+.legend { display: flex; gap: 16px; margin-bottom: 8px; font-size: 13px; color: var(--text-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.swatch.is-income { background: var(--chart-income); }
+.swatch.is-expense { background: var(--chart-expense); }
+.chart-box { position: relative; height: 220px; }
+.chart-table { margin-top: 8px; font-size: 14px; }
+.chart-table summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--primary-text); }
+.chart-table table { width: 100%; border-collapse: collapse; }
+.chart-table th, .chart-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: right; }
+.chart-table th:first-child { text-align: left; font-weight: 500; }
+.chart-table thead th { font-size: 12px; color: var(--muted); }
+.budget-alert .list-title { white-space: normal; }

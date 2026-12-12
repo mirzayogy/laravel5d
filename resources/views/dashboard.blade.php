@@ -38,8 +38,8 @@
     <a href="{{ route('transfers.index') }}">
         <span class="quick-icon is-orange"><x-icon name="repeat" size="24" /></span>Transfer
     </a>
-    <a href="{{ route('accounts.index') }}">
-        <span class="quick-icon is-blue"><x-icon name="landmark" size="24" /></span>Akun
+    <a href="{{ route('reports.index') }}">
+        <span class="quick-icon is-blue"><x-icon name="bar-chart" size="24" /></span>Laporan
     </a>
 </nav>
 
@@ -60,6 +60,30 @@
     Selisih bulan ini:
     <strong class="amount money {{ $netMonth < 0 ? 'is-expense' : 'is-income' }}">{{ $rp($netMonth) }}</strong>
 </div>
+
+{{-- Peringatan anggaran --}}
+@php
+    $over = $budgetStates['over'] ?? 0;
+    $warn = $budgetStates['warn'] ?? 0;
+@endphp
+<a href="{{ route('budgets.index') }}" class="panel budget-alert {{ $over ? 'is-over' : ($warn ? 'is-warn' : '') }}">
+    <x-icon :name="$over || $warn ? 'alert-circle' : 'target'" size="20" />
+    <span class="list-body">
+        @if ($over || $warn)
+            <span class="list-title">
+                {{ collect([$over ? "$over anggaran terlampaui" : null, $warn ? "$warn hampir habis" : null])->filter()->join(', ') }}
+            </span>
+            <span class="list-sub">Ketuk untuk melihat rincian anggaran</span>
+        @elseif ($budgetStates->isNotEmpty())
+            <span class="list-title">Semua anggaran aman</span>
+            <span class="list-sub">Ketuk untuk melihat rincian</span>
+        @else
+            <span class="list-title">Atur anggaran bulanan</span>
+            <span class="list-sub">Dapat peringatan sebelum pengeluaran kebablasan</span>
+        @endif
+    </span>
+    <x-icon name="chevron-right" size="18" />
+</a>
 
 <div class="section-head">
     <h2 class="section-title">Transaksi Terbaru</h2>

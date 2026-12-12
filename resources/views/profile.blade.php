@@ -22,6 +22,20 @@
         </a>
     </li>
     <li>
+        <a href="{{ route('budgets.index') }}" class="list-item">
+            <span class="cat-icon" aria-hidden="true"><x-icon name="target" /></span>
+            <span class="list-body"><span class="list-title">Anggaran</span></span>
+            <x-icon name="chevron-right" size="18" />
+        </a>
+    </li>
+    <li>
+        <a href="{{ route('reports.index') }}" class="list-item">
+            <span class="cat-icon" aria-hidden="true"><x-icon name="bar-chart" /></span>
+            <span class="list-body"><span class="list-title">Laporan</span></span>
+            <x-icon name="chevron-right" size="18" />
+        </a>
+    </li>
+    <li>
         <a href="{{ route('transfers.index') }}" class="list-item">
             <span class="cat-icon" aria-hidden="true"><x-icon name="repeat" /></span>
             <span class="list-body"><span class="list-title">Riwayat Transfer</span></span>

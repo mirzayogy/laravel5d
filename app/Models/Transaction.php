@@ -25,6 +25,19 @@ class Transaction extends Model
         'transaction_date' => 'date',
     ];
 
+    /**
+     * Total pengeluaran per kategori dalam rentang tanggal: [category_id => total].
+     */
+    public static function expenseByCategory(string $start, string $end)
+    {
+        return static::where('type', 'expense')
+            ->whereBetween('transaction_date', [$start, $end])
+            ->selectRaw('category_id, SUM(amount) as total')
+            ->groupBy('category_id')
+            ->pluck('total', 'category_id')
+            ->map(fn ($total) => (float) $total);
+    }
+
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);

@@ -10,7 +10,12 @@ class Category extends Model
 {
     use BelongsToUser;
 
-    protected $fillable = ['user_id', 'name', 'type', 'icon'];
+    protected $fillable = ['user_id', 'name', 'type', 'icon', 'monthly_budget'];
+
+    protected $casts = ['monthly_budget' => 'decimal:2'];
+
+    /** Mulai "hampir habis" saat pemakaian mencapai persentase ini */
+    public const BUDGET_WARN_PCT = 80;
 
     // Kategori awal yang dibuat untuk setiap user baru
     public const DEFAULTS = [
@@ -22,6 +27,28 @@ class Category extends Model
 
     // Pilihan ikon di form kategori
     public const ICONS = ['💰', '💻', '🎁', '📈', '🍔', '🚗', '🛒', '🏠', '💡', '📱', '🎓', '💊', '🎮', '✈️', '👕', '❤️'];
+
+    /**
+     * Status anggaran untuk total pengeluaran tertentu.
+     * Mengembalikan null jika kategori tidak punya anggaran.
+     */
+    public function budgetStatus(float $spent): ?array
+    {
+        $limit = (float) $this->monthly_budget;
+        if ($limit <= 0) {
+            return null;
+        }
+
+        $pct = $spent / $limit * 100;
+
+        return [
+            'spent' => $spent,
+            'limit' => $limit,
+            'left'  => $limit - $spent,
+            'pct'   => (int) round($pct),
+            'state' => $pct > 100 ? 'over' : ($pct >= self::BUDGET_WARN_PCT ? 'warn' : 'ok'),
+        ];
+    }
 
     public function transactions(): HasMany
     {

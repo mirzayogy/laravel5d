@@ -40,4 +40,26 @@
     </div>
 </fieldset>
 
+<div class="field" id="budget-field" @if ($currentType !== 'expense') hidden @endif>
+    <label class="label" for="monthly_budget">Anggaran per Bulan <span class="label-opt">(opsional)</span></label>
+    <div class="input-group">
+        <span class="prefix" aria-hidden="true">Rp</span>
+        <input class="input @error('monthly_budget') is-invalid @enderror" type="number" name="monthly_budget" id="monthly_budget"
+               step="1" min="1" placeholder="Tanpa batas" value="{{ old('monthly_budget', $category?->monthly_budget ? (int) $category->monthly_budget : '') }}"
+               aria-describedby="budget-hint @error('monthly_budget') budget-error @enderror"
+               @error('monthly_budget') aria-invalid="true" @enderror>
+    </div>
+    <div class="hint" id="budget-hint">Anda diberi peringatan jika pengeluaran kategori ini mendekati atau melewati batas.</div>
+    @error('monthly_budget') <div class="error-text" id="budget-error">{{ $message }}</div> @enderror
+</div>
+
 <button type="submit" class="btn btn-block">{{ $submitLabel }}</button>
+
+{{-- Kolom anggaran hanya untuk pengeluaran --}}
+<script>
+    document.querySelectorAll('input[name="type"]').forEach(function (el) {
+        el.addEventListener('change', function () {
+            document.getElementById('budget-field').hidden = el.value !== 'expense';
+        });
+    });
+</script>

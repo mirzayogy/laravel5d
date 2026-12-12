@@ -7,6 +7,8 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TransferController;
+use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\ReportController;
 
 // Halaman untuk tamu (belum login)
 Route::middleware('guest')->group(function () {
@@ -25,6 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('transactions', TransactionController::class)->except('show');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('transfers', TransferController::class)->only(['index', 'create', 'store', 'destroy']);
+    Route::get('/anggaran', [BudgetController::class, 'index'])->name('budgets.index');
+    Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
     Route::view('/saya', 'profile')->name('profile');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

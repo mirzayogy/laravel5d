@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Account;
+use App\Models\Category;
 use App\Models\Transaction;
 
 class DashboardController extends Controller
@@ -34,8 +35,16 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        // Status anggaran bulan ini (untuk peringatan di Beranda)
+        $spent = Transaction::expenseByCategory(now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString());
+        $budgetStates = Category::where('type', 'expense')->whereNotNull('monthly_budget')->get()
+            ->map(fn ($c) => $c->budgetStatus($spent[$c->id] ?? 0)['state'] ?? null)
+            ->filter()
+            ->countBy();
+
         // Kirim semua data ke tampilan dashboard
         return view('dashboard', compact(
+            'budgetStates',
             'totalBalance',
             'totalAccounts',
             'totalTransactions',
