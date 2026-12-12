@@ -474,3 +474,19 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 7. KATEGORI & TRANSFER ---------- */
+.t-muted { color: var(--muted); }
+.cat-icon.transfer { background: var(--blue-soft); color: var(--blue-text); border-color: transparent; }
+.emoji-field { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+.emoji-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; }
+.emoji-grid input { position: absolute; opacity: 0; pointer-events: none; }
+.emoji-grid label {
+    display: grid; place-items: center; height: 48px;
+    border: 1px solid var(--border-strong); border-radius: 12px;
+    background: var(--surface); font-size: 22px; color: var(--muted);
+    transition: border-color .15s, background .15s;
+}
+.emoji-grid label:hover { border-color: var(--muted); }
+.emoji-grid input:checked + label { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--ring); }
+.emoji-grid input:focus-visible + label { outline: 3px solid rgba(96, 165, 250, .75); outline-offset: 2px; }

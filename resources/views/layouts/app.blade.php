@@ -34,6 +34,13 @@
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="alert alert-error" role="alert">
+                <x-icon name="alert-circle" size="20" />
+                <span>{{ session('error') }}</span>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 

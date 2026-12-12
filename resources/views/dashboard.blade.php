@@ -35,11 +35,11 @@
     <a href="{{ route('transactions.create', ['type' => 'expense']) }}">
         <span class="quick-icon is-red"><x-icon name="arrow-down-circle" size="24" /></span>Pengeluaran
     </a>
+    <a href="{{ route('transfers.index') }}">
+        <span class="quick-icon is-orange"><x-icon name="repeat" size="24" /></span>Transfer
+    </a>
     <a href="{{ route('accounts.index') }}">
         <span class="quick-icon is-blue"><x-icon name="landmark" size="24" /></span>Akun
-    </a>
-    <a href="{{ route('transactions.index') }}">
-        <span class="quick-icon is-orange"><x-icon name="list" size="24" /></span>Riwayat
     </a>
 </nav>
 

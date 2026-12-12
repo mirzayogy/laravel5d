@@ -15,6 +15,20 @@
 
 <ul class="panel list">
     <li>
+        <a href="{{ route('categories.index') }}" class="list-item">
+            <span class="cat-icon" aria-hidden="true"><x-icon name="tag" /></span>
+            <span class="list-body"><span class="list-title">Kelola Kategori</span></span>
+            <x-icon name="chevron-right" size="18" />
+        </a>
+    </li>
+    <li>
+        <a href="{{ route('transfers.index') }}" class="list-item">
+            <span class="cat-icon" aria-hidden="true"><x-icon name="repeat" /></span>
+            <span class="list-body"><span class="list-title">Riwayat Transfer</span></span>
+            <x-icon name="chevron-right" size="18" />
+        </a>
+    </li>
+    <li>
         <button type="button" id="theme-toggle" class="list-item menu-row theme-toggle" aria-pressed="false">
             <span class="cat-icon" aria-hidden="true"><x-icon name="moon" class="icon-moon" /><x-icon name="sun" class="icon-sun" /></span>
             <span class="list-body"><span class="list-title">Mode Gelap</span></span>
