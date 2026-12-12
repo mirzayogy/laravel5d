@@ -88,6 +88,13 @@
         </a>
     </li>
     <li>
+        <a href="{{ route('goals.index') }}" class="list-item">
+            <span class="cat-icon" aria-hidden="true"><x-icon name="target" /></span>
+            <span class="list-body"><span class="list-title">Target Tabungan</span></span>
+            <x-icon name="chevron-right" size="18" />
+        </a>
+    </li>
+    <li>
         <a href="{{ route('recurring.index') }}" class="list-item">
             <span class="cat-icon" aria-hidden="true"><x-icon name="repeat" /></span>
             <span class="list-body"><span class="list-title">Transaksi Berulang</span></span>
