@@ -1,5 +1,5 @@
 /* =====================================================================
-   UangKu - Design System (tampilan mobile ala dompet digital)
+   Sakuria - Design System (tampilan mobile ala dompet digital)
    Satu kolom selebar HP; di layar lebar tampil di tengah.
    Font sistem, ikon SVG, kontras >= 4.5:1, target sentuh >= 44px,
    tema terang + gelap, hormati prefers-reduced-motion.
@@ -14,6 +14,8 @@
 
     --bg: #F2F2F7;
     --desk: #E5E5EA;
+    /* Latar motif batik mega mendung (Cirebon), dibuat samar agar teks tetap kontras */
+    --batik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90'%3E%3Cdefs%3E%3Cpath id='c' d='M-50 0a10 10 0 0 1 8-16a12 12 0 0 1 18-10a14 14 0 0 1 24-4a14 14 0 0 1 24 4a12 12 0 0 1 18 10a10 10 0 0 1 8 16a5 5 0 0 1-10 0h-80a5 5 0 0 1-10 0z' vector-effect='non-scaling-stroke'/%3E%3C/defs%3E%3Cg opacity='.16' fill='none' stroke='%231E40AF' stroke-width='1.3' stroke-linejoin='round'%3E%3Cuse href='%23c' transform='translate(50 45) scale(1)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(1)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(1)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(1)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(1)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.2)'/%3E%3C/g%3E%3C/svg%3E");
     --surface: #FFFFFF;
     --surface-2: #F8FAFC;
     --border: #E5E7EB;
@@ -62,6 +64,7 @@
 
     --bg: #000000;
     --desk: #000000;
+    --batik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90'%3E%3Cdefs%3E%3Cpath id='c' d='M-50 0a10 10 0 0 1 8-16a12 12 0 0 1 18-10a14 14 0 0 1 24-4a14 14 0 0 1 24 4a12 12 0 0 1 18 10a10 10 0 0 1 8 16a5 5 0 0 1-10 0h-80a5 5 0 0 1-10 0z' vector-effect='non-scaling-stroke'/%3E%3C/defs%3E%3Cg opacity='.14' fill='none' stroke='%237DA2E8' stroke-width='1.3' stroke-linejoin='round'%3E%3Cuse href='%23c' transform='translate(50 45) scale(1)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(50 45) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(1)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(130 90) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(1)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(-30 90) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(1)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(130 0) scale(0.2)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(1)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.8)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.6)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.4)'/%3E%3Cuse href='%23c' transform='translate(-30 0) scale(0.2)'/%3E%3C/g%3E%3C/svg%3E");
     --surface: #1C1C1E;
     --surface-2: #2C2C2E;
     --border: rgba(255, 255, 255, .09);
@@ -109,7 +112,7 @@ body {
     font-size: 16px;
     line-height: 1.5;
     color: var(--text);
-    background: var(--bg);
+    background: var(--bg) var(--batik);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -128,12 +131,12 @@ button, label[for], a, select, input[type="radio"], input[type="checkbox"], summ
 .phone {
     position: relative;
     max-width: 480px; min-height: 100vh; margin: 0 auto;
-    background: var(--bg);
+    background: var(--bg) var(--batik);
 }
 .app-main { padding: 16px 16px calc(110px + env(safe-area-inset-bottom)); }
 
 @media (min-width: 520px) {
-    body { background: var(--desk); }
+    body { background: var(--desk) var(--batik); }
     .phone { box-shadow: 0 0 0 1px var(--border), 0 20px 60px rgba(15, 23, 42, .12); }
 }
 
@@ -675,3 +678,9 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
 
 .btn-row { display: flex; gap: 8px; margin-top: 12px; }
 .btn-row .btn { flex: 1; padding: 0 12px; }
+
+/* Halaman Kebijakan Privasi */
+.legal h1 { font-size: 1.25rem; margin: 0 0 4px; }
+.legal h2 { font-size: 1rem; margin: 20px 0 6px; }
+.legal p, .legal li { line-height: 1.6; }
+.legal ul { padding-left: 20px; margin: 0; }

@@ -10,6 +10,8 @@ use App\Http\Controllers\TransferController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ReportController;
 
+Route::view('/privasi', 'privacy')->name('privacy');
+
 // Halaman untuk tamu (belum login)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -17,6 +19,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+    Route::get('/lupa-pin', [AuthController::class, 'showForgotPin'])->name('password.request');
+    Route::post('/lupa-pin', [AuthController::class, 'sendPinResetLink'])->name('password.email')->middleware('throttle:3,1');
+    // Nama route 'password.reset' dipakai oleh email reset bawaan Laravel
+    Route::get('/reset-pin/{token}', [AuthController::class, 'showResetPin'])->name('password.reset');
+    Route::post('/reset-pin', [AuthController::class, 'resetPin'])->name('password.update')->middleware('throttle:5,1');
 });
 
 // Halaman yang wajib login
@@ -30,5 +37,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/anggaran', [BudgetController::class, 'index'])->name('budgets.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
     Route::view('/saya', 'profile')->name('profile');
+    Route::put('/saya/email', [AuthController::class, 'updateEmail'])->name('email.update')->middleware('throttle:5,1');
+    Route::put('/saya/pin', [AuthController::class, 'updatePin'])->name('pin.update')->middleware('throttle:5,1');
+    Route::delete('/saya', [AuthController::class, 'destroyAccount'])->name('account.destroy')->middleware('throttle:5,1');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

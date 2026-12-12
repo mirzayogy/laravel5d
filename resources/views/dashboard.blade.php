@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda · UangKu')
+@section('title', 'Beranda · Sakuria')
 
 @section('content')
 @php
@@ -11,7 +11,7 @@
 <header class="home-head">
     <div>
         <div class="home-hello">Halo, {{ auth()->user()->name }}</div>
-        <h1 class="home-title">Dompetku</h1>
+        <h1 class="home-title">Sakuria</h1>
     </div>
     <div class="head-actions">
         <button type="button" class="round-btn" id="money-toggle" aria-label="Sembunyikan saldo" aria-pressed="false">

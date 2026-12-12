@@ -13,6 +13,47 @@
     </div>
 </section>
 
+<form action="{{ route('email.update') }}" method="POST" class="panel form-card">
+    @csrf
+    @method('PUT')
+    <h2 class="label">Email untuk lupa PIN</h2>
+    @unless ($user->email)
+        <p class="list-sub">Kamu belum punya email. Tanpa email, PIN yang terlupa tidak bisa dipulihkan.</p>
+    @endunless
+    <div class="field">
+        <label class="label" for="email">Email</label>
+        <input class="input @error('email') is-invalid @enderror" type="email" name="email" id="email"
+               autocomplete="email" placeholder="nama@email.com" required
+               value="{{ old('email', $user->email) }}" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+        @error('email') <div class="error-text" id="email-error">{{ $message }}</div> @enderror
+    </div>
+    <div class="field">
+        <label class="label" for="email_pin">PIN saat ini</label>
+        <input class="input input-pin @error('email_pin') is-invalid @enderror" type="password" name="email_pin" id="email_pin"
+               inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••" autocomplete="current-password"
+               @error('email_pin') aria-invalid="true" aria-describedby="email_pin-error" @enderror>
+        @error('email_pin') <div class="error-text" id="email_pin-error">{{ $message }}</div> @enderror
+    </div>
+    <button type="submit" class="btn btn-block">Simpan Email</button>
+</form>
+
+<form action="{{ route('pin.update') }}" method="POST" class="panel form-card">
+    @csrf
+    @method('PUT')
+    <h2 class="label">Ganti PIN</h2>
+    @foreach (['current_pin' => 'PIN lama', 'pin' => 'PIN baru', 'pin_confirmation' => 'Ulangi PIN baru'] as $field => $label)
+        <div class="field">
+            <label class="label" for="{{ $field }}">{{ $label }}</label>
+            <input class="input input-pin @error($field) is-invalid @enderror" type="password" name="{{ $field }}" id="{{ $field }}"
+                   inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••"
+                   autocomplete="{{ $field === 'current_pin' ? 'current-password' : 'new-password' }}"
+                   @error($field) aria-invalid="true" aria-describedby="{{ $field }}-error" @enderror>
+            @error($field) <div class="error-text" id="{{ $field }}-error">{{ $message }}</div> @enderror
+        </div>
+    @endforeach
+    <button type="submit" class="btn btn-block">Simpan PIN</button>
+</form>
+
 <ul class="panel list">
     <li>
         <a href="{{ route('categories.index') }}" class="list-item">
@@ -59,6 +100,26 @@
         </form>
     </li>
 </ul>
+
+<p class="auth-switch"><a href="{{ route('privacy') }}">Kebijakan Privasi</a></p>
+
+<div class="danger-zone">
+    <form action="{{ route('account.destroy') }}" method="POST" class="panel form-card"
+          onsubmit="return confirm('Hapus akun beserta SEMUA data keuanganmu? Ini tidak bisa dibatalkan.')">
+        @csrf
+        @method('DELETE')
+        <h2 class="label">Hapus Akun</h2>
+        <p class="list-sub">Semua akun, transaksi, kategori, dan transfer milikmu akan dihapus permanen.</p>
+        <div class="field">
+            <label class="label" for="delete_pin">Masukkan PIN untuk konfirmasi</label>
+            <input class="input input-pin @error('delete_pin') is-invalid @enderror" type="password" name="delete_pin" id="delete_pin"
+                   inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="••••••" autocomplete="current-password"
+                   @error('delete_pin') aria-invalid="true" aria-describedby="delete_pin-error" @enderror>
+            @error('delete_pin') <div class="error-text" id="delete_pin-error">{{ $message }}</div> @enderror
+        </div>
+        <button type="submit" class="btn btn-danger btn-block"><x-icon name="trash" size="18" /> Hapus Akun Saya</button>
+    </form>
+</div>
 
 <script>
     (function () {

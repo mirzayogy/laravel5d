@@ -7,5 +7,5 @@
         <span class="wcard-type">{{ \App\Models\Account::TYPE_LABELS[$account->type] ?? $account->type }}</span>
     </span>
     <span class="wcard-balance money">{{ $account->balance < 0 ? '-' : '' }}Rp {{ number_format(abs($account->balance), 0, ',', '.') }}</span>
-    <span class="wcard-foot">UangKu · {{ \App\Models\Account::COLORS[$account->color][0] ?? '' }}</span>
+    <span class="wcard-foot">Sakuria · {{ \App\Models\Account::COLORS[$account->color][0] ?? '' }}</span>
 </{{ $tag }}>

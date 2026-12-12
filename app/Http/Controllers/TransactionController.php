@@ -19,12 +19,14 @@ class TransactionController extends Controller
             'type'        => ['nullable', Rule::in(['income', 'expense'])],
             'account_id'  => ['nullable', 'integer'],
             'category_id' => ['nullable', 'integer'],
+            'q'           => ['nullable', 'string', 'max:100'],
         ]);
 
         $base = Transaction::query()
             ->when($request->filled('type'), fn ($q) => $q->where('type', $request->type))
             ->when($request->filled('account_id'), fn ($q) => $q->where('account_id', $request->account_id))
             ->when($request->filled('category_id'), fn ($q) => $q->where('category_id', $request->category_id))
+            ->when($request->filled('q'), fn ($q) => $q->where('description', 'like', '%' . $request->q . '%'))
             ->when($request->filled('month'), function ($q) use ($request) {
                 $date = Carbon::createFromFormat('!Y-m', $request->month);
                 $q->whereBetween('transaction_date', [
