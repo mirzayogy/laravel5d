@@ -13,17 +13,19 @@ return new class extends Migration
 
     public function up(): void
     {
-        foreach (self::MAP as $emoji => $name) {
-            DB::table('categories')->where('icon', $emoji)->update(['icon' => $name]);
-        }
-        // Emoji lain di luar daftar: tampil sebagai huruf awal nama kategori
-        DB::table('categories')->whereNotIn('icon', array_values(self::MAP))->update(['icon' => null]);
+        // Dicocokkan di PHP, bukan di SQL: collation MySQL utf8mb4_unicode_ci menganggap semua emoji sama,
+        // sehingga where('icon', '💰') ikut mengenai 🍔, 🚗, dst.
+        DB::table('categories')->whereNotNull('icon')->get(['id', 'icon'])->each(function ($row) {
+            $icon = self::MAP[$row->icon] ?? (array_key_exists($row->icon, \App\Models\Category::ICONS) ? $row->icon : null);
+            DB::table('categories')->where('id', $row->id)->update(['icon' => $icon]);
+        });
     }
 
     public function down(): void
     {
-        foreach (self::MAP as $emoji => $name) {
-            DB::table('categories')->where('icon', $name)->update(['icon' => $emoji]);
-        }
+        $back = array_flip(self::MAP);
+        DB::table('categories')->whereNotNull('icon')->get(['id', 'icon'])->each(function ($row) use ($back) {
+            DB::table('categories')->where('id', $row->id)->update(['icon' => $back[$row->icon] ?? null]);
+        });
     }
 };

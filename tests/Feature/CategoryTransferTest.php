@@ -117,14 +117,14 @@ class CategoryTransferTest extends TestCase
     public function test_old_emoji_icons_are_converted_to_svg(): void
     {
         $user = \App\Models\User::first() ?? \App\Models\User::factory()->create();
-        $ids = collect(['🍔', '🦄', 'utensils'])->map(fn ($icon) => \Illuminate\Support\Facades\DB::table('categories')->insertGetId([
+        $ids = collect(['🍔', '🦄', 'utensils', '💰', '🚗'])->map(fn ($icon) => \Illuminate\Support\Facades\DB::table('categories')->insertGetId([
             'user_id' => $user->id, 'name' => 'K' . $icon, 'type' => 'expense', 'icon' => $icon,
             'created_at' => now(), 'updated_at' => now(),
         ]));
 
         (require database_path('migrations/2026_12_13_300000_convert_category_emoji_to_svg_icons.php'))->up();
 
-        $this->assertSame(['utensils', null, 'utensils'], $ids->map(fn ($id) => Category::withoutGlobalScopes()->find($id)->icon)->all());
+        $this->assertSame(['utensils', null, 'utensils', 'banknote', 'car'], $ids->map(fn ($id) => Category::withoutGlobalScopes()->find($id)->icon)->all());
 
         $this->post(route('categories.store'), ['name' => 'Aneh', 'type' => 'expense', 'icon' => '🦄'])->assertSessionHasErrors('icon');
         $this->get(route('categories.index'))->assertOk()->assertSee('<svg', false);
