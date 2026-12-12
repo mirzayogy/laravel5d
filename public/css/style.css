@@ -703,3 +703,9 @@ a.pager-item:hover { background: var(--surface-2); border-color: var(--border-st
 .landing-features .cat-icon, .landing-install .cat-icon { flex-shrink: 0; color: var(--primary-text); }
 .landing-install { margin-top: 12px; }
 .landing-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; font-size: 14px; color: var(--muted); }
+
+/* Halaman error */
+.error-card { text-align: center; }
+.error-card img { margin: 0 auto 12px; display: block; }
+.error-code { font-size: 14px; font-weight: 700; letter-spacing: .08em; color: var(--primary-text); }
+.error-actions { display: grid; gap: 10px; margin-top: 24px; }
