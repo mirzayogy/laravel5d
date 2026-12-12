@@ -47,13 +47,7 @@ class TransactionController extends Controller
     {
         $data = $this->validated($request);
 
-        DB::transaction(function () use ($data) {
-            $account = Account::lockForUpdate()->findOrFail($data['account_id']);
-
-            Transaction::create($data);
-
-            $account->increment('balance', $this->delta($data['type'], $data['amount']));
-        });
+        Transaction::record($data);
 
         return redirect()->route('transactions.index')
             ->with('success', 'Transaksi berhasil ditambahkan.');
@@ -82,11 +76,11 @@ class TransactionController extends Controller
 
             // 1) Batalkan efek transaksi lama pada akun lama
             $accounts[$transaction->account_id]
-                ->increment('balance', -$this->delta($transaction->type, $transaction->amount));
+                ->increment('balance', -Transaction::delta($transaction->type, $transaction->amount));
 
             // 2) Terapkan efek transaksi baru pada akun baru
             $accounts[(int) $data['account_id']]
-                ->increment('balance', $this->delta($data['type'], $data['amount']));
+                ->increment('balance', Transaction::delta($data['type'], $data['amount']));
 
             $transaction->update($data);
         });
@@ -102,7 +96,7 @@ class TransactionController extends Controller
             $account = Account::lockForUpdate()->findOrFail($transaction->account_id);
 
             // Batalkan efek transaksi terhadap saldo
-            $account->increment('balance', -$this->delta($transaction->type, $transaction->amount));
+            $account->increment('balance', -Transaction::delta($transaction->type, $transaction->amount));
 
             $transaction->delete();
         });
@@ -177,17 +171,17 @@ class TransactionController extends Controller
             });
     }
 
-    /**
-     * Pengaruh transaksi ke saldo: income = +amount, expense = -amount.
-     */
-    private function delta(string $type, $amount): float
-    {
-        return $type === 'income' ? (float) $amount : -(float) $amount;
-    }
-
     private function validated(Request $request): array
     {
-        return $request->validate([
+        return $request->validate(self::rules($request) + [
+            'transaction_date' => ['required', 'date'],
+        ]);
+    }
+
+    /** Aturan bersama transaksi & transaksi berulang: akun dan kategori harus milik user, tipe kategori harus cocok */
+    public static function rules(Request $request): array
+    {
+        return [
             'account_id' => [
                 'required',
                 'integer',
@@ -203,8 +197,7 @@ class TransactionController extends Controller
                     ->where('type', $request->input('type')),
             ],
             'amount'           => ['required', 'numeric', 'min:0.01', 'max:9999999999999'],
-            'transaction_date' => ['required', 'date'],
             'description'      => ['nullable', 'string', 'max:500'],
-        ]);
+        ];
     }
 }

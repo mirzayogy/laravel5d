@@ -51,6 +51,9 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         $used = $category->transactions()->count();
+        if (\App\Models\RecurringTransaction::where('category_id', $category->id)->exists()) {
+            return back()->with('error', "Kategori \"{$category->name}\" masih dipakai transaksi berulang. Hentikan jadwalnya dulu.");
+        }
         if ($used > 0) {
             return back()->with('error', "Kategori \"{$category->name}\" masih dipakai {$used} transaksi, jadi tidak bisa dihapus.");
         }

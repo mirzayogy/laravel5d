@@ -88,6 +88,13 @@
         </a>
     </li>
     <li>
+        <a href="{{ route('recurring.index') }}" class="list-item">
+            <span class="cat-icon" aria-hidden="true"><x-icon name="repeat" /></span>
+            <span class="list-body"><span class="list-title">Transaksi Berulang</span></span>
+            <x-icon name="chevron-right" size="18" />
+        </a>
+    </li>
+    <li>
         <a href="{{ route('transactions.export') }}" class="list-item" download>
             <span class="cat-icon" aria-hidden="true"><x-icon name="list" /></span>
             <span class="list-body"><span class="list-title">Unduh Semua Transaksi (CSV)</span></span>

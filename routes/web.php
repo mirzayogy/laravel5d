@@ -9,6 +9,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TransferController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\RecurringTransactionController;
 
 Route::view('/privasi', 'privacy')->name('privacy');
 // Tamu melihat halaman depan, pengguna yang sudah masuk langsung ke Beranda
@@ -37,6 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/transactions/ekspor', [TransactionController::class, 'export'])->name('transactions.export');
     Route::resource('transactions', TransactionController::class)->except('show');
     Route::resource('categories', CategoryController::class)->except('show');
+    Route::resource('recurring', RecurringTransactionController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::resource('transfers', TransferController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::get('/anggaran', [BudgetController::class, 'index'])->name('budgets.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
