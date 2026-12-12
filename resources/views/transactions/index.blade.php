@@ -73,6 +73,9 @@
             <button type="submit" class="btn">Terapkan</button>
             <a href="{{ route('transactions.index') }}" class="btn btn-ghost">Reset</a>
         </div>
+        <a href="{{ route('transactions.export', request()->query()) }}" class="btn btn-ghost btn-block" download>
+            <x-icon name="list" size="18" /> Unduh CSV (sesuai filter)
+        </a>
     </form>
 </details>
 

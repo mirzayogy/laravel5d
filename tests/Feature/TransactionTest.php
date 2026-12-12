@@ -79,6 +79,30 @@ class TransactionTest extends TestCase
             ->assertSee('Kopi susu')->assertDontSee('Bensin motor');
     }
 
+    public function test_csv_export_follows_filter_and_blocks_formulas(): void
+    {
+        $bank = Account::create(['name' => 'Bank', 'type' => 'bank', 'balance' => 0]);
+        $tx = fn ($type, $cat, $amount, $desc) => Transaction::create([
+            'account_id' => $bank->id, 'category_id' => $this->cat($cat), 'type' => $type,
+            'amount' => $amount, 'transaction_date' => '2026-12-01', 'description' => $desc,
+        ]);
+        $tx('expense', 'Makan & Minum', 100, '=HYPERLINK("http://jahat")');
+        $tx('expense', 'Makan & Minum', 1500.5, 'Kopi');
+        $tx('income', 'Gaji', 5000000, 'Gaji Desember');
+
+        $csv = $this->get(route('transactions.export', ['type' => 'expense']))->assertOk()->streamedContent();
+
+        $this->assertStringStartsWith("\xEF\xBB\xBFTanggal;Tipe;Akun;Kategori;Jumlah;Keterangan", $csv);
+        $this->assertStringContainsString(';100;', $csv);
+        $this->assertStringContainsString(';1500,5;', $csv);
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+        $this->assertStringNotContainsString('Gaji Desember', $csv); // filter tipe ikut berlaku
+
+        // Data pengguna lain tidak ikut terunduh
+        $this->actingAs(User::factory()->create(['phone' => '089999999998']));
+        $this->assertStringNotContainsString('Kopi', $this->get(route('transactions.export'))->streamedContent());
+    }
+
     public function test_delete_account_removes_only_own_data(): void
     {
         $makeData = function () {

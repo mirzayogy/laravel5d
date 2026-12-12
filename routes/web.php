@@ -34,6 +34,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('accounts', AccountController::class);
+    Route::get('/transactions/ekspor', [TransactionController::class, 'export'])->name('transactions.export');
     Route::resource('transactions', TransactionController::class)->except('show');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('transfers', TransferController::class)->only(['index', 'create', 'store', 'destroy']);

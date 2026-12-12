@@ -14,26 +14,7 @@ class TransactionController extends Controller
 {
     public function index(Request $request)
     {
-        $request->validate([
-            'month'       => ['nullable', 'date_format:Y-m'],
-            'type'        => ['nullable', Rule::in(['income', 'expense'])],
-            'account_id'  => ['nullable', 'integer'],
-            'category_id' => ['nullable', 'integer'],
-            'q'           => ['nullable', 'string', 'max:100'],
-        ]);
-
-        $base = Transaction::query()
-            ->when($request->filled('type'), fn ($q) => $q->where('type', $request->type))
-            ->when($request->filled('account_id'), fn ($q) => $q->where('account_id', $request->account_id))
-            ->when($request->filled('category_id'), fn ($q) => $q->where('category_id', $request->category_id))
-            ->when($request->filled('q'), fn ($q) => $q->where('description', 'like', '%' . $request->q . '%'))
-            ->when($request->filled('month'), function ($q) use ($request) {
-                $date = Carbon::createFromFormat('!Y-m', $request->month);
-                $q->whereBetween('transaction_date', [
-                    $date->copy()->startOfMonth()->toDateString(),
-                    $date->copy()->endOfMonth()->toDateString(),
-                ]);
-            });
+        $base = $this->filtered($request);
 
         $totalIncome  = (clone $base)->where('type', 'income')->sum('amount');
         $totalExpense = (clone $base)->where('type', 'expense')->sum('amount');
@@ -128,6 +109,72 @@ class TransactionController extends Controller
 
         return redirect()->route('transactions.index')
             ->with('success', 'Transaksi berhasil dihapus.');
+    }
+
+    /** Unduh transaksi sesuai filter aktif sebagai CSV (format Excel Indonesia: pemisah titik koma, desimal koma) */
+    public function export(Request $request)
+    {
+        $rows = $this->filtered($request)->with(['account', 'category'])
+            ->orderByDesc('transaction_date')->orderByDesc('id');
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF"); // BOM agar Excel membaca UTF-8
+            fputcsv($out, ['Tanggal', 'Tipe', 'Akun', 'Kategori', 'Jumlah', 'Keterangan'], ';');
+            foreach ($rows->lazy() as $t) {
+                fputcsv($out, [
+                    $t->transaction_date->format('Y-m-d'),
+                    $t->type === 'income' ? 'Pemasukan' : 'Pengeluaran',
+                    self::csvText($t->account?->name),
+                    self::csvText($t->category?->name),
+                    self::csvAmount((string) $t->amount),
+                    self::csvText($t->description),
+                ], ';');
+            }
+            fclose($out);
+        }, 'sakuria-transaksi-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** "150000.00" -> "150000", "1500.50" -> "1500,5" (desimal koma ala Indonesia) */
+    private static function csvAmount(string $amount): string
+    {
+        if (str_contains($amount, '.')) {
+            $amount = rtrim(rtrim($amount, '0'), '.');
+        }
+
+        return str_replace('.', ',', $amount);
+    }
+
+    /** Cegah CSV/formula injection: teks yang diawali = + - @ dianggap rumus oleh Excel */
+    private static function csvText(?string $text): string
+    {
+        $text = (string) $text;
+
+        return preg_match('/^[=+\-@\t\r]/', $text) ? "'" . $text : $text;
+    }
+
+    private function filtered(Request $request)
+    {
+        $request->validate([
+            'month'       => ['nullable', 'date_format:Y-m'],
+            'type'        => ['nullable', Rule::in(['income', 'expense'])],
+            'account_id'  => ['nullable', 'integer'],
+            'category_id' => ['nullable', 'integer'],
+            'q'           => ['nullable', 'string', 'max:100'],
+        ]);
+
+        return Transaction::query()
+            ->when($request->filled('type'), fn ($q) => $q->where('type', $request->type))
+            ->when($request->filled('account_id'), fn ($q) => $q->where('account_id', $request->account_id))
+            ->when($request->filled('category_id'), fn ($q) => $q->where('category_id', $request->category_id))
+            ->when($request->filled('q'), fn ($q) => $q->where('description', 'like', '%' . $request->q . '%'))
+            ->when($request->filled('month'), function ($q) use ($request) {
+                $date = Carbon::createFromFormat('!Y-m', $request->month);
+                $q->whereBetween('transaction_date', [
+                    $date->copy()->startOfMonth()->toDateString(),
+                    $date->copy()->endOfMonth()->toDateString(),
+                ]);
+            });
     }
 
     /**
