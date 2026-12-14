@@ -16,7 +16,8 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
-
+    use \App\Models\Concerns\HasKostRelations;
+    
     /**
      * Get the attributes that should be cast.
      *
