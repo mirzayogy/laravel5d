@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Order extends Model
 {
+    public const STATUS = ['pending', 'paid', 'shipped', 'completed', 'cancelled'];
+
     protected $fillable = ['user_id', 'order_number', 'status', 'total_amount', 'ordered_at'];
 
     protected $casts = [
@@ -30,5 +32,10 @@ class Order extends Model
         return $this->belongsToMany(Product::class, 'order_items')
             ->withPivot(['quantity', 'unit_price', 'subtotal'])
             ->withTimestamps();
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 }

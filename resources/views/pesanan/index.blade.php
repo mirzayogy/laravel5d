@@ -19,6 +19,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+            @include('layouts.components.alert')
             <div class="card mb-4">
                 <div class="card-header">
                     <div class="row g-2 align-items-center">
@@ -36,6 +37,9 @@
                                 </select>
                                 <button type="submit" class="btn btn-sm btn-primary">Filter</button>
                                 <a href="{{ route('pesanan.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                                <a href="{{ route('pesanan.create') }}" class="btn btn-sm btn-success">
+                                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Buat Pesanan
+                                </a>
                             </form>
                         </div>
                     </div>
