@@ -1,58 +1,175 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PenyewaanCamp: Sistem Informasi Penyewaan Alat Camping
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+PenyewaanCamp adalah aplikasi web penyewaan alat camping berbasis **Laravel**, **Blade**, dan **Tailwind CSS**. Aplikasi ini mengelola data alat dan paket sewa, transaksi penyewaan, pembayaran, pengembalian alat beserta denda keterlambatan, serta ulasan dari penyewa.
 
-## About Laravel
+| | |
+|---|---|
+| **Mahasiswa** | Maulida Hasanah |
+| **NPM** | 2410010242 |
+| **Kelas** | TI 5D REG BJB |
+| **Repository** | [maulidahasanah14/laravel5d](https://github.com/maulidahasanah14/laravel5d) |
+| **Fase saat ini** | P01: Database Design and Table Relationships |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tech Stack
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.2+ dan Laravel
+- Blade + Tailwind CSS
+- MySQL / MariaDB
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Daftar Tabel (12 tabel)
 
-## Learning Laravel
+| No | Tabel | Keterangan |
+|---|---|---|
+| 1 | `users` | Akun pengguna (admin dan penyewa) |
+| 2 | `profiles` | Data diri penyewa (NIK, alamat, no. HP, foto KTP) |
+| 3 | `categories` | Kategori alat (tenda, carrier, alat masak, sleeping bag, dll.) |
+| 4 | `equipment` | Data alat camping beserta stok dan harga sewa per hari |
+| 5 | `equipment_images` | Foto-foto alat camping |
+| 6 | `packages` | Paket sewa (misalnya Paket Hemat 2 Orang) |
+| 7 | `equipment_package` | Pivot isi paket (alat ↔ paket) |
+| 8 | `rentals` | Transaksi penyewaan |
+| 9 | `equipment_rental` | Pivot detail alat yang disewa per transaksi |
+| 10 | `payments` | Pembayaran transaksi (DP dan pelunasan) |
+| 11 | `returns` | Pengembalian alat (kondisi dan denda) |
+| 12 | `reviews` | Ulasan penyewa terhadap alat |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Entity Relationship Diagram
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```mermaid
+erDiagram
+    USERS ||--|| PROFILES : "has one"
+    USERS ||--o{ RENTALS : "makes"
+    CATEGORIES ||--o{ EQUIPMENT : "has many"
+    EQUIPMENT ||--o{ EQUIPMENT_IMAGES : "has many"
+    PACKAGES }o--o{ EQUIPMENT : "contains (equipment_package)"
+    RENTALS }o--o{ EQUIPMENT : "rents (equipment_rental)"
+    RENTALS ||--o{ PAYMENTS : "has many"
+    RENTALS ||--o| RETURNS : "has one"
+    USERS }o--o{ EQUIPMENT : "reviews (reviews)"
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+    USERS {
+        bigint id PK
+        string name
+        string email
+        string password
+        enum role "admin, customer"
+    }
+    PROFILES {
+        bigint id PK
+        bigint user_id FK
+        string nik
+        string phone
+        text address
+        string id_card_photo
+    }
+    CATEGORIES {
+        bigint id PK
+        string name
+        string slug
+    }
+    EQUIPMENT {
+        bigint id PK
+        bigint category_id FK
+        string name
+        text description
+        int stock
+        decimal price_per_day
+        enum condition "good, minor_damage, broken"
+    }
+    EQUIPMENT_IMAGES {
+        bigint id PK
+        bigint equipment_id FK
+        string image_path
+    }
+    PACKAGES {
+        bigint id PK
+        string name
+        decimal price_per_day
+    }
+    EQUIPMENT_PACKAGE {
+        bigint package_id FK
+        bigint equipment_id FK
+        int quantity
+    }
+    RENTALS {
+        bigint id PK
+        bigint user_id FK
+        string rental_code
+        date start_date
+        date end_date
+        decimal total_price
+        enum status "pending, ongoing, returned, cancelled"
+    }
+    EQUIPMENT_RENTAL {
+        bigint rental_id FK
+        bigint equipment_id FK
+        int quantity
+        decimal price_per_day
+        decimal subtotal
+    }
+    PAYMENTS {
+        bigint id PK
+        bigint rental_id FK
+        decimal amount
+        enum method "cash, transfer, ewallet"
+        enum type "dp, full"
+        timestamp paid_at
+    }
+    RETURNS {
+        bigint id PK
+        bigint rental_id FK
+        date returned_at
+        int late_days
+        decimal late_fee
+        text condition_notes
+    }
+    REVIEWS {
+        bigint id PK
+        bigint user_id FK
+        bigint equipment_id FK
+        tinyint rating
+        text comment
+        timestamp reviewed_at
+    }
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Jenis Relasi
 
-## Contributing
+| Jenis relasi | Contoh di PenyewaanCamp | Eloquent |
+|---|---|---|
+| One-to-One | `users` → `profiles`, `rentals` → `returns` | `hasOne` / `belongsTo` |
+| One-to-Many | `categories` → `equipment`, `users` → `rentals`, `rentals` → `payments`, `equipment` → `equipment_images` | `hasMany` / `belongsTo` |
+| Many-to-Many | `packages` ↔ `equipment` lewat `equipment_package` | `belongsToMany` |
+| Many-to-Many + data pivot | `rentals` ↔ `equipment` (`quantity`, `price_per_day`, `subtotal`), `users` ↔ `equipment` lewat `reviews` (`rating`, `comment`, `reviewed_at`) | `belongsToMany()->withPivot()` |
+| Has-Many-Through | `users` → `rentals` → `payments` | `hasManyThrough` |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Dokumentasi
 
-## Code of Conduct
+- ERD lengkap: [`docs/database/erd.md`](docs/database/erd.md)
+- Progress report: [`docs/progress/P01-database-design.md`](docs/progress/P01-database-design.md)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Progress per Fase
 
-## Security Vulnerabilities
+| Fase | Branch | Status |
+|---|---|---|
+| P01 Database Design | `feature/p01-database-design` | 🚧 In progress |
+| P02 Application | `feature/p02-application` | ⏳ Belum |
+| P03 UI and Features | `feature/p03-ui-and-features` | ⏳ Belum |
+| P04 Dashboard and CRUD | `feature/p04-dashboard-and-crud` | ⏳ Belum |
+| P05 Auth, Reports, Scheduler | `feature/p05-auth-reports-scheduler` | ⏳ Belum |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Menjalankan Proyek
+
+```bash
+git clone https://github.com/maulidahasanah14/laravel5d.git
+cd laravel5d
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyek ini dibangun di atas framework Laravel yang berlisensi [MIT](https://opensource.org/licenses/MIT).
