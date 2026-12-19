@@ -19,6 +19,7 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+            @include('layouts.components.alert')
             <div class="card mb-4">
                 <div class="card-header">
                     <div class="row g-2 align-items-center">
@@ -42,6 +43,9 @@
                                     <i class="bi bi-search me-1" aria-hidden="true"></i> Cari
                                 </button>
                                 <a href="{{ route('produk.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                                <a href="{{ route('produk.create') }}" class="btn btn-sm btn-success">
+                                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah
+                                </a>
                             </form>
                         </div>
                     </div>
@@ -51,26 +55,54 @@
                         <thead>
                             <tr>
                                 <th style="width: 10px">#</th>
+                                <th style="width: 70px">Foto</th>
                                 <th>SKU</th>
                                 <th>Nama Produk</th>
                                 <th>Kategori</th>
                                 <th class="text-end">Harga</th>
                                 <th class="text-end">Stok</th>
+                                <th>Status</th>
+                                <th style="width: 140px">Opsi</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($semua_produk as $produk)
                                 <tr class="align-middle">
                                     <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        @if ($produk->cover)
+                                            <img src="{{ $produk->cover->url() }}" alt="Foto {{ $produk->name }}"
+                                                class="rounded" style="width: 56px; height: 56px; object-fit: cover;" />
+                                        @else
+                                            <span class="text-secondary">-</span>
+                                        @endif
+                                    </td>
                                     <td>{{ $produk->sku }}</td>
                                     <td>{{ $produk->name }}</td>
                                     <td><span class="badge text-bg-secondary">{{ $produk->category->name }}</span></td>
                                     <td class="text-end">Rp {{ number_format($produk->price, 0, ',', '.') }}</td>
                                     <td class="text-end">{{ $produk->stock }}</td>
+                                    <td>
+                                        <span class="badge text-bg-{{ $produk->status === 'aktif' ? 'success' : 'secondary' }}">
+                                            {{ \App\Models\Product::STATUS[$produk->status] ?? $produk->status }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('produk.edit', $produk) }}" class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Ubah</span>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                            data-bs-target="#modal-hapus-{{ $produk->id }}">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Hapus</span>
+                                        </button>
+                                        @include('produk.modal-hapus')
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-secondary">Produk tidak ditemukan.</td>
+                                    <td colspan="9" class="text-center text-secondary">Produk tidak ditemukan.</td>
                                 </tr>
                             @endforelse
                         </tbody>

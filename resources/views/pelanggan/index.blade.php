@@ -19,9 +19,21 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+            @include('layouts.components.alert')
             <div class="card mb-4">
                 <div class="card-header">
-                    <h3 class="card-title">Daftar Pelanggan</h3>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-4">
+                            <h3 class="card-title">Daftar Pelanggan</h3>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <div class="d-flex flex-wrap justify-content-md-end gap-2">
+                                <a href="{{ route('pelanggan.create') }}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="card-body">
                     <table class="table table-bordered">
@@ -34,6 +46,7 @@
                                 <th>Kota</th>
                                 <th class="text-end">Pesanan</th>
                                 <th class="text-end">Total Belanja</th>
+                                <th style="width: 140px">Opsi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -46,10 +59,22 @@
                                     <td>{{ $pelanggan->profile?->city ?? '-' }}</td>
                                     <td class="text-end">{{ $pelanggan->orders_count }}</td>
                                     <td class="text-end">Rp {{ number_format($pelanggan->total_belanja ?? 0, 0, ',', '.') }}</td>
+                                    <td>
+                                        <a href="{{ route('pelanggan.edit', $pelanggan) }}" class="btn btn-sm btn-warning">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Ubah</span>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                                            data-bs-target="#modal-hapus-{{ $pelanggan->id }}">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
+                                            <span class="visually-hidden">Hapus</span>
+                                        </button>
+                                        @include('pelanggan.modal-hapus')
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="text-center text-secondary">Belum ada data pelanggan.</td>
+                                    <td colspan="8" class="text-center text-secondary">Belum ada data pelanggan.</td>
                                 </tr>
                             @endforelse
                         </tbody>
