@@ -3,12 +3,12 @@
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
+        <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Image-->
             <img src="./dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">AdminLTE 4</span>
+            <span class="brand-text fw-light">Toko Online Mini</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->
@@ -20,11 +20,41 @@
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
                 <li class="nav-item">
-                    <a href="/" class="nav-link active">
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->is('/', 'dashboard') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
+                <li class="nav-header">TOKO ONLINE</li>
+                <li class="nav-item">
+                    <a href="{{ route('kategori.index') }}"
+                        class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-tags"></i>
+                        <p>Kategori</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('produk.index') }}"
+                        class="nav-link {{ request()->routeIs('produk.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-box-seam"></i>
+                        <p>Produk</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('pelanggan.index') }}"
+                        class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-people"></i>
+                        <p>Pelanggan</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('pesanan.index') }}"
+                        class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-cart"></i>
+                        <p>Pesanan</p>
+                    </a>
+                </li>
+                <li class="nav-header">LAINNYA</li>
                 <li class="nav-item">
                     <a href="{{ route('tables') }}" class="nav-link">
                         <i class="nav-icon bi bi-file-earmark-text"></i>
