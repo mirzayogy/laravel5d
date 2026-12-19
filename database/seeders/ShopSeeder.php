@@ -85,6 +85,11 @@ class ShopSeeder extends Seeder
             ['rudi@example.com', 'ORD-20261210-004', 'pending', '2026-12-10 16:45:00', [['FSH-002', 1], ['FSH-003', 2], ['ELK-002', 1]]],
             ['dewi@example.com', 'ORD-20261212-005', 'completed', '2026-12-12 08:20:00', [['RMH-003', 1]]],
             ['siti@example.com', 'ORD-20261215-006', 'pending', '2026-12-15 19:05:00', [['ELK-002', 2], ['FSH-001', 1]]],
+            // Pesanan bulan sebelumnya, agar grafik pendapatan punya beberapa bulan data
+            ['budi@example.com', 'ORD-20261015-007', 'completed', '2026-10-15 11:00:00', [['ELK-002', 1], ['FSH-001', 2]]],
+            ['dewi@example.com', 'ORD-20261103-008', 'completed', '2026-11-03 13:20:00', [['RMH-002', 2]]],
+            ['rudi@example.com', 'ORD-20261118-009', 'shipped', '2026-11-18 09:40:00', [['ELK-001', 1], ['FSH-003', 1]]],
+            ['siti@example.com', 'ORD-20261125-010', 'completed', '2026-11-25 15:10:00', [['RMH-001', 3], ['FSH-002', 1]]],
         ];
 
         foreach ($pesanan as [$email, $nomor, $status, $waktu, $items]) {
@@ -114,6 +119,27 @@ class ShopSeeder extends Seeder
             }
 
             $order->update(['total_amount' => $total]);
+
+            // Pembayaran: pesanan yang sudah Paid dan seterusnya punya transfer terverifikasi,
+            // satu pesanan Pending punya transfer yang menunggu verifikasi.
+            if (in_array($status, ['paid', 'shipped', 'completed'], true)) {
+                $order->payments()->create([
+                    'method' => 'transfer',
+                    'amount' => $total,
+                    'status' => 'verified',
+                    'note' => 'Data contoh',
+                    'paid_at' => $waktu,
+                    'verified_at' => $waktu,
+                ]);
+            } elseif ($nomor === 'ORD-20261210-004') {
+                $order->payments()->create([
+                    'method' => 'transfer',
+                    'amount' => $total,
+                    'status' => 'pending',
+                    'note' => 'Menunggu verifikasi',
+                    'paid_at' => $waktu,
+                ]);
+            }
         }
     }
 }
