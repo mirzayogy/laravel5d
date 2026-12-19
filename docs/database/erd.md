@@ -109,9 +109,9 @@ Tabel bawaan Laravel. Menyimpan akun pengguna.
 
 Unique gabungan: `(order_id, product_id)`.
 
-## Rencana Relasi Eloquent
+## Relasi Eloquent
 
-Relasi berikut dirancang pada fase ini dan akan diimplementasikan di P02.
+Relasi berikut dirancang di P01 dan diimplementasikan di P02 (`app/Models`).
 
 | Jenis | Model | Method |
 |---|---|---|
@@ -122,3 +122,16 @@ Relasi berikut dirancang pada fase ini dan akan diimplementasikan di P02.
 | One-to-Many | `Order` → `OrderItem` | `Order::items()` (`hasMany`) |
 | Many-to-Many + pivot | `Order` ↔ `Product` | `Order::products()` / `Product::orders()` (`belongsToMany` via `order_items`, `withPivot`) |
 | Has-Many-Through | `User` → `OrderItem` lewat `Order` | `User::orderItems()` (`hasManyThrough`) |
+
+## Contoh Penggunaan
+
+```php
+$user->profile;                          // satu profil
+$user->orders;                           // semua pesanan user
+$user->orderItems;                       // semua item dari semua pesanan (through)
+$order->products;                        // produk dalam pesanan
+$order->products->first()->pivot->quantity;
+$category->products;                     // produk dalam kategori
+```
+
+Semua relasi di atas dapat dicoba dengan `php artisan shop:check`.

@@ -1,8 +1,8 @@
 # Toko Online Mini
 
-Toko Online Mini adalah aplikasi web e-commerce sederhana yang dibangun dengan **Laravel**. Fokus tugas ini adalah perancangan **relasi antar tabel basis data** yang nantinya diimplementasikan dengan Eloquent ORM.
+Toko Online Mini adalah aplikasi web e-commerce sederhana yang dibangun dengan **Laravel**. Fokus tugas ini adalah perancangan **relasi antar tabel basis data** yang nantinya diimplementasikan dengan migration, model Eloquent, dan seeder.
 
-## Fitur yang Dirancang
+## Fitur
 
 - Katalog produk yang dikelompokkan berdasarkan kategori
 - Profil tambahan untuk setiap pengguna (telepon, alamat, kota)
@@ -96,13 +96,19 @@ cd laravel5d
 composer install
 cp .env.example .env
 php artisan key:generate
-# atur DB_* di .env
-php artisan serve
+# atur DB_* di .env, lalu:
+php artisan migrate:fresh --seed
+php artisan shop:check
 ```
 
-## Struktur Dokumentasi
+## Struktur Project
 
 ```
+app/Models/              Model Eloquent dan relasinya
+app/Console/Commands/    Command shop:check
+database/
+  migrations/            Definisi tabel
+  seeders/               ShopSeeder (data contoh)
 docs/
   database/        Dokumentasi ERD
   progress/        Laporan progress per fase
@@ -111,7 +117,7 @@ docs/
 ## Roadmap
 
 - [x] P01: Perancangan dan dokumentasi basis data (ERD)
-- [ ] P02: Migration, model, factory, dan seeder
+- [x] P02: Migration, model, dan seeder
 - [ ] P04: Dashboard dan CRUD
 
 ## Penulis
