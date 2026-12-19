@@ -16,7 +16,7 @@
 @endsection
 
 @section('content')
-    <div class="col-12 col-sm-6 col-lg">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="info-box">
             <span class="info-box-icon text-bg-primary shadow-sm"><i class="bi bi-people-fill"></i></span>
             <div class="info-box-content">
@@ -25,44 +25,67 @@
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg">
-        <div class="info-box">
-            <span class="info-box-icon text-bg-secondary shadow-sm"><i class="bi bi-tags-fill"></i></span>
-            <div class="info-box-content">
-                <span class="info-box-text">Kategori</span>
-                <span class="info-box-number">{{ $total_kategori }}</span>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-sm-6 col-lg">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="info-box">
             <span class="info-box-icon text-bg-info shadow-sm"><i class="bi bi-box-seam-fill"></i></span>
             <div class="info-box-content">
-                <span class="info-box-text">Produk</span>
-                <span class="info-box-number">{{ $total_produk }}</span>
+                <span class="info-box-text">Produk Aktif</span>
+                <span class="info-box-number">{{ $produk_aktif }}</span>
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="info-box">
-            <span class="info-box-icon text-bg-success shadow-sm"><i class="bi bi-cart-fill"></i></span>
+            <span class="info-box-icon text-bg-secondary shadow-sm"><i class="bi bi-hourglass-split"></i></span>
             <div class="info-box-content">
-                <span class="info-box-text">Pesanan</span>
-                <span class="info-box-number">{{ $total_pesanan }}</span>
+                <span class="info-box-text">Pesanan Pending</span>
+                <span class="info-box-number">{{ $pesanan_pending }}</span>
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-lg">
+    <div class="col-12 col-sm-6 col-lg-3">
         <div class="info-box">
-            <span class="info-box-icon text-bg-warning shadow-sm"><i class="bi bi-cash-stack"></i></span>
+            <span class="info-box-icon text-bg-warning shadow-sm"><i class="bi bi-receipt"></i></span>
             <div class="info-box-content">
-                <span class="info-box-text">Nilai Pesanan</span>
-                <span class="info-box-number">Rp {{ number_format($total_nilai, 0, ',', '.') }}</span>
+                <span class="info-box-text">Pembayaran Menunggu</span>
+                <span class="info-box-number">{{ $pembayaran_menunggu }}</span>
             </div>
         </div>
     </div>
 
     <div class="col-12 col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center">
+                <h3 class="card-title me-auto">Pendapatan 6 Bulan Terakhir</h3>
+                <span class="text-secondary">
+                    Bulan ini: Rp {{ number_format($pendapatan_bulan_ini, 0, ',', '.') }}
+                </span>
+            </div>
+            <div class="card-body">
+                <canvas id="grafik-pendapatan" height="110"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">Stok Menipis (30 atau kurang)</h3>
+            </div>
+            <ul class="list-group list-group-flush">
+                @forelse ($stok_menipis as $produk)
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>{{ $produk->name }}<br><small class="text-secondary">{{ $produk->category->name }}</small></span>
+                        <span class="badge text-bg-danger">{{ $produk->stock }}</span>
+                    </li>
+                @empty
+                    <li class="list-group-item text-secondary">Semua stok aman.</li>
+                @endforelse
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
         <div class="card mb-4">
             <div class="card-header d-flex align-items-center">
                 <h3 class="card-title me-auto">Pesanan Terbaru</h3>
@@ -74,7 +97,6 @@
                         <tr>
                             <th>No. Pesanan</th>
                             <th>Pelanggan</th>
-                            <th>Item</th>
                             <th>Status</th>
                             <th class="text-end">Total</th>
                         </tr>
@@ -84,13 +106,12 @@
                             <tr class="align-middle">
                                 <td><a href="{{ route('pesanan.show', $pesanan) }}">{{ $pesanan->order_number }}</a></td>
                                 <td>{{ $pesanan->user->name }}</td>
-                                <td>{{ $pesanan->items_count }}</td>
                                 <td>@include('pesanan.status', ['status' => $pesanan->status])</td>
                                 <td class="text-end">Rp {{ number_format($pesanan->total_amount, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center text-secondary">Belum ada pesanan.</td>
+                                <td colspan="4" class="text-center text-secondary">Belum ada pesanan.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -99,48 +120,30 @@
         </div>
     </div>
 
-    <div class="col-12 col-lg-4">
+    <div class="col-12 col-lg-5">
         <div class="card mb-4">
             <div class="card-header">
-                <h3 class="card-title">Pesanan per Status</h3>
-            </div>
-            <ul class="list-group list-group-flush">
-                @forelse ($pesanan_per_status as $status => $jumlah)
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        @include('pesanan.status', ['status' => $status])
-                        <span class="fw-semibold">{{ $jumlah }}</span>
-                    </li>
-                @empty
-                    <li class="list-group-item text-secondary">Belum ada pesanan.</li>
-                @endforelse
-            </ul>
-        </div>
-    </div>
-
-    <div class="col-12 col-lg-6">
-        <div class="card mb-4">
-            <div class="card-header">
-                <h3 class="card-title">Produk Terlaris</h3>
+                <h3 class="card-title">Pembayaran Perlu Verifikasi</h3>
             </div>
             <div class="card-body">
                 <table class="table table-bordered">
                     <thead>
                         <tr>
-                            <th>Produk</th>
-                            <th>Kategori</th>
-                            <th class="text-end">Terjual</th>
+                            <th>Pesanan</th>
+                            <th>Pelanggan</th>
+                            <th class="text-end">Jumlah</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($produk_terlaris as $produk)
+                        @forelse ($pembayaran_perlu_verifikasi as $pembayaran)
                             <tr class="align-middle">
-                                <td>{{ $produk->name }}</td>
-                                <td>{{ $produk->category->name }}</td>
-                                <td class="text-end">{{ $produk->terjual ?? 0 }}</td>
+                                <td><a href="{{ route('pesanan.show', $pembayaran->order) }}">{{ $pembayaran->order->order_number }}</a></td>
+                                <td>{{ $pembayaran->order->user->name }}</td>
+                                <td class="text-end">Rp {{ number_format($pembayaran->amount, 0, ',', '.') }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-center text-secondary">Belum ada produk.</td>
+                                <td colspan="3" class="text-center text-secondary">Tidak ada pembayaran yang menunggu.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -149,35 +152,24 @@
         </div>
     </div>
 
-    <div class="col-12 col-lg-6">
-        <div class="card mb-4">
-            <div class="card-header">
-                <h3 class="card-title">Stok Menipis (30 atau kurang)</h3>
-            </div>
-            <div class="card-body">
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Produk</th>
-                            <th>Kategori</th>
-                            <th class="text-end">Stok</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($stok_menipis as $produk)
-                            <tr class="align-middle">
-                                <td>{{ $produk->name }}</td>
-                                <td>{{ $produk->category->name }}</td>
-                                <td class="text-end"><span class="badge text-bg-danger">{{ $produk->stock }}</span></td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-secondary">Semua stok aman.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        new Chart(document.getElementById('grafik-pendapatan'), {
+            type: 'bar',
+            data: {
+                labels: @json($label_bulan),
+                datasets: [{
+                    label: 'Pendapatan (Rp)',
+                    data: @json($nilai_bulan),
+                    backgroundColor: 'rgba(13, 110, 253, 0.6)',
+                    borderColor: 'rgba(13, 110, 253, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
 @endsection

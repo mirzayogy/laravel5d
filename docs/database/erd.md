@@ -9,6 +9,8 @@ erDiagram
     CATEGORIES ||--o{ PRODUCTS : "contains"
     ORDERS ||--o{ ORDER_ITEMS : "has"
     PRODUCTS ||--o{ ORDER_ITEMS : "appears in"
+    ORDERS ||--o{ PAYMENTS : "paid by"
+    PRODUCTS ||--o{ IMAGES : "has photos (morph)"
 
     USERS {
         bigint id PK
@@ -36,6 +38,7 @@ erDiagram
         string sku
         int price
         int stock
+        string status
     }
     ORDERS {
         bigint id PK
@@ -52,6 +55,23 @@ erDiagram
         int quantity
         int unit_price
         bigint subtotal
+    }
+    PAYMENTS {
+        bigint id PK
+        bigint order_id FK
+        string method
+        bigint amount
+        string proof_path
+        string status
+        timestamp paid_at
+        timestamp verified_at
+    }
+    IMAGES {
+        bigint id PK
+        string imageable_type
+        bigint imageable_id
+        string path
+        boolean is_cover
     }
 ```
 
@@ -109,6 +129,32 @@ Tabel bawaan Laravel. Menyimpan akun pengguna.
 
 Unique gabungan: `(order_id, product_id)`.
 
+### Perubahan di P04
+
+Kolom `products.status` (`aktif` atau `nonaktif`) ditambahkan, serta dua tabel baru.
+
+### payments
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint | Primary key |
+| order_id | bigint | FK ke `orders.id` (`cascadeOnDelete`) |
+| method | string(10) | `transfer` atau `tunai` |
+| amount | unsigned bigint | Jumlah pembayaran |
+| proof_path | string | Nullable, bukti transfer |
+| status | string(10) | `pending`, `verified`, atau `rejected` |
+| note | string | Nullable |
+| paid_at | timestamp | Nullable |
+| verified_at | timestamp | Nullable |
+
+### images (polymorphic)
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| id | bigint | Primary key |
+| imageable_type | string | Nama model pemilik foto |
+| imageable_id | bigint | ID pemilik foto |
+| path | string | Lokasi file di disk `public` |
+| is_cover | boolean | Foto cover |
+
 ## Relasi Eloquent
 
 Relasi berikut dirancang di P01 dan diimplementasikan di P02 (`app/Models`).
@@ -122,6 +168,8 @@ Relasi berikut dirancang di P01 dan diimplementasikan di P02 (`app/Models`).
 | One-to-Many | `Order` → `OrderItem` | `Order::items()` (`hasMany`) |
 | Many-to-Many + pivot | `Order` ↔ `Product` | `Order::products()` / `Product::orders()` (`belongsToMany` via `order_items`, `withPivot`) |
 | Has-Many-Through | `User` → `OrderItem` lewat `Order` | `User::orderItems()` (`hasManyThrough`) |
+| One-to-Many | `Order` → `Payment` | `Order::payments()` (`hasMany`) |
+| Polymorphic One-to-Many | `Product` → `Image` | `Product::images()` (`morphMany`), `Product::cover()` (`morphOne`) |
 
 ## Contoh Penggunaan
 
