@@ -8,6 +8,7 @@ Toko Online Mini adalah aplikasi web e-commerce sederhana yang dibangun dengan *
 - Profil tambahan untuk setiap pengguna (telepon, alamat, kota)
 - Pemesanan: satu pesanan berisi satu atau lebih produk lengkap dengan jumlah dan harga
 - Harga produk disimpan pada setiap item pesanan sebagai harga saat transaksi
+- Dashboard ringkasan, daftar kategori, produk (pencarian dan filter kategori), pelanggan, serta daftar dan detail pesanan dengan template AdminLTE (baca saja)
 
 ## Desain Basis Data
 
@@ -99,16 +100,19 @@ php artisan key:generate
 # atur DB_* di .env, lalu:
 php artisan migrate:fresh --seed
 php artisan shop:check
+php artisan serve
 ```
 
 ## Struktur Project
 
 ```
+app/Http/Controllers/    Dashboard, Category, Product, Customer, Order
 app/Models/              Model Eloquent dan relasinya
 app/Console/Commands/    Command shop:check
 database/
   migrations/            Definisi tabel
   seeders/               ShopSeeder (data contoh)
+resources/views/         dashboard, kategori, produk, pelanggan, pesanan
 docs/
   database/        Dokumentasi ERD
   progress/        Laporan progress per fase
@@ -118,7 +122,8 @@ docs/
 
 - [x] P01: Perancangan dan dokumentasi basis data (ERD)
 - [x] P02: Migration, model, dan seeder
-- [ ] P04: Dashboard dan CRUD
+- [x] P03: UI dan fitur dengan AdminLTE
+- [ ] P04: CRUD (tambah, ubah, hapus)
 
 ## Penulis
 
