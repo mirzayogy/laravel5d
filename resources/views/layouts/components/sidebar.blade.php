@@ -41,8 +41,9 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item {{ request()->routeIs('prodi.*', 'periode.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('prodi.*', 'periode.*') ? 'active' : '' }}">
+                <li class="nav-item {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'menu-open' : '' }}">
+                    <a href="#"
+                        class="nav-link {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-box-seam-fill"></i>
                         <p>
                             Data Master
@@ -61,6 +62,13 @@
                             <a href="{{ route('prodi.index') }}" class="nav-link">
                                 <i class="nav-icon bi bi-circle"></i>
                                 <p>Program Studi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('praktikum.index') }}"
+                                class="nav-link {{ request()->routeIs('praktikum.*') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Praktikum</p>
                             </a>
                         </li>
                         <li class="nav-item">

@@ -96,6 +96,9 @@ class PeriodeController extends Controller
      */
     public function destroy(Periode $periode)
     {
+        if ($periode->praktikum()->exists()) {
+            return back()->with('error', 'Periode tidak dapat dihapus karena masih dipakai oleh data praktikum.');
+        }
 
         $periode->delete();
 

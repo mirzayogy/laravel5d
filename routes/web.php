@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
+use App\Http\Controllers\PraktikumController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -21,3 +22,5 @@ Route::get('/laporan/periode', [PeriodeController::class, 'cetak'])->name('lapor
 
 Route::resource('prodi', ProdiController::class)->except('show');
 Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
+
+Route::resource('praktikum', PraktikumController::class)->except('show');
