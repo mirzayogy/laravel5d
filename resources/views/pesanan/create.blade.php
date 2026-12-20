@@ -39,6 +39,7 @@
                     <form action="{{ route('pesanan.store') }}" method="POST">
                         @csrf
 
+                        @if (auth()->user()->isAdmin())
                         <div class="mb-3">
                             <label for="user_id" class="form-label">Pelanggan</label>
                             <select id="user_id" name="user_id" class="form-select @error('user_id') is-invalid @enderror">
@@ -53,6 +54,9 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        @else
+                            <p class="mb-3">Pesanan atas nama <strong>{{ auth()->user()->name }}</strong></p>
+                        @endif
 
                         <label class="form-label d-block">Produk</label>
                         @error('produk')

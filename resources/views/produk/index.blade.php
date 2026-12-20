@@ -43,9 +43,11 @@
                                     <i class="bi bi-search me-1" aria-hidden="true"></i> Cari
                                 </button>
                                 <a href="{{ route('produk.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                                @if (auth()->user()->isAdmin())
                                 <a href="{{ route('produk.create') }}" class="btn btn-sm btn-success">
                                     <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah
                                 </a>
+                                @endif
                             </form>
                         </div>
                     </div>
@@ -62,7 +64,9 @@
                                 <th class="text-end">Harga</th>
                                 <th class="text-end">Stok</th>
                                 <th>Status</th>
-                                <th style="width: 140px">Opsi</th>
+                                @if (auth()->user()->isAdmin())
+                                    <th style="width: 140px">Opsi</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -87,6 +91,7 @@
                                             {{ \App\Models\Product::STATUS[$produk->status] ?? $produk->status }}
                                         </span>
                                     </td>
+                                    @if (auth()->user()->isAdmin())
                                     <td>
                                         <a href="{{ route('produk.edit', $produk) }}" class="btn btn-sm btn-warning">
                                             <i class="bi bi-pencil-square" aria-hidden="true"></i>
@@ -99,10 +104,11 @@
                                         </button>
                                         @include('produk.modal-hapus')
                                     </td>
+                                    @endif
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="9" class="text-center text-secondary">Produk tidak ditemukan.</td>
+                                    <td colspan="{{ auth()->user()->isAdmin() ? 9 : 8 }}" class="text-center text-secondary">Produk tidak ditemukan.</td>
                                 </tr>
                             @endforelse
                         </tbody>

@@ -26,13 +26,15 @@
                     </a>
                 </li>
                 <li class="nav-header">TOKO ONLINE</li>
-                <li class="nav-item">
-                    <a href="{{ route('kategori.index') }}"
-                        class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-tags"></i>
-                        <p>Kategori</p>
-                    </a>
-                </li>
+                @if (auth()->user()->isAdmin())
+                    <li class="nav-item">
+                        <a href="{{ route('kategori.index') }}"
+                            class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-tags"></i>
+                            <p>Kategori</p>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="{{ route('produk.index') }}"
                         class="nav-link {{ request()->routeIs('produk.*') ? 'active' : '' }}">
@@ -40,20 +42,23 @@
                         <p>Produk</p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ route('pelanggan.index') }}"
-                        class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-people"></i>
-                        <p>Pelanggan</p>
-                    </a>
-                </li>
+                @if (auth()->user()->isAdmin())
+                    <li class="nav-item">
+                        <a href="{{ route('pelanggan.index') }}"
+                            class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-people"></i>
+                            <p>Pelanggan</p>
+                        </a>
+                    </li>
+                @endif
                 <li class="nav-item">
                     <a href="{{ route('pesanan.index') }}"
                         class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-cart"></i>
-                        <p>Pesanan</p>
+                        <p>{{ auth()->user()->isAdmin() ? 'Pesanan' : 'Pesanan Saya' }}</p>
                     </a>
                 </li>
+                @if (auth()->user()->isAdmin())
                 <li class="nav-header">LAINNYA</li>
                 <li class="nav-item">
                     <a href="{{ route('tables') }}" class="nav-link">
@@ -126,6 +131,21 @@
                     <a href="{{ route('laporan.prodi') }}" target="_blank" class="nav-link">
                         <i class="nav-icon bi bi-file-earmark-pdf"></i>
                         <p>Laporan Prodi</p>
+                    </a>
+                    <a href="{{ route('laporan.index') }}"
+                        class="nav-link {{ request()->routeIs('laporan.index') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-bar-chart-line"></i>
+                        <p>Laporan Toko</p>
+                    </a>
+                </li>
+                @endif
+
+                <li class="nav-header">AKUN</li>
+                <li class="nav-item">
+                    <a href="{{ route('profil.edit') }}"
+                        class="nav-link {{ request()->routeIs('profil.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-person-circle"></i>
+                        <p>Profil Saya</p>
                     </a>
                 </li>
             </ul>

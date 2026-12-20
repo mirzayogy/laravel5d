@@ -23,7 +23,8 @@ class CustomerController extends Controller
 
     public function index()
     {
-        $semua_pelanggan = User::with('profile')
+        $semua_pelanggan = User::where('role', 'pelanggan')
+            ->with('profile')
             ->withCount('orders')
             ->withSum('orders as total_belanja', 'total_amount')
             ->orderBy('name')
@@ -53,6 +54,7 @@ class CustomerController extends Controller
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => $data['password'],
+                'role' => 'pelanggan',
             ]);
 
             $user->profile()->create([

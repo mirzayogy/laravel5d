@@ -16,8 +16,11 @@ class OrderController extends Controller
     {
         $status = $request->query('status');
 
+        $user = $request->user();
+
         $semua_pesanan = Order::with('user')
             ->withCount('items')
+            ->when(! $user->isAdmin(), fn ($query) => $query->where('user_id', $user->id))
             ->when(in_array($status, Order::STATUS, true), fn ($query) => $query->where('status', $status))
             ->latest('ordered_at')
             ->get();
@@ -29,7 +32,7 @@ class OrderController extends Controller
 
     public function create()
     {
-        $semua_pelanggan = User::orderBy('name')->get();
+        $semua_pelanggan = User::where('role', 'pelanggan')->orderBy('name')->get();
 
         // Produk aktif yang masih ada stok, dikelompokkan per kategori
         $produk_per_kategori = Product::with('category')
@@ -44,6 +47,11 @@ class OrderController extends Controller
 
     public function store(Request $request)
     {
+        // Pelanggan hanya bisa membuat pesanan atas namanya sendiri
+        if (! $request->user()->isAdmin()) {
+            $request->merge(['user_id' => $request->user()->id]);
+        }
+
         $request->validate([
             'user_id' => ['required', 'exists:users,id'],
             'produk' => ['required', 'array', 'min:1'],
@@ -118,6 +126,8 @@ class OrderController extends Controller
 
     public function show(Order $pesanan)
     {
+        $this->otorisasi($pesanan);
+
         $order = $pesanan->load(['user.profile', 'products', 'payments']);
 
         return view('pesanan.show', compact('order'));
@@ -147,8 +157,13 @@ class OrderController extends Controller
 
     public function cancel(Order $pesanan)
     {
-        if (! in_array($pesanan->status, ['pending', 'paid'], true)) {
-            return back()->with('error', 'Pesanan yang sudah dikirim atau selesai tidak bisa dibatalkan.');
+        $this->otorisasi($pesanan);
+
+        // Pelanggan hanya bisa membatalkan pesanan yang belum dibayar
+        $boleh = auth()->user()->isAdmin() ? ['pending', 'paid'] : ['pending'];
+
+        if (! in_array($pesanan->status, $boleh, true)) {
+            return back()->with('error', 'Pesanan dengan status ini tidak bisa dibatalkan.');
         }
 
         DB::transaction(function () use ($pesanan) {
@@ -161,5 +176,13 @@ class OrderController extends Controller
         });
 
         return back()->with('success', 'Pesanan dibatalkan dan stok dikembalikan.');
+    }
+
+    // Admin boleh mengakses semua pesanan, pelanggan hanya pesanannya sendiri
+    private function otorisasi(Order $pesanan): void
+    {
+        $user = auth()->user();
+
+        abort_unless($user->isAdmin() || $pesanan->user_id === $user->id, 403);
     }
 }

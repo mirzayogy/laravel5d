@@ -11,12 +11,18 @@ class PaymentController extends Controller
 {
     public function store(Request $request, Order $pesanan)
     {
+        $user = $request->user();
+        abort_unless($user->isAdmin() || $pesanan->user_id === $user->id, 403);
+
         if ($pesanan->status !== 'pending') {
             return back()->with('error', 'Pembayaran hanya bisa dicatat untuk pesanan berstatus Pending.');
         }
 
+        // Pelanggan hanya boleh membayar dengan transfer, pembayaran tunai dicatat admin
+        $metode = $user->isAdmin() ? array_keys(Payment::METHOD) : ['transfer'];
+
         $data = $request->validate([
-            'method' => ['required', Rule::in(array_keys(Payment::METHOD))],
+            'method' => ['required', Rule::in($metode)],
             'amount' => ['required', 'integer', 'min:1'],
             'proof' => ['nullable', 'required_if:method,transfer', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'note' => ['nullable', 'string', 'max:255'],
@@ -53,6 +59,8 @@ class PaymentController extends Controller
 
     public function verify(Payment $pembayaran)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         if ($pembayaran->status !== 'pending') {
             return back()->with('error', 'Hanya pembayaran berstatus Pending yang bisa diverifikasi.');
         }
@@ -65,6 +73,8 @@ class PaymentController extends Controller
 
     public function reject(Payment $pembayaran)
     {
+        abort_unless(auth()->user()->isAdmin(), 403);
+
         if ($pembayaran->status !== 'pending') {
             return back()->with('error', 'Hanya pembayaran berstatus Pending yang bisa ditolak.');
         }

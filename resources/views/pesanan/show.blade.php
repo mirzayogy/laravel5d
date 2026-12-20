@@ -57,7 +57,7 @@
                     <h3 class="card-title">Tindakan</h3>
                 </div>
                 <div class="card-body d-flex flex-wrap gap-2">
-                    @if ($order->status === 'paid')
+                    @if (auth()->user()->isAdmin() && $order->status === 'paid')
                         <form action="{{ route('pesanan.kirim', $order) }}" method="POST">
                             @csrf
                             <button type="submit" class="btn btn-primary">
@@ -65,7 +65,7 @@
                             </button>
                         </form>
                     @endif
-                    @if ($order->status === 'shipped')
+                    @if (auth()->user()->isAdmin() && $order->status === 'shipped')
                         <form action="{{ route('pesanan.selesai', $order) }}" method="POST">
                             @csrf
                             <button type="submit" class="btn btn-success">
@@ -73,7 +73,7 @@
                             </button>
                         </form>
                     @endif
-                    @if (in_array($order->status, ['pending', 'paid'], true))
+                    @if (in_array($order->status, auth()->user()->isAdmin() ? ['pending', 'paid'] : ['pending'], true))
                         <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
                             data-bs-target="#modal-batal">
                             <i class="bi bi-x-circle me-1" aria-hidden="true"></i> Batalkan pesanan
@@ -81,6 +81,8 @@
                     @endif
                     @if (in_array($order->status, ['completed', 'cancelled'], true))
                         <span class="text-secondary">Pesanan sudah final, tidak ada tindakan lanjutan.</span>
+                    @elseif (! auth()->user()->isAdmin() && $order->status !== 'pending')
+                        <span class="text-secondary">Pesanan Anda sedang diproses oleh admin.</span>
                     @endif
                 </div>
             </div>
@@ -162,7 +164,7 @@
                                     </td>
                                     <td>@include('pesanan.status', ['status' => $pembayaran->status])</td>
                                     <td>
-                                        @if ($pembayaran->status === 'pending')
+                                        @if (auth()->user()->isAdmin() && $pembayaran->status === 'pending')
                                             <form action="{{ route('pembayaran.verifikasi', $pembayaran) }}" method="POST" class="d-inline">
                                                 @csrf
                                                 <button type="submit" class="btn btn-sm btn-success">Verifikasi</button>
@@ -193,6 +195,7 @@
                             <div class="mb-3">
                                 <label class="form-label d-block">Metode</label>
                                 @foreach (\App\Models\Payment::METHOD as $nilai => $label)
+                                    @continue($nilai === 'tunai' && ! auth()->user()->isAdmin())
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input @error('method') is-invalid @enderror" type="radio"
                                             name="method" id="method-{{ $nilai }}" value="{{ $nilai }}"

@@ -40,6 +40,7 @@ class ProductController extends Controller
         $kategori_id = $request->query('kategori');
 
         $semua_produk = Product::with(['category', 'cover'])
+            ->when(! $request->user()->isAdmin(), fn ($query) => $query->where('status', 'aktif'))
             ->when($cari !== '', function ($query) use ($cari) {
                 $query->where(function ($q) use ($cari) {
                     $q->where('name', 'like', "%{$cari}%")

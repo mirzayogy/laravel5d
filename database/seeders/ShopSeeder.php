@@ -59,6 +59,14 @@ class ShopSeeder extends Seeder
             ['Dewi Lestari', 'dewi@example.com', '081234567804', 'Jl. Veteran No. 15', 'Banjarmasin'],
         ];
 
+        // Akun admin untuk login (password: password)
+        User::create([
+            'name' => 'Admin Toko',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
         $users = [];
         foreach ($pengguna as [$nama, $email, $telepon, $alamat, $kota]) {
             $user = User::create([
