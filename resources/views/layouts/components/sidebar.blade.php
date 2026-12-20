@@ -43,12 +43,57 @@
                         <p>Alat Camping</p>
                     </a>
                 </li>
+
                 <li class="nav-item">
                     <a href="{{ route('paket.index') }}"
                         class="nav-link {{ request()->routeIs('paket.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-box2"></i>
                         <p>Paket Sewa</p>
                     </a>
+
+                <li class="nav-item {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'menu-open' : '' }}">
+                    <a href="#"
+                        class="nav-link {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-box-seam-fill"></i>
+                        <p>
+                            Data Master
+                            <span class="nav-badge badge text-bg-secondary me-3">12</span>
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('periode.index') }}" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Periode</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('prodi.index') }}" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Program Studi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('praktikum.index') }}"
+                                class="nav-link {{ request()->routeIs('praktikum.*') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Praktikum</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Master 1</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon bi bi-circle"></i>
+                                <p>Master 2</p>
+                            </a>
+                        </li>
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('penyewaan.index') }}"
