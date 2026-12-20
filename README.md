@@ -8,7 +8,7 @@ PenyewaanCamp adalah aplikasi web penyewaan alat camping berbasis **Laravel**, *
 | **NPM** | 2410010242 |
 | **Kelas** | TI 5D REG BJB |
 | **Repository** | [maulidahasanah14/laravel5d](https://github.com/maulidahasanah14/laravel5d) |
-| **Fase saat ini** | P03: UI and Features (AdminLTE) |
+| **Fase saat ini** | P04: Dashboard and CRUD |
 
 ## Tech Stack
 
@@ -149,6 +149,7 @@ erDiagram
 - Progress report P01: [`docs/progress/P01-database-design.md`](docs/progress/P01-database-design.md)
 - Progress report P02: [`docs/progress/P02-application.md`](docs/progress/P02-application.md)
 - Progress report P03: [`docs/progress/P03-ui-and-features.md`](docs/progress/P03-ui-and-features.md)
+- Progress report P04: [`docs/progress/P04-dashboard-and-crud.md`](docs/progress/P04-dashboard-and-crud.md)
 
 ## Progress per Fase
 
@@ -157,7 +158,7 @@ erDiagram
 | P01 Database Design | `feature/p01-database-design` | 🚧 In progress |
 | P02 Application | `feature/p02-application` | 🚧 In progress |
 | P03 UI and Features | `feature/p03-ui-and-features` | 🚧 In progress |
-| P04 Dashboard and CRUD | `feature/p04-dashboard-and-crud` | ⏳ Belum |
+| P04 Dashboard and CRUD | `feature/p04-dashboard-and-crud` | 🚧 In progress |
 | P05 Auth, Reports, Scheduler | `feature/p05-auth-reports-scheduler` | ⏳ Belum |
 
 ## Menjalankan Proyek

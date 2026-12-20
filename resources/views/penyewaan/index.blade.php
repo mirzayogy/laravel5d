@@ -18,9 +18,24 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+
+            @include('layouts.components.alert')
+
             <div class="card mb-4">
                 <div class="card-header">
-                    <h3 class="card-title">Daftar Penyewaan</h3>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-4">
+                            <h3 class="card-title">Daftar Penyewaan</h3>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <div class="d-flex flex-wrap justify-content-md-end gap-2">
+                                <a href="{{ route('penyewaan.create') }}" class="btn btn-sm btn-success">
+                                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                                    Tambah Data
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="card-body">
                     <table class="table table-bordered">
@@ -55,11 +70,18 @@
                                         <span class="badge text-bg-{{ $warna }}">{{ ucfirst($rental->status) }}</span>
                                     </td>
                                     <td class="text-end">
-                                        <a href="{{ route('penyewaan.show', $rental) }}"
-                                            class="btn btn-sm btn-outline-primary"
-                                            aria-label="Detail {{ $rental->rental_code }}">
-                                            <i class="bi bi-eye" aria-hidden="true"></i>
-                                        </a>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ route('penyewaan.show', $rental) }}" class="btn btn-outline-primary"
+                                                aria-label="Detail {{ $rental->rental_code }}">
+                                                <i class="bi bi-eye" aria-hidden="true"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                                data-bs-target="#modal-hapus-{{ $rental->id }}"
+                                                aria-label="Hapus {{ $rental->rental_code }}">
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                        @include('penyewaan.modal-hapus')
                                     </td>
                                 </tr>
                             @empty

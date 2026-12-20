@@ -17,6 +17,8 @@
 @endsection
 
 @section('content')
+    @include('layouts.components.alert')
+
     @php
         $warna = match ($rental->status) {
             'pending' => 'warning',
@@ -64,6 +66,35 @@
                             <td>Rp {{ number_format($total_bayar, 0, ',', '.') }}</td>
                         </tr>
                     </table>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">Ubah Status</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('penyewaan.status', $rental) }}" method="POST" class="row g-2">
+                        @csrf
+                        @method('PATCH')
+                        <div class="col-8">
+                            <select name="status" class="form-select @error('status') is-invalid @enderror">
+                                @foreach (['pending' => 'Pending', 'ongoing' => 'Ongoing', 'returned' => 'Returned', 'cancelled' => 'Cancelled'] as $nilai => $label)
+                                    <option value="{{ $nilai }}" @selected(old('status', $rental->status) == $nilai)>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('status')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-4">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-save me-1" aria-hidden="true"></i> Simpan
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
 

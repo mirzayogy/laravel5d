@@ -18,9 +18,24 @@
 @section('content')
     <div class="row">
         <div class="col-md-12">
+
+            @include('layouts.components.alert')
+
             <div class="card mb-4">
                 <div class="card-header">
-                    <h3 class="card-title">Daftar Alat Camping</h3>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-4">
+                            <h3 class="card-title">Daftar Alat Camping</h3>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <div class="d-flex flex-wrap justify-content-md-end gap-2">
+                                <a href="{{ route('alat.create') }}" class="btn btn-sm btn-success">
+                                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                                    Tambah Data
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="card-body">
                     <form method="GET" action="{{ route('alat.index') }}" class="row g-2 mb-3">
@@ -55,6 +70,7 @@
                                 <th>Stok</th>
                                 <th>Harga / Hari</th>
                                 <th>Kondisi</th>
+                                <th style="width: 40px">Opsi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -80,10 +96,24 @@
                                         @endphp
                                         <span class="badge text-bg-{{ $warna }}">{{ $label }}</span>
                                     </td>
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{{ route('alat.edit', $alat) }}" class="btn btn-outline-secondary"
+                                                aria-label="Ubah {{ $alat->name }}">
+                                                <i class="bi bi-pencil" aria-hidden="true"></i>
+                                            </a>
+                                            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                                data-bs-target="#modal-hapus-{{ $alat->id }}"
+                                                aria-label="Hapus {{ $alat->name }}">
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
+                                            </button>
+                                        </div>
+                                        @include('alat.modal-hapus')
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center text-secondary">Alat tidak ditemukan.</td>
+                                    <td colspan="7" class="text-center text-secondary">Alat tidak ditemukan.</td>
                                 </tr>
                             @endforelse
                         </tbody>

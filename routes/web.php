@@ -19,11 +19,12 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');
 
-// Halaman data PenyewaanCamp (P03: tampilan daftar dan detail)
-Route::resource('kategori', CategoryController::class)->only('index');
-Route::resource('alat', EquipmentController::class)->only('index');
-Route::resource('paket', PackageController::class)->only('index');
-Route::resource('penyewaan', RentalController::class)->only(['index', 'show']);
+// CRUD PenyewaanCamp (P04)
+Route::resource('kategori', CategoryController::class)->except('show');
+Route::resource('alat', EquipmentController::class)->except('show');
+Route::resource('paket', PackageController::class)->except('show');
+Route::resource('penyewaan', RentalController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
+Route::patch('penyewaan/{penyewaan}/status', [RentalController::class, 'updateStatus'])->name('penyewaan.status');
 
 // Materi dosen
 Route::resource('periode', PeriodeController::class);
