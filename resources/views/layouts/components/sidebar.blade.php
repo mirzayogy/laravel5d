@@ -3,12 +3,13 @@
     <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
         <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
+        <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Image-->
-            <img src="./dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
+            <img src="{{ asset('dist/assets/img/AdminLTELogo.png') }}" alt="AdminLTE Logo"
+                class="brand-image opacity-75 shadow" />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">AdminLTE 4</span>
+            <span class="brand-text fw-light">PenyewaanCamp</span>
             <!--end::Brand Text-->
         </a>
         <!--end::Brand Link-->
@@ -20,27 +21,36 @@
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
                 <li class="nav-item">
-                    <a href="/" class="nav-link active">
+                    <a href="{{ route('dashboard') }}"
+                        class="nav-link {{ request()->routeIs('dashboard') || request()->is('/') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
+
+                <li class="nav-header">PENYEWAAN CAMP</li>
                 <li class="nav-item">
-                    <a href="{{ route('tables') }}" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-text"></i>
-                        <p>
-                            Tables
-                        </p>
+                    <a href="{{ route('kategori.index') }}"
+                        class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-tags"></i>
+                        <p>Kategori</p>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-table"></i>
-                        <p>
-                            DataTables
-                        </p>
+                    <a href="{{ route('alat.index') }}"
+                        class="nav-link {{ request()->routeIs('alat.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-backpack2"></i>
+                        <p>Alat Camping</p>
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('paket.index') }}"
+                        class="nav-link {{ request()->routeIs('paket.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-box2"></i>
+                        <p>Paket Sewa</p>
+                    </a>
+
                 <li class="nav-item {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'menu-open' : '' }}">
                     <a href="#"
                         class="nav-link {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'active' : '' }}">
@@ -85,30 +95,15 @@
                         </li>
                     </ul>
                 </li>
-
-
-                <li class="nav-header">LAPORAN</li>
                 <li class="nav-item">
-                    <a href="{{ route('laporan.periode') }}" target="_blank" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Laporan Periode</p>
-                    </a>
-                    <a href="{{ route('laporan.prodi') }}" target="_blank" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Laporan Prodi</p>
+                    <a href="{{ route('penyewaan.index') }}"
+                        class="nav-link {{ request()->routeIs('penyewaan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-receipt"></i>
+                        <p>Penyewaan</p>
                     </a>
                 </li>
             </ul>
             <!--end::Sidebar Menu-->
-
-            <!-- Docs CTA (bottom of sidebar) -->
-            <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
-                <a href="./docs/introduction.html"
-                    class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-book" aria-hidden="true"></i>
-                    View documentation
-                </a>
-            </div>
         </nav>
     </div>
     <!--end::Sidebar Wrapper-->
