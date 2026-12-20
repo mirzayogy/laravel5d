@@ -8,6 +8,10 @@ Toko Online Mini adalah aplikasi web e-commerce sederhana yang dibangun dengan *
 - Profil tambahan untuk setiap pengguna (telepon, alamat, kota)
 - Pemesanan: satu pesanan berisi satu atau lebih produk lengkap dengan jumlah dan harga
 - Harga produk disimpan pada setiap item pesanan sebagai harga saat transaksi
+- Login, logout, registrasi pelanggan, dan halaman profil
+- Dua tingkat akses (admin dan pelanggan) dengan `RoleMiddleware`
+- Laporan PDF (pesanan, pembayaran, ringkasan pendapatan) dengan filter bulan
+- Command harian `toko:daily` yang dijadwalkan: batalkan pesanan kedaluwarsa, selesaikan pesanan terkirim, laporkan stok menipis
 - CRUD kategori, produk, dan pelanggan dengan form bersama dan validasi
 - Unggah foto produk (polymorphic) dengan foto cover
 - Alur pesanan: buat pesanan, pembayaran (transfer dengan verifikasi atau tunai), kirim, selesai, batal
@@ -29,6 +33,7 @@ erDiagram
         bigint id PK
         string name
         string email
+        string role
         string password
     }
     USER_PROFILES {
@@ -129,12 +134,30 @@ php artisan shop:check
 php artisan serve
 ```
 
+Akun contoh setelah `migrate:fresh --seed` (password semuanya `password`):
+
+| Role | Email |
+|---|---|
+| Admin | `admin@example.com` |
+| Pelanggan | `budi@example.com`, `siti@example.com`, `rudi@example.com`, `dewi@example.com` |
+
+Untuk menjalankan tugas terjadwal:
+
+```bash
+php artisan toko:daily --dry-run   # simulasi tanpa mengubah data
+php artisan toko:daily
+php artisan schedule:list
+php artisan schedule:work          # menjalankan scheduler saat pengembangan
+```
+
 ## Struktur Project
 
 ```
 app/Http/Controllers/    Dashboard, Category, Product, Customer, Order
 app/Models/              Model Eloquent dan relasinya
 app/Services/            ImageService (unggah foto)
+app/Http/Middleware/      RoleMiddleware
+app/Console/Commands/    shop:check dan toko:daily
 app/Console/Commands/    Command shop:check
 database/
   migrations/            Definisi tabel
@@ -151,6 +174,7 @@ docs/
 - [x] P02: Migration, model, dan seeder
 - [x] P03: UI dan fitur dengan AdminLTE
 - [x] P04: CRUD, unggah foto, alur pesanan dan pembayaran, dashboard dengan grafik
+- [x] P05: Login, tingkat akses, laporan PDF, dan scheduler
 
 ## Penulis
 

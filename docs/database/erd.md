@@ -16,6 +16,7 @@ erDiagram
         bigint id PK
         string name
         string email
+        string role
         string password
     }
     USER_PROFILES {
@@ -79,6 +80,8 @@ erDiagram
 
 ### users
 Tabel bawaan Laravel. Menyimpan akun pengguna.
+
+Kolom `role` (`admin` atau `pelanggan`, default `pelanggan`) ditambahkan di P05 untuk tingkat akses.
 
 ### user_profiles
 | Kolom | Tipe | Keterangan |
