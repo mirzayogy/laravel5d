@@ -1,38 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 @include('layouts.components.head')
-<!--begin::Body-->
 
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
     <div class="app-wrapper">
         @include('layouts.components.nav')
         @include('layouts.components.sidebar')
-        <!--begin::App Main-->
-        <main class="app-main">
-            @yield('breadcrumb')
-            <!--begin::App Content-->
-            <div class="app-content">
-                <!--begin::Container-->
+
+        <main class="app-main" id="main-content">
+            <div class="app-content-header">
                 <div class="container-fluid">
-                    <!-- Info boxes -->
-                    <div class="row">
-                        @yield('content')
-                    </div>
-                    <!-- /.row -->
+                    @yield('breadcrumb')
                 </div>
-                <!--end::Row-->
             </div>
-            <!--end::Container-->
+
+            <div class="app-content">
+                <div class="container-fluid">
+                    @include('partials.alerts')
+                    @yield('content')
+                </div>
+            </div>
+        </main>
+
+        @include('layouts.components.footer')
     </div>
-    <!--end::App Content-->
-    </main>
-    <!--end::App Main-->
-    @include('layouts.components.footer')
-    </div>
-    <!--end::App Wrapper-->
+
     @include('layouts.components.scripts')
+    @stack('scripts')
 </body>
-<!--end::Body-->
 
 </html>
