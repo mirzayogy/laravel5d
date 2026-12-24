@@ -1,123 +1,74 @@
-<!--begin::Header-->
-<nav class="app-header navbar navbar-expand bg-body">
-    <!--begin::Container-->
+@php
+    $navUser = auth()->user();
+    $initials = '';
+    if ($navUser) {
+        $words = preg_split('/\s+/', trim($navUser->name)) ?: [];
+        foreach (array_slice($words, 0, 2) as $word) {
+            $initials .= mb_strtoupper(mb_substr($word, 0, 1));
+        }
+    }
+@endphp
+
+<header class="app-header navbar navbar-expand bg-body border-bottom">
     <div class="container-fluid">
-        <!--begin::Start Navbar Links-->
-        <ul class="navbar-nav">
+        <ul class="navbar-nav align-items-center">
             <li class="nav-item">
-                <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar">
-                    <i class="bi bi-list"></i>
+                <a class="nav-link d-inline-flex align-items-center gap-1" data-lte-toggle="sidebar" href="#" role="button" aria-label="Buka menu navigasi">
+                    <i class="bi bi-list fs-5" aria-hidden="true"></i>
+                    <span class="small fw-medium d-md-none">Menu</span>
                 </a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+                <span class="nav-link text-body-secondary small">Sistem Manajemen Laundry | WITA</span>
             </li>
         </ul>
-        <!--end::Start Navbar Links-->
 
-
-        <!--begin::End Navbar Links-->
-        <ul class="navbar-nav ms-auto">
-            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item d-md-none">
-                <a class="nav-link" href="./pages/search-results.html" aria-label="Search">
-                    <i class="bi bi-search" aria-hidden="true"></i>
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+            <li class="nav-item d-none d-sm-block">
+                <a class="nav-link" href="#" data-lte-toggle="fullscreen" aria-label="Mode layar penuh">
+                    <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                    <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none" aria-hidden="true"></i>
                 </a>
             </li>
-            <!--end::Search-->
-            <!--begin::Messages Dropdown Menu-->
 
-            <!--begin::Fullscreen Toggle-->
-            <li class="nav-item">
-                <a class="nav-link" href="#" data-lte-toggle="fullscreen" aria-label="Toggle fullscreen">
-                    <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
-                    <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
-                </a>
-            </li>
-            <!--end::Fullscreen Toggle-->
-
-            <!--begin::Color Mode Toggle (#6010)-->
             <li class="nav-item dropdown">
-                <a class="nav-link" href="#" id="bd-theme" aria-label="Toggle color scheme"
+                <a class="nav-link" href="#" id="bd-theme" aria-label="Pilih tema warna"
                     data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
-                    <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
-                    <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
+                    <i class="bi bi-sun-fill" data-lte-theme-icon="light" aria-hidden="true"></i>
+                    <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark" aria-hidden="true"></i>
+                    <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto" aria-hidden="true"></i>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme"
-                    style="--bs-dropdown-min-width: 8rem">
-                    <li>
-                        <button type="button" class="dropdown-item d-flex align-items-center"
-                            data-bs-theme-value="light" aria-pressed="false">
-                            <i class="bi bi-sun-fill me-2"></i>
-                            Light
-                            <i class="bi bi-check-lg ms-auto d-none"></i>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" class="dropdown-item d-flex align-items-center"
-                            data-bs-theme-value="dark" aria-pressed="false">
-                            <i class="bi bi-moon-fill me-2"></i>
-                            Dark
-                            <i class="bi bi-check-lg ms-auto d-none"></i>
-                        </button>
-                    </li>
-                    <li>
-                        <button type="button" class="dropdown-item d-flex align-items-center active"
-                            data-bs-theme-value="auto" aria-pressed="true">
-                            <i class="bi bi-circle-half me-2"></i>
-                            Auto
-                            <i class="bi bi-check-lg ms-auto d-none"></i>
-                        </button>
-                    </li>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme" style="--bs-dropdown-min-width: 9rem">
+                    <li><button type="button" class="dropdown-item" data-bs-theme-value="light"><i class="bi bi-sun-fill me-2" aria-hidden="true"></i>Terang</button></li>
+                    <li><button type="button" class="dropdown-item" data-bs-theme-value="dark"><i class="bi bi-moon-fill me-2" aria-hidden="true"></i>Gelap</button></li>
+                    <li><button type="button" class="dropdown-item" data-bs-theme-value="auto"><i class="bi bi-circle-half me-2" aria-hidden="true"></i>Otomatis</button></li>
                 </ul>
             </li>
-            <!--end::Color Mode Toggle-->
 
-            <!--begin::User Menu Dropdown-->
-            <li class="nav-item dropdown user-menu">
-                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                    <img src="./dist/assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
-                        alt="Alexander Pierce" />
-                    <span class="d-none d-md-inline">Alexander Pierce</span>
-                </a>
-                <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                    <!--begin::User Image-->
-                    <li class="user-header text-bg-primary">
-                        <img src="./dist/assets/img/user2-160x160.jpg" class="rounded-circle shadow"
-                            alt="Alexander Pierce" />
-                        <p>
-                            Alexander Pierce - Web Developer
-                            <small>Member since Nov. 2023</small>
-                        </p>
-                    </li>
-                    <!--end::User Image-->
-                    <!--begin::Menu Body-->
-                    <li class="user-body">
-                        <!--begin::Row-->
-                        <div class="row">
-                            <div class="col-4 text-center">
-                                <a href="#">Followers</a>
+            @auth
+                <li class="nav-item dropdown user-menu">
+                    <a href="#" class="nav-link dropdown-toggle d-inline-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="lk-avatar" aria-hidden="true">{{ $initials }}</span>
+                        <span class="d-none d-md-inline fw-medium">{{ $navUser->name }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                        <li class="user-header text-bg-primary d-flex flex-column align-items-center justify-content-center gap-2 py-3">
+                            <span class="lk-avatar lk-avatar-lg" aria-hidden="true">{{ $initials }}</span>
+                            <div class="text-center">
+                                <div class="fw-semibold">{{ $navUser->name }}</div>
+                                <small class="opacity-75">{{ \App\Support\LaundryFormat::roleLabel($navUser->role) }} | {{ $navUser->email }}</small>
                             </div>
-                            <div class="col-4 text-center">
-                                <a href="#">Sales</a>
-                            </div>
-                            <div class="col-4 text-center">
-                                <a href="#">Friends</a>
-                            </div>
-                        </div>
-                        <!--end::Row-->
-                    </li>
-                    <!--end::Menu Body-->
-                    <!--begin::Menu Footer-->
-                    <li class="user-footer">
-                        <a href="#" class="btn btn-outline-secondary">Profile</a>
-                        <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
-                    </li>
-                    <!--end::Menu Footer-->
-                </ul>
-            </li>
-            <!--end::User Menu Dropdown-->
+                        </li>
+                        <li class="user-footer d-flex justify-content-between gap-2">
+                            <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary btn-sm">Profil Saya</a>
+                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Keluar</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            @endauth
         </ul>
-        <!--end::End Navbar Links-->
     </div>
-    <!--end::Container-->
-</nav>
-<!--end::Header-->
+</header>

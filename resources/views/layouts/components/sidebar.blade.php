@@ -1,116 +1,166 @@
-<!--begin::Sidebar-->
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-    <!--begin::Sidebar Brand-->
+<aside class="app-sidebar shadow-sm" data-bs-theme="dark">
     <div class="sidebar-brand">
-        <!--begin::Brand Link-->
-        <a href="./index.html" class="brand-link">
-            <!--begin::Brand Image-->
-            <img src="./dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
-            <!--end::Brand Image-->
-            <!--begin::Brand Text-->
-            <span class="brand-text fw-light">AdminLTE 4</span>
-            <!--end::Brand Text-->
+        <a href="{{ route('dashboard') }}" class="brand-link d-flex align-items-center gap-2 text-decoration-none">
+            @include('partials.brand-mark')
+            <span class="brand-text fw-bold text-white">LaundryKu</span>
         </a>
-        <!--end::Brand Link-->
     </div>
-    <!--end::Sidebar Brand-->
-    <!--begin::Sidebar Wrapper-->
+
     <div class="sidebar-wrapper">
-        <nav class="mt-2" aria-label="Main navigation">
-            <!--begin::Sidebar Menu-->
+        <nav class="mt-2 pb-3" aria-label="Menu utama">
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
                 <li class="nav-item">
-                    <a href="/" class="nav-link active">
-                        <i class="nav-icon bi bi-speedometer"></i>
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-grid" aria-hidden="true"></i>
                         <p>Dashboard</p>
                     </a>
                 </li>
+
+                <li class="nav-header">OPERASIONAL</li>
                 <li class="nav-item">
-                    <a href="{{ route('tables') }}" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-text"></i>
-                        <p>
-                            Tables
-                        </p>
+                    <a href="{{ route('transaksi.index') }}" class="nav-link {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-receipt-cutoff" aria-hidden="true"></i>
+                        <p>{{ auth()->user()?->isPelanggan() ? 'Pesanan Saya' : 'Transaksi' }}</p>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon bi bi-table"></i>
-                        <p>
-                            DataTables
-                        </p>
+                    <a href="{{ route('pembayaran.index') }}" class="nav-link {{ request()->routeIs('pembayaran.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-cash-coin" aria-hidden="true"></i>
+                        <p>Pembayaran</p>
                     </a>
                 </li>
-                <li class="nav-item {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'menu-open' : '' }}">
-                    <a href="#"
-                        class="nav-link {{ request()->routeIs('prodi.*', 'periode.*', 'praktikum.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-box-seam-fill"></i>
-                        <p>
-                            Data Master
-                            <span class="nav-badge badge text-bg-secondary me-3">12</span>
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
+                <li class="nav-item">
+                    <a href="{{ route('komplain.index') }}" class="nav-link {{ request()->routeIs('komplain.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-flag" aria-hidden="true"></i>
+                        <p>Klaim Garansi</p>
                     </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="{{ route('periode.index') }}" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Periode</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('prodi.index') }}" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Program Studi</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('praktikum.index') }}"
-                                class="nav-link {{ request()->routeIs('praktikum.*') ? 'active' : '' }}">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Praktikum</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Master 1</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Master 2</p>
-                            </a>
-                        </li>
-                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('poin.index') }}" class="nav-link {{ request()->routeIs('poin.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-award" aria-hidden="true"></i>
+                        <p>Poin & Hadiah</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('pengambilan.index') }}" class="nav-link {{ request()->routeIs('pengambilan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-box2-heart" aria-hidden="true"></i>
+                        <p>Rak & Pengambilan</p>
+                    </a>
                 </li>
 
+                @if (auth()->user()?->isStaff())
+                    <li class="nav-item">
+                        <a href="{{ route('jadwal.index') }}" class="nav-link {{ request()->routeIs('jadwal.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-calendar-week" aria-hidden="true"></i>
+                            <p>Jadwal Harian</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('pengantaran.index') }}" class="nav-link {{ request()->routeIs('pengantaran.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-truck" aria-hidden="true"></i>
+                            <p>Antar-Jemput</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('bahan.index') }}" class="nav-link {{ request()->routeIs('bahan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-box-seam" aria-hidden="true"></i>
+                            <p>Stok Bahan</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('mesin.index') }}" class="nav-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-cpu" aria-hidden="true"></i>
+                            <p>Mesin & Siklus</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('shift.index') }}" class="nav-link {{ request()->routeIs('shift.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-clock-history" aria-hidden="true"></i>
+                            <p>Shift Kasir</p>
+                        </a>
+                    </li>
 
-                <li class="nav-header">LAPORAN</li>
+                    <li class="nav-header">DATA MASTER</li>
+                    <li class="nav-item {{ request()->routeIs('kategori.*', 'layanan.*', 'pewangi.*', 'pelanggan.*') ? 'menu-open' : '' }}">
+                        <a href="#" class="nav-link {{ request()->routeIs('kategori.*', 'layanan.*', 'pewangi.*', 'pelanggan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-folder2-open" aria-hidden="true"></i>
+                            <p>
+                                Master Laundry
+                                <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a href="{{ route('kategori.index') }}" class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-tags" aria-hidden="true"></i>
+                                    <p>Kategori Layanan</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('layanan.index') }}" class="nav-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-basket2" aria-hidden="true"></i>
+                                    <p>Layanan</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('pewangi.index') }}" class="nav-link {{ request()->routeIs('pewangi.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-droplet-half" aria-hidden="true"></i>
+                                    <p>Pewangi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('pelanggan.index') }}" class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-people" aria-hidden="true"></i>
+                                    <p>Pelanggan</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-header">LAPORAN</li>
+                    <li class="nav-item">
+                        <a href="{{ route('laporan.index') }}" class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                            <p>Laporan & Ekspor</p>
+                        </a>
+                    </li>
+                @endif
+
                 <li class="nav-item">
-                    <a href="{{ route('laporan.periode') }}" target="_blank" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Laporan Periode</p>
-                    </a>
-                    <a href="{{ route('laporan.prodi') }}" target="_blank" class="nav-link">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Laporan Prodi</p>
+                    <a href="{{ route('tracking.index') }}" class="nav-link {{ request()->routeIs('tracking.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-search" aria-hidden="true"></i>
+                        <p>Lacak Cucian</p>
                     </a>
                 </li>
+
+                @if (auth()->user()?->isAdmin())
+                    <li class="nav-header">SISTEM</li>
+                    <li class="nav-item">
+                        <a href="{{ route('performa.index') }}" class="nav-link {{ request()->routeIs('performa.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-graph-up-arrow" aria-hidden="true"></i>
+                            <p>Performa Outlet</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('aktivitas.index') }}" class="nav-link {{ request()->routeIs('aktivitas.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-journal-text" aria-hidden="true"></i>
+                            <p>Log Aktivitas</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('promo.index') }}" class="nav-link {{ request()->routeIs('promo.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-ticket-perforated" aria-hidden="true"></i>
+                            <p>Promo & Voucher</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-person-gear" aria-hidden="true"></i>
+                            <p>Kelola Pengguna</p>
+                        </a>
+                    </li>
+                @endif
             </ul>
-            <!--end::Sidebar Menu-->
-
-            <!-- Docs CTA (bottom of sidebar) -->
-            <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
-                <a href="./docs/introduction.html"
-                    class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-book" aria-hidden="true"></i>
-                    View documentation
-                </a>
-            </div>
         </nav>
     </div>
-    <!--end::Sidebar Wrapper-->
 </aside>
-<!--end::Sidebar-->
