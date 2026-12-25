@@ -16,6 +16,13 @@ class ContestDataTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->admin()->create());
+    }
+
     public function test_every_page_opens(): void
     {
         $bird = Bird::factory()->create(['name' => 'Petir']);

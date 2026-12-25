@@ -4,12 +4,20 @@ namespace Tests\Feature;
 
 use App\Models\Bird;
 use App\Models\Contest;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ContestEntryTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->admin()->create());
+    }
 
     public function test_contest_page_opens_in_every_status(): void
     {

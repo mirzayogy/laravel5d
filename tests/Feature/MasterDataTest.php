@@ -7,6 +7,7 @@ use App\Models\Contest;
 use App\Models\Judge;
 use App\Models\Organizer;
 use App\Models\Species;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -14,6 +15,13 @@ use Tests\TestCase;
 class MasterDataTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->admin()->create());
+    }
 
     public function test_dashboard_shows_real_counts(): void
     {
