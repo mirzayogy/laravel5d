@@ -1,19 +1,19 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OrganizerController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\PraktikumController;
+use App\Http\Controllers\SpeciesController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+Route::get('/', DashboardController::class);
+Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
+Route::resource('species', SpeciesController::class)->except('show');
+Route::resource('organizers', OrganizerController::class)->except('show');
 
-Route::get('/', function () {
-    return view('dashboard');
-});
-Route::view('/dashboard', 'dashboard')->name('dashboard');
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');
 
