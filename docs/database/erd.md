@@ -25,6 +25,7 @@ erDiagram
         string name
         string email UK
         string password
+        string level "admin, owner"
     }
     PROFILES {
         bigint id PK
@@ -135,7 +136,7 @@ erDiagram
 
 | Table            | Purpose                                                                  |
 | ---------------- | ------------------------------------------------------------------------ |
-| `users`          | Application accounts. A user is a bird owner. Provided by Laravel.       |
+| `users`          | Application accounts. An administrator or a bird owner. Provided by Laravel.       |
 | `profiles`       | Contact details and club of an owner (one per user).                     |
 | `species`        | Bird species that are entered in contests (seeded).                      |
 | `birds`          | Individual birds, identified by a unique ring number.                    |

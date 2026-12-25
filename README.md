@@ -6,9 +6,9 @@
 | **NPM** | 2410010497 |
 | **Class** | TI 5C REG BJB |
 | **GitHub** | [Sahrawardi-Dev](https://github.com/Sahrawardi-Dev) |
-| **Assignment** | Assignment 4: Contest Entries and Results Report |
+| **Assignment** | Assignment 5: Login and User Levels |
 
-Gantangan is a registry for songbird contests. Owners register their birds, organizers hold contests, judges are certified per species, and each bird's entry carries a number, a division, a score and a final rank. The project is built on Laravel 13 and AdminLTE 4. It currently covers the database layer, a dashboard, and complete CRUD menus for species, organizers, judges, birds and contests, with search, filters and pagination. Birds can be registered in a contest, scored and ranked, and the results can be printed as a PDF.
+Gantangan is a registry for songbird contests. Owners register their birds, organizers hold contests, judges are certified per species, and each bird's entry carries a number, a division, a score and a final rank. The project is built on Laravel 13 and AdminLTE 4. It currently covers the database layer, a dashboard, and complete CRUD menus for species, organizers, judges, birds and contests, with search, filters and pagination. Birds can be registered in a contest, scored and ranked, and the results can be printed as a PDF. Users log in as an administrator or as a bird owner.
 
 ## Documentation
 
@@ -17,6 +17,7 @@ Gantangan is a registry for songbird contests. Owners register their birds, orga
 - [Progress report P02: Application UI and CRUD](docs/progress/P02-ui-and-crud.md)
 - [Progress report P03: CRUD for Birds, Judges and Contests](docs/progress/P03-birds-judges-contests.md)
 - [Progress report P04: Contest Entries, Scores and Results Report](docs/progress/P04-entries-and-results.md)
+- [Progress report P05: Login, User Levels and User Management](docs/progress/P05-login-and-levels.md)
 
 ## Running the project
 
@@ -31,7 +32,12 @@ php artisan test
 php artisan serve
 ```
 
-The seeded demo account is `test@example.com` with the password `password`.
+The seeded demo accounts both have the password `password`. Use them on a local computer only.
+
+| Email | Level |
+|---|---|
+| `admin@example.com` | Administrator |
+| `test@example.com` | Bird owner |
 
 ---
 
