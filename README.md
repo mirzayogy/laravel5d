@@ -6,9 +6,9 @@
 | **NPM** | 2410010497 |
 | **Class** | TI 5C REG BJB |
 | **GitHub** | [Sahrawardi-Dev](https://github.com/Sahrawardi-Dev) |
-| **Assignment** | Assignment 3: CRUD with Search and Pagination |
+| **Assignment** | Assignment 4: Contest Entries and Results Report |
 
-Gantangan is a registry for songbird contests. Owners register their birds, organizers hold contests, judges are certified per species, and each bird's entry carries a number, a division, a score and a final rank. The project is built on Laravel 13 and AdminLTE 4. It currently covers the database layer, a dashboard, and complete CRUD menus for species, organizers, judges, birds and contests, with search, filters and pagination.
+Gantangan is a registry for songbird contests. Owners register their birds, organizers hold contests, judges are certified per species, and each bird's entry carries a number, a division, a score and a final rank. The project is built on Laravel 13 and AdminLTE 4. It currently covers the database layer, a dashboard, and complete CRUD menus for species, organizers, judges, birds and contests, with search, filters and pagination. Birds can be registered in a contest, scored and ranked, and the results can be printed as a PDF.
 
 ## Documentation
 
@@ -16,6 +16,7 @@ Gantangan is a registry for songbird contests. Owners register their birds, orga
 - [Progress report P01: Database Design](docs/progress/P01-database-design.md)
 - [Progress report P02: Application UI and CRUD](docs/progress/P02-ui-and-crud.md)
 - [Progress report P03: CRUD for Birds, Judges and Contests](docs/progress/P03-birds-judges-contests.md)
+- [Progress report P04: Contest Entries, Scores and Results Report](docs/progress/P04-entries-and-results.md)
 
 ## Running the project
 
