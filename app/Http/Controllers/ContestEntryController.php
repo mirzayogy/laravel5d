@@ -20,10 +20,14 @@ class ContestEntryController extends Controller
             return $this->back($contest, 'error', 'Pendaftaran lomba ini sudah ditutup.');
         }
 
+        $user = $request->user();
+
         $data = $request->validate([
             'bird_id' => [
                 'bail', 'required', 'integer',
-                Rule::exists(Bird::class, 'id')->where('is_active', true),
+                Rule::exists(Bird::class, 'id')
+                    ->where('is_active', true)
+                    ->where(fn ($query) => $user->isAdmin() ? $query : $query->where('user_id', $user->id)),
                 Rule::unique('bird_contest')->where('contest_id', $contest->id),
             ],
             'division' => ['required', Rule::in(array_keys(ContestEntry::DIVISIONS))],
@@ -65,8 +69,10 @@ class ContestEntryController extends Controller
         return $this->back($contest, 'success', 'Nilai dan peringkat berhasil disimpan.');
     }
 
-    public function destroy(Contest $contest, Bird $bird)
+    public function destroy(Request $request, Contest $contest, Bird $bird)
     {
+        abort_unless($request->user()->canManage($bird), 403);
+
         if ($contest->status !== 'upcoming') {
             return $this->back($contest, 'error', 'Peserta tidak dapat dibatalkan karena pendaftaran sudah ditutup.');
         }

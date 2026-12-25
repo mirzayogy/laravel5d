@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\BirdFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -41,6 +42,16 @@ class Bird extends Model
             'hatched_on' => 'date',
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Only the birds that the user may manage. See User::canManage().
+     */
+    public function scopeManagedBy(Builder $query, User $user): void
+    {
+        if (! $user->isAdmin()) {
+            $query->where('user_id', $user->id);
+        }
     }
 
     /**

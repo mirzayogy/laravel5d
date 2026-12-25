@@ -1,7 +1,9 @@
 <div class="row">
-    <div class="col-md-6">
-        <x-select name="user_id" label="Pemilik" :options="$ownerOptions" :value="$bird->user_id ?? ''" required />
-    </div>
+    @if (auth()->user()->isAdmin())
+        <div class="col-md-6">
+            <x-select name="user_id" label="Pemilik" :options="$ownerOptions" :value="$bird->user_id ?? ''" required />
+        </div>
+    @endif
     <div class="col-md-6">
         <x-select name="species_id" label="Spesies" :options="$speciesOptions" :value="$bird->species_id ?? ''" required />
     </div>

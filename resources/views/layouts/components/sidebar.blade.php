@@ -19,13 +19,15 @@
                     </a>
                 </li>
 
-                <li class="nav-header">DATA MASTER</li>
                 @foreach ([
-                    'species' => ['Spesies', 'bi-tags-fill'],
-                    'organizers' => ['Penyelenggara', 'bi-building-fill'],
-                    'judges' => ['Juri', 'bi-person-badge-fill'],
                     'birds' => ['Burung', 'bi-feather'],
                     'contests' => ['Lomba', 'bi-trophy-fill'],
+                    ...(auth()->user()->isAdmin() ? [
+                        'species' => ['Spesies', 'bi-tags-fill'],
+                        'organizers' => ['Penyelenggara', 'bi-building-fill'],
+                        'judges' => ['Juri', 'bi-person-badge-fill'],
+                        'users' => ['Pengguna', 'bi-people-fill'],
+                    ] : []),
                 ] as $menu => [$label, $icon])
                     <li class="nav-item">
                         <a href="{{ route("$menu.index") }}"

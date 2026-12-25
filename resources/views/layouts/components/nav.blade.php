@@ -62,6 +62,29 @@
             </li>
             <!--end::Color Mode Toggle-->
 
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li class="dropdown-header">
+                        {{ auth()->user()->name }}<br>
+                        <small>{{ \App\Models\User::LEVELS[auth()->user()->level] }}</small>
+                    </li>
+                    <li>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="dropdown-item">
+                                <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i> Keluar
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+
         </ul>
         <!--end::End Navbar Links-->
     </div>

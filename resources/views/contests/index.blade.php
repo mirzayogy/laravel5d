@@ -13,9 +13,11 @@
         <div class="card mb-4">
             <div class="card-header d-flex align-items-center">
                 <h2 class="card-title me-auto">Daftar Lomba</h2>
-                <a href="{{ route('contests.create') }}" class="btn btn-sm btn-success">
-                    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah Data
-                </a>
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('contests.create') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Tambah Data
+                    </a>
+                @endif
             </div>
             <div class="card-body">
                 <form action="{{ route('contests.index') }}" method="GET" class="row g-2 mb-3" role="search">
@@ -69,6 +71,7 @@
                                         @include('layouts.components.row-actions', [
                                             'route' => 'contests',
                                             'model' => $contest,
+                                            'readonly' => ! auth()->user()->isAdmin(),
                                         ])
                                     </td>
                                 </tr>

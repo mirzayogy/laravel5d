@@ -10,6 +10,7 @@
 @endsection
 
 @section('content')
+    @php($scoring = $contest->status === 'ongoing' && auth()->user()->isAdmin())
     <div class="col-12">
         @include('layouts.components.alert')
     </div>
@@ -66,7 +67,7 @@
                 @endif
             </div>
             <div class="card-body">
-                @if ($contest->status === 'ongoing')
+                @if ($scoring)
                     <form id="form-nilai" action="{{ route('contests.entries.update', $contest) }}" method="POST">
                         @csrf
                         @method('PUT')
@@ -101,19 +102,21 @@
                                     <td>{{ \App\Models\ContestEntry::DIVISIONS[$bird->entry->division] }}</td>
                                     @if ($contest->status === 'upcoming')
                                         <td class="text-end">
-                                            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                                                data-bs-target="#modal-hapus-{{ $bird->id }}" aria-label="Batalkan {{ $bird->name }}">
-                                                <i class="bi bi-trash" aria-hidden="true"></i>
-                                            </button>
-                                            @include('layouts.components.modal-hapus', [
-                                                'id' => $bird->id,
-                                                'name' => "{$bird->name} dari lomba ini",
-                                                'url' => route('contests.entries.destroy', [$contest, $bird]),
-                                            ])
+                                            @if (auth()->user()->canManage($bird))
+                                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                                                    data-bs-target="#modal-hapus-{{ $bird->id }}" aria-label="Batalkan {{ $bird->name }}">
+                                                    <i class="bi bi-trash" aria-hidden="true"></i>
+                                                </button>
+                                                @include('layouts.components.modal-hapus', [
+                                                    'id' => $bird->id,
+                                                    'name' => "{$bird->name} dari lomba ini",
+                                                    'url' => route('contests.entries.destroy', [$contest, $bird]),
+                                                ])
+                                            @endif
                                         </td>
                                     @else
                                         <td>
-                                            @if ($contest->status === 'ongoing')
+                                            @if ($scoring)
                                                 <input type="number" form="form-nilai" name="scores[{{ $bird->id }}]"
                                                     value="{{ old("scores.{$bird->id}", $bird->entry->total_score) }}" min="0" max="100"
                                                     step="0.01" style="min-width: 6rem" aria-label="Nilai {{ $bird->name }}"
@@ -137,7 +140,7 @@
                     </table>
                 </div>
 
-                @if ($contest->status === 'ongoing' && $birds->isNotEmpty())
+                @if ($scoring && $birds->isNotEmpty())
                     <div class="text-end">
                         <button type="submit" form="form-nilai" class="btn btn-primary">
                             <i class="bi bi-save me-1" aria-hidden="true"></i> Simpan Nilai

@@ -6,6 +6,7 @@ use App\Models\Bird;
 use App\Models\Contest;
 use App\Models\Judge;
 use App\Models\Organizer;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -40,14 +41,14 @@ class ContestController extends Controller
         return redirect()->route('contests.index')->with('success', 'Lomba berhasil ditambahkan.');
     }
 
-    public function show(Contest $contest)
+    public function show(Request $request, Contest $contest)
     {
         $contest->load(['organizer', 'chiefJudge']);
 
         return view('contests.show', [
             'contest' => $contest,
             'birds' => $this->rankedBirds($contest),
-            'birdOptions' => $contest->status === 'upcoming' ? $this->birdOptions($contest) : [],
+            'birdOptions' => $contest->status === 'upcoming' ? $this->birdOptions($contest, $request->user()) : [],
         ]);
     }
 
@@ -108,11 +109,12 @@ class ContestController extends Controller
     }
 
     /**
-     * Active birds that are not in the contest yet.
+     * Active birds that the user may register and that are not in the contest yet.
      */
-    private function birdOptions(Contest $contest)
+    private function birdOptions(Contest $contest, User $user)
     {
-        return Bird::with(['owner', 'species'])
+        return Bird::managedBy($user)
+            ->with(['owner', 'species'])
             ->where('is_active', true)
             ->whereDoesntHave('contests', fn ($query) => $query->whereKey($contest->id))
             ->orderBy('name')
