@@ -1,19 +1,24 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ComplaintController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PeriodeController;
-use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\PraktikumController;
+use App\Http\Controllers\ProdiController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+// ===== Sistem Pengaduan =====
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::redirect('/dashboard', '/');
 
+Route::get('/pengaduan', [ComplaintController::class, 'index'])->name('complaints.index');
+Route::get('/pengaduan/{complaint}', [ComplaintController::class, 'show'])->name('complaints.show');
+Route::get('/kategori', [CategoryController::class, 'index'])->name('categories.index');
+Route::get('/pengguna', [UserController::class, 'index'])->name('users.index');
 
-Route::get('/', function () {
-    return view('dashboard');
-});
-Route::view('/dashboard', 'dashboard')->name('dashboard');
+// ===== Bawaan template / mahasiswa lain (jangan dihapus) =====
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');
 
