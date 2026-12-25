@@ -58,12 +58,12 @@
                             @forelse ($contests as $contest)
                                 <tr class="align-middle">
                                     <td>{{ $contests->firstItem() + $loop->index }}</td>
-                                    <td>{{ $contest->name }}</td>
+                                    <td><a href="{{ route('contests.show', $contest) }}">{{ $contest->name }}</a></td>
                                     <td>{{ $contest->organizer->name }}</td>
                                     <td>{{ $contest->venue }}, {{ $contest->city }}</td>
                                     <td class="text-nowrap">{{ $contest->held_on->format('d-m-Y') }}</td>
                                     <td class="text-nowrap">Rp {{ number_format($contest->registration_fee, 0, ',', '.') }}</td>
-                                    <td><span class="badge text-bg-{{ ['upcoming' => 'info', 'ongoing' => 'warning', 'finished' => 'success'][$contest->status] }}">{{ \App\Models\Contest::STATUSES[$contest->status] }}</span></td>
+                                    <td>@include('contests.status')</td>
                                     <td>{{ $contest->birds_count }}</td>
                                     <td class="text-end">
                                         @include('layouts.components.row-actions', [

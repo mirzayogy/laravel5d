@@ -1,5 +1,10 @@
 {{-- $route: awalan nama rute. $model: data pada baris ini. $note (opsional): akibat lain dari penghapusan. --}}
 <div class="btn-group btn-group-sm">
+    @if (Route::has("$route.show"))
+        <a href="{{ route("$route.show", $model) }}" class="btn btn-outline-primary" aria-label="Lihat {{ $model->name }}">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+        </a>
+    @endif
     <a href="{{ route("$route.edit", $model) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $model->name }}">
         <i class="bi bi-pencil" aria-hidden="true"></i>
     </a>

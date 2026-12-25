@@ -22,9 +22,14 @@ class ContestEntry extends Pivot
         'registered_at',
     ];
 
+    /** Values of the division column with their labels. */
+    public const DIVISIONS = ['novice' => 'Pemula', 'intermediate' => 'Madya', 'champion' => 'Utama'];
+
     protected $table = 'bird_contest';
 
     public $incrementing = false;
+
+    public $timestamps = false;
 
     /**
      * Get the attributes that should be cast.

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable([
     'organizer_id',
@@ -66,5 +68,36 @@ class Contest extends Model
             ->using(ContestEntry::class)
             ->as('entry')
             ->withPivot(ContestEntry::PIVOT_COLUMNS);
+    }
+
+    /**
+     * One-to-many: the rows of the pivot table, one per entered bird.
+     */
+    public function entries(): HasMany
+    {
+        return $this->hasMany(ContestEntry::class);
+    }
+
+    /**
+     * Save scores and work out the ranks of the whole contest again.
+     * Equal scores share a rank and the next rank is skipped (1, 1, 3). No score means no rank.
+     *
+     * @param  array<int, float|string|null>  $scores  Scores by bird id. Birds that are not in this contest are ignored.
+     */
+    public function recordScores(array $scores): void
+    {
+        DB::transaction(function () use ($scores) {
+            foreach ($scores as $birdId => $score) {
+                $this->entries()->where('bird_id', $birdId)->update(['total_score' => $score, 'final_rank' => null]);
+            }
+
+            $saved = $this->entries()->whereNotNull('total_score')->pluck('total_score', 'bird_id');
+
+            foreach ($saved as $birdId => $score) {
+                $this->entries()->where('bird_id', $birdId)->update([
+                    'final_rank' => 1 + $saved->filter(fn ($other) => (float) $other > (float) $score)->count(),
+                ]);
+            }
+        });
     }
 }

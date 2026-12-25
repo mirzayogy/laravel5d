@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Bird;
 use App\Models\Contest;
 use App\Models\Judge;
 use App\Models\Organizer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Spipu\Html2Pdf\Html2Pdf;
 
 class ContestController extends Controller
 {
@@ -38,6 +40,36 @@ class ContestController extends Controller
         return redirect()->route('contests.index')->with('success', 'Lomba berhasil ditambahkan.');
     }
 
+    public function show(Contest $contest)
+    {
+        $contest->load(['organizer', 'chiefJudge']);
+
+        return view('contests.show', [
+            'contest' => $contest,
+            'birds' => $this->rankedBirds($contest),
+            'birdOptions' => $contest->status === 'upcoming' ? $this->birdOptions($contest) : [],
+        ]);
+    }
+
+    /**
+     * The results of a finished contest as a PDF.
+     */
+    public function report(Contest $contest)
+    {
+        abort_unless($contest->status === 'finished', 404);
+
+        $pdf = new Html2Pdf('P', 'A4', 'en', true, 'UTF-8', [15, 10, 15, 10]);
+        $pdf->pdf->SetTitle('Hasil Lomba '.$contest->name);
+        $pdf->writeHTML(view('contests.report', [
+            'contest' => $contest->load(['organizer', 'chiefJudge']),
+            'birds' => $this->rankedBirds($contest),
+        ])->render());
+
+        return response($pdf->output('hasil-lomba.pdf', 'S'))
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="hasil-lomba-'.$contest->id.'.pdf"');
+    }
+
     public function edit(Contest $contest)
     {
         return view('contests.edit', ['contest' => $contest, ...$this->options()]);
@@ -61,6 +93,33 @@ class ContestController extends Controller
         $contest->delete();
 
         return redirect()->route('contests.index')->with('success', 'Lomba berhasil dihapus.');
+    }
+
+    /**
+     * The entered birds by rank. Birds without a rank come last, by entry number.
+     */
+    private function rankedBirds(Contest $contest)
+    {
+        return $contest->birds()->with(['owner', 'species'])
+            ->orderByRaw('final_rank is null')
+            ->orderBy('final_rank')
+            ->orderBy('entry_number')
+            ->get();
+    }
+
+    /**
+     * Active birds that are not in the contest yet.
+     */
+    private function birdOptions(Contest $contest)
+    {
+        return Bird::with(['owner', 'species'])
+            ->where('is_active', true)
+            ->whereDoesntHave('contests', fn ($query) => $query->whereKey($contest->id))
+            ->orderBy('name')
+            ->get()
+            ->mapWithKeys(fn (Bird $bird) => [
+                $bird->id => "{$bird->name} ({$bird->ring_number}), {$bird->species->name}, {$bird->owner->name}",
+            ]);
     }
 
     private function options(): array
