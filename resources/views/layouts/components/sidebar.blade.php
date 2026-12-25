@@ -20,20 +20,21 @@
                 </li>
 
                 <li class="nav-header">DATA MASTER</li>
-                <li class="nav-item">
-                    <a href="{{ route('species.index') }}"
-                        class="nav-link {{ request()->routeIs('species.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-tags-fill" aria-hidden="true"></i>
-                        <p>Spesies</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('organizers.index') }}"
-                        class="nav-link {{ request()->routeIs('organizers.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-building-fill" aria-hidden="true"></i>
-                        <p>Penyelenggara</p>
-                    </a>
-                </li>
+                @foreach ([
+                    'species' => ['Spesies', 'bi-tags-fill'],
+                    'organizers' => ['Penyelenggara', 'bi-building-fill'],
+                    'judges' => ['Juri', 'bi-person-badge-fill'],
+                    'birds' => ['Burung', 'bi-feather'],
+                    'contests' => ['Lomba', 'bi-trophy-fill'],
+                ] as $menu => [$label, $icon])
+                    <li class="nav-item">
+                        <a href="{{ route("$menu.index") }}"
+                            class="nav-link {{ request()->routeIs("$menu.*") ? 'active' : '' }}">
+                            <i class="nav-icon bi {{ $icon }}" aria-hidden="true"></i>
+                            <p>{{ $label }}</p>
+                        </a>
+                    </li>
+                @endforeach
             </ul>
         </nav>
     </div>

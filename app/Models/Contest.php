@@ -24,6 +24,9 @@ class Contest extends Model
     /** @use HasFactory<ContestFactory> */
     use HasFactory;
 
+    /** Values of the status column with their labels. */
+    public const STATUSES = ['upcoming' => 'Akan datang', 'ongoing' => 'Berlangsung', 'finished' => 'Selesai'];
+
     /**
      * Get the attributes that should be cast.
      *

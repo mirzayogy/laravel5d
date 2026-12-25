@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\BirdController;
+use App\Http\Controllers\ContestController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JudgeController;
 use App\Http\Controllers\OrganizerController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
@@ -13,6 +16,9 @@ Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
 Route::resource('species', SpeciesController::class)->except('show');
 Route::resource('organizers', OrganizerController::class)->except('show');
+Route::resource('birds', BirdController::class)->except('show');
+Route::resource('judges', JudgeController::class)->except('show');
+Route::resource('contests', ContestController::class)->except('show');
 
 Route::view('/tables', 'tables')->name('tables');
 Route::view('/edit', 'edit')->name('edit');

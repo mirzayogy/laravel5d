@@ -27,6 +27,9 @@ class Bird extends Model
     /** @use HasFactory<BirdFactory> */
     use HasFactory;
 
+    /** Values of the sex column with their labels. */
+    public const SEXES = ['male' => 'Jantan', 'female' => 'Betina', 'unknown' => 'Belum diketahui'];
+
     /**
      * Get the attributes that should be cast.
      *

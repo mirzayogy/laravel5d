@@ -40,21 +40,9 @@
                                 <td>{{ $species->birds_count }}</td>
                                 <td>{{ $species->judges_count }}</td>
                                 <td class="text-end">
-                                    <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('species.edit', $species) }}" class="btn btn-outline-secondary"
-                                            aria-label="Ubah {{ $species->name }}">
-                                            <i class="bi bi-pencil" aria-hidden="true"></i>
-                                        </a>
-                                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                            data-bs-target="#modal-hapus-{{ $species->id }}"
-                                            aria-label="Hapus {{ $species->name }}">
-                                            <i class="bi bi-trash" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                    @include('layouts.components.modal-hapus', [
-                                        'id' => $species->id,
-                                        'name' => $species->name,
-                                        'url' => route('species.destroy', $species),
+                                    @include('layouts.components.row-actions', [
+                                        'route' => 'species',
+                                        'model' => $species,
                                         'note' => $species->judges_count && ! $species->birds_count
                                             ? "Sertifikasi {$species->judges_count} juri untuk spesies ini ikut terhapus."
                                             : null,

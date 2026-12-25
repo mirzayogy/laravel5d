@@ -40,22 +40,7 @@
                                 <td>{{ $organizer->email ?? '-' }}</td>
                                 <td>{{ $organizer->contests_count }}</td>
                                 <td class="text-end">
-                                    <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('organizers.edit', $organizer) }}" class="btn btn-outline-secondary"
-                                            aria-label="Ubah {{ $organizer->name }}">
-                                            <i class="bi bi-pencil" aria-hidden="true"></i>
-                                        </a>
-                                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                            data-bs-target="#modal-hapus-{{ $organizer->id }}"
-                                            aria-label="Hapus {{ $organizer->name }}">
-                                            <i class="bi bi-trash" aria-hidden="true"></i>
-                                        </button>
-                                    </div>
-                                    @include('layouts.components.modal-hapus', [
-                                        'id' => $organizer->id,
-                                        'name' => $organizer->name,
-                                        'url' => route('organizers.destroy', $organizer),
-                                    ])
+                                    @include('layouts.components.row-actions', ['route' => 'organizers', 'model' => $organizer])
                                 </td>
                             </tr>
                         @empty
