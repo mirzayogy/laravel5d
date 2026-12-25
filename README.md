@@ -5,17 +5,20 @@
 | **Name** | Sahrawardi |
 | **NPM** | 2410010497 |
 | **Class** | TI 5C REG BJB |
-| **GitHub** | [Sahrawardi9](https://github.com/Sahrawardi9) |
-| **Assignment** | Assignment 1: Table Relationships |
+| **GitHub** | [Sahrawardi-Dev](https://github.com/Sahrawardi-Dev) |
+| **Assignment** | Assignment 2: Application UI and CRUD |
 
-Gantangan is a registry for songbird contests. Owners register their birds, organizers hold contests, judges are certified per species, and each bird's entry carries a number, a division, a score and a final rank. The project is built on Laravel 13 and currently covers the database layer: migrations, Eloquent models and relationships, factories, seeders and automated tests.
+Gantangan is a registry for songbird contests. Owners register their birds, organizers hold contests, judges are certified per species, and each bird's entry carries a number, a division, a score and a final rank. The project is built on Laravel 13 and AdminLTE 4. It currently covers the database layer, a dashboard, and complete CRUD menus for species and organizers.
 
 ## Documentation
 
 - [Entity Relationship Diagram](docs/database/erd.md)
 - [Progress report P01: Database Design](docs/progress/P01-database-design.md)
+- [Progress report P02: Application UI and CRUD](docs/progress/P02-ui-and-crud.md)
 
 ## Running the project
+
+Requires PHP 8.4.1 or newer (the locked Symfony packages need it) and MySQL. Create an empty database named `db_gantangan` first. `migrate:fresh` deletes every table in the database set in `.env`.
 
 ```
 composer install
@@ -23,6 +26,7 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan test
+php artisan serve
 ```
 
 The seeded demo account is `test@example.com` with the password `password`.
