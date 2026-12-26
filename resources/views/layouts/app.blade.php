@@ -30,7 +30,7 @@
                             <i class="nav-icon bi bi-speedometer"></i><p>Dashboard</p>
                         </a>
                     </li>
-                    @foreach (['categories' => ['Kategori', 'tags'], 'products' => ['Produk', 'box-seam']] as $rute => [$menu, $ikon])
+                    @foreach (['categories' => ['Kategori', 'tags'], 'products' => ['Produk', 'box-seam'], 'customers' => ['Pelanggan', 'people']] as $rute => [$menu, $ikon])
                         <li class="nav-item">
                             <a href="{{ route($rute . '.index') }}" class="nav-link {{ request()->routeIs($rute . '.*') ? 'active' : '' }}">
                                 <i class="nav-icon bi bi-{{ $ikon }}"></i><p>{{ $menu }}</p>
@@ -38,7 +38,7 @@
                         </li>
                     @endforeach
                     <li class="nav-header">SEGERA HADIR</li>
-                    @foreach (['Pelanggan' => 'people', 'Pesanan' => 'cart', 'Pembayaran' => 'cash'] as $menu => $ikon)
+                    @foreach (['Pesanan' => 'cart', 'Pembayaran' => 'cash'] as $menu => $ikon)
                         <li class="nav-item">
                             <a href="#" class="nav-link disabled">
                                 <i class="nav-icon bi bi-{{ $ikon }}"></i><p>{{ $menu }}</p>
