@@ -2,12 +2,15 @@
 
 use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\Admin\VenueController;
+use App\Http\Controllers\PeriodeController;
+use App\Http\Controllers\PraktikumController;
+use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicVenueController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('dashboard');
 });
 
 Route::get('/venues', [PublicVenueController::class, 'index'])->name('venues.index');
@@ -36,4 +39,20 @@ Route::middleware(['auth', 'role:admin'])
     });
 
 require __DIR__.'/auth.php';
+
+/*
+|--------------------------------------------------------------------------
+| Upstream Coursework Demo Routes (Pertemuan 5-9)
+|--------------------------------------------------------------------------
+*/
+Route::view('/tables', 'tables')->name('tables');
+Route::view('/edit', 'edit')->name('edit');
+
+Route::resource('periode', PeriodeController::class);
+Route::get('/laporan/periode', [PeriodeController::class, 'cetak'])->name('laporan.periode');
+
+Route::resource('prodi', ProdiController::class)->except('show');
+Route::get('/laporan/prodi', [ProdiController::class, 'cetak'])->name('laporan.prodi');
+
+Route::resource('praktikum', PraktikumController::class)->except('show');
 
