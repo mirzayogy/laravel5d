@@ -14,7 +14,11 @@
             <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Menu">
                 <i class="bi bi-list"></i>
             </a>
-            <span class="navbar-text ms-auto">Admin</span>
+            <span class="navbar-text ms-auto me-3">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="btn btn-sm btn-outline-danger">Keluar</button>
+            </form>
         </div>
     </nav>
 
