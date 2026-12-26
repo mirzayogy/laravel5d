@@ -6,3 +6,5 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+\Illuminate\Support\Facades\Schedule::command('complaints:purge-deleted')->dailyAt('01:00');
+\Illuminate\Support\Facades\Schedule::command('complaints:check-stale')->dailyAt('08:00');
