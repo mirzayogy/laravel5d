@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
@@ -14,3 +16,6 @@ Route::get('/', function () {
         ],
     ]);
 })->name('dashboard');
+
+Route::resource('categories', CategoryController::class)->except('show');
+Route::resource('products', ProductController::class)->except('show');

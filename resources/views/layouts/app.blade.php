@@ -30,8 +30,15 @@
                             <i class="nav-icon bi bi-speedometer"></i><p>Dashboard</p>
                         </a>
                     </li>
+                    @foreach (['categories' => ['Kategori', 'tags'], 'products' => ['Produk', 'box-seam']] as $rute => [$menu, $ikon])
+                        <li class="nav-item">
+                            <a href="{{ route($rute . '.index') }}" class="nav-link {{ request()->routeIs($rute . '.*') ? 'active' : '' }}">
+                                <i class="nav-icon bi bi-{{ $ikon }}"></i><p>{{ $menu }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                     <li class="nav-header">SEGERA HADIR</li>
-                    @foreach (['Kategori' => 'tags', 'Produk' => 'box-seam', 'Pelanggan' => 'people', 'Pesanan' => 'cart', 'Pembayaran' => 'cash'] as $menu => $ikon)
+                    @foreach (['Pelanggan' => 'people', 'Pesanan' => 'cart', 'Pembayaran' => 'cash'] as $menu => $ikon)
                         <li class="nav-item">
                             <a href="#" class="nav-link disabled">
                                 <i class="nav-icon bi bi-{{ $ikon }}"></i><p>{{ $menu }}</p>
@@ -48,7 +55,14 @@
             <div class="container-fluid"><h1 class="mb-0 fs-3">@yield('title', 'Dashboard')</h1></div>
         </div>
         <div class="app-content">
-            <div class="container-fluid">@yield('content')</div>
+            <div class="container-fluid">
+                @foreach (['success' => 'success', 'error' => 'danger'] as $kunci => $warna)
+                    @if (session($kunci))
+                        <div class="alert alert-{{ $warna }}">{{ session($kunci) }}</div>
+                    @endif
+                @endforeach
+                @yield('content')
+            </div>
         </div>
     </main>
 
