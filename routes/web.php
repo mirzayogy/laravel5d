@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReportController;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Product;
@@ -27,3 +28,5 @@ Route::resource('customers.addresses', AddressController::class)->shallow()->onl
 Route::resource('orders', OrderController::class)->only(['index', 'create', 'store', 'show']);
 Route::post('orders/{order}/bayar', [OrderController::class, 'pay'])->name('orders.pay');
 Route::post('orders/{order}/batal', [OrderController::class, 'cancel'])->name('orders.cancel');
+Route::get('laporan/produk', [ReportController::class, 'products'])->name('reports.products');
+Route::get('laporan/pesanan', [ReportController::class, 'orders'])->name('reports.orders');

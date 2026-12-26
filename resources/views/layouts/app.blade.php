@@ -37,6 +37,14 @@
                             </a>
                         </li>
                     @endforeach
+                    <li class="nav-header">LAPORAN</li>
+                    @foreach (['products' => 'Laporan Produk', 'orders' => 'Laporan Pesanan'] as $jenis => $label)
+                        <li class="nav-item">
+                            <a href="{{ route('reports.' . $jenis) }}" target="_blank" class="nav-link">
+                                <i class="nav-icon bi bi-printer"></i><p>{{ $label }}</p>
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
             </nav>
         </div>
