@@ -17,6 +17,7 @@
                     </a>
                 </li>
 
+                @if (auth()->user()->role === 'admin')
                 <li class="nav-header">DATA MASTER</li>
 
                 <li class="nav-item">
@@ -37,6 +38,7 @@
                         <p>Beautician</p>
                     </a>
                 </li>
+                @endif
                 <li class="nav-item">
                     <a href="{{ url('/bookings') }}" class="nav-link {{ request()->is('bookings*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-calendar-check"></i>
@@ -45,6 +47,15 @@
                 </li>
 
 
+                            <li class="nav-item">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="nav-link w-100 text-start border-0 bg-transparent">
+                            <i class="nav-icon bi bi-box-arrow-right"></i>
+                            <p>Keluar</p>
+                        </button>
+                    </form>
+                </li>
             </ul>
         </nav>
     </div>

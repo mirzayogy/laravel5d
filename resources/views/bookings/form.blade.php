@@ -35,7 +35,7 @@
           <div class="row">
             <div class="col-md-6 mb-3">
               <label for="user_id" class="form-label">Pelanggan</label>
-              <select name="user_id" id="user_id" class="form-select @error('user_id') is-invalid @enderror">
+              <select name="user_id" id="user_id" class="form-select @error('user_id') is-invalid @enderror" {{ auth()->user()->role === 'admin' ? '' : 'disabled' }}>
                 <option value="">-- Pilih pelanggan --</option>
                 @foreach ($users as $user)
                   <option value="{{ $user->id }}" {{ old('user_id', $booking->user_id) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
@@ -79,7 +79,7 @@
             </div>
             <div class="col-md-4 mb-3">
               <label for="status" class="form-label">Status</label>
-              <select name="status" id="status" class="form-select @error('status') is-invalid @enderror">
+              <select name="status" id="status" class="form-select @error('status') is-invalid @enderror" {{ auth()->user()->role === 'admin' ? '' : 'disabled' }}>
                 @foreach (['pending' => 'Menunggu', 'confirmed' => 'Dikonfirmasi', 'completed' => 'Selesai', 'canceled' => 'Dibatalkan'] as $value => $label)
                   <option value="{{ $value }}" {{ old('status', $booking->status) === $value ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach

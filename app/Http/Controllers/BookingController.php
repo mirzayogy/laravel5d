@@ -12,18 +12,35 @@ use Illuminate\Support\Str;
 
 class BookingController extends Controller
 {
+    private function isAdmin(): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
+    private function authorizeBooking(Booking $booking): void
+    {
+        if (! $this->isAdmin() && (int) $booking->user_id !== (int) auth()->id()) {
+            abort(403, 'Ini bukan booking milikmu.');
+        }
+    }
+
     private function rules(): array
     {
-        return [
-            'user_id'       => 'required|exists:users,id',
+        $rules = [
             'beautician_id' => 'required|exists:beauticians,id',
             'booking_date'  => 'required|date',
             'start_time'    => 'required|date_format:H:i',
-            'status'        => 'required|in:pending,confirmed,completed,canceled',
             'notes'         => 'nullable|string',
             'service_ids'   => 'required|array|min:1',
             'service_ids.*' => 'exists:services,id',
         ];
+
+        if ($this->isAdmin()) {
+            $rules['user_id'] = 'required|exists:users,id';
+            $rules['status']  = 'required|in:pending,confirmed,completed,canceled';
+        }
+
+        return $rules;
     }
 
     private function makeCode(): string
@@ -37,9 +54,13 @@ class BookingController extends Controller
 
     private function formData(Booking $booking): array
     {
+        $users = $this->isAdmin()
+            ? User::where('role', 'customer')->orWhere('id', $booking->user_id)->orderBy('name')->get()
+            : User::where('id', auth()->id())->get();
+
         return [
             'booking'     => $booking,
-            'users'       => User::where('role', 'customer')->orWhere('id', $booking->user_id)->orderBy('name')->get(),
+            'users'       => $users,
             'beauticians' => Beautician::where('status', 'active')
                                 ->orWhere('id', $booking->beautician_id)
                                 ->orderBy('name')->get(),
@@ -51,6 +72,7 @@ class BookingController extends Controller
     public function index()
     {
         $bookings = Booking::with(['user', 'beautician', 'services'])
+            ->when(! $this->isAdmin(), fn ($q) => $q->where('user_id', auth()->id()))
             ->orderByDesc('booking_date')
             ->orderByDesc('start_time')
             ->get();
@@ -60,7 +82,12 @@ class BookingController extends Controller
 
     public function create()
     {
-        return view('bookings.form', $this->formData(new Booking(['status' => 'pending'])));
+        $booking = new Booking([
+            'status'  => 'pending',
+            'user_id' => $this->isAdmin() ? null : auth()->id(),
+        ]);
+
+        return view('bookings.form', $this->formData($booking));
     }
 
     public function store(Request $request)
@@ -72,11 +99,11 @@ class BookingController extends Controller
 
             $booking = Booking::create([
                 'booking_code'  => $this->makeCode(),
-                'user_id'       => $data['user_id'],
+                'user_id'       => $this->isAdmin() ? $data['user_id'] : auth()->id(),
                 'beautician_id' => $data['beautician_id'],
                 'booking_date'  => $data['booking_date'],
                 'start_time'    => $data['start_time'],
-                'status'        => $data['status'],
+                'status'        => $this->isAdmin() ? $data['status'] : 'pending',
                 'notes'         => $data['notes'] ?? null,
                 'total_price'   => $services->sum('price'),
             ]);
@@ -92,6 +119,7 @@ class BookingController extends Controller
 
     public function edit(Booking $booking)
     {
+        $this->authorizeBooking($booking);
         $booking->load('services');
 
         return view('bookings.form', $this->formData($booking));
@@ -99,6 +127,7 @@ class BookingController extends Controller
 
     public function update(Request $request, Booking $booking)
     {
+        $this->authorizeBooking($booking);
         $data = $request->validate($this->rules());
 
         DB::transaction(function () use ($data, $booking) {
@@ -114,11 +143,11 @@ class BookingController extends Controller
             }
 
             $booking->update([
-                'user_id'       => $data['user_id'],
+                'user_id'       => $this->isAdmin() ? $data['user_id'] : $booking->user_id,
                 'beautician_id' => $data['beautician_id'],
                 'booking_date'  => $data['booking_date'],
                 'start_time'    => $data['start_time'],
-                'status'        => $data['status'],
+                'status'        => $this->isAdmin() ? $data['status'] : $booking->status,
                 'notes'         => $data['notes'] ?? null,
                 'total_price'   => $total,
             ]);
@@ -132,6 +161,7 @@ class BookingController extends Controller
 
     public function destroy(Booking $booking)
     {
+        $this->authorizeBooking($booking);
         $booking->delete();
 
         return redirect()->route('bookings.index')

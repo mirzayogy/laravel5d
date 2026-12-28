@@ -8,9 +8,9 @@
   <div class="container-fluid">
 
     <div class="hero">
-      <h1 class="hero-title">Halo, Nadiya!</h1>
+      <h1 class="hero-title">Halo, {{ auth()->user()->name }}!</h1>
       <p>Selamat datang di NailArt &amp; Lash. Kelola layanan, kategori, dan booking salonmu dengan mudah di satu tempat.</p>
-      <a href="{{ route('services.index') }}" class="btn btn-light">Lihat Layanan</a>
+      <a href="{{ auth()->user()->role === 'admin' ? route('services.index') : route('bookings.create') }}" class="btn btn-light">{{ auth()->user()->role === 'admin' ? 'Lihat Layanan' : 'Buat Booking' }}</a>
     </div>
 
     <div class="row g-3 mb-4">
@@ -40,7 +40,7 @@
       </div>
     </div>
 
-    <div class="row g-3">
+    <div class="row g-3 {{ auth()->user()->role === 'admin' ? '' : 'd-none' }}">
       <div class="col-md-6">
         <div class="quick-card">
           <div><h5>Kelola Kategori</h5><p>Nail Art, Lash Extension, dan lainnya.</p></div>

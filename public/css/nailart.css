@@ -230,3 +230,10 @@ html[data-bs-theme="dark"] .service-option:hover { background: #2F2740; }
 .thumb-lg { width: 96px; height: 96px; border-radius: 20px; }
 .thumb-empty { background: #FFD6E8; color: #5B4B63; font-weight: 600; }
 html[data-bs-theme="dark"] .thumb-empty { background: #4A3A5E; color: #FFE3F0; }
+
+/* --- halaman login --- */
+.login-page { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #FFD6E8 0%, #E4D9FF 60%, #D4F5E9 100%) !important; }
+.login-box { width: 100%; max-width: 400px; padding: 1rem; }
+.login-card { background: #fff; border-radius: 28px; padding: 2.2rem; box-shadow: 0 16px 40px rgba(201,182,242,.4); }
+.login-brand { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; text-align: center; color: #5B4B63; }
+.login-sub { text-align: center; color: #8A7893; margin-bottom: 1.5rem; }
