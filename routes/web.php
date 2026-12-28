@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\AdminOnly;
 use App\Models\Beautician;
 use App\Models\Booking;
@@ -54,5 +55,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', CategoryController::class)->except('show');
         Route::resource('services', ServiceController::class)->except('show');
         Route::resource('beauticians', BeauticianController::class)->except('show');
+        Route::resource('users', UserController::class)->except('show');
     });
 });

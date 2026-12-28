@@ -237,3 +237,9 @@ html[data-bs-theme="dark"] .thumb-empty { background: #4A3A5E; color: #FFE3F0; }
 .login-card { background: #fff; border-radius: 28px; padding: 2.2rem; box-shadow: 0 16px 40px rgba(201,182,242,.4); }
 .login-brand { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; text-align: center; color: #5B4B63; }
 .login-sub { text-align: center; color: #8A7893; margin-bottom: 1.5rem; }
+
+/* --- label role --- */
+.badge-admin { background: #E4D9FF; color: #4F3A8A; }
+.badge-customer { background: #FFD6E8; color: #A63D58; }
+html[data-bs-theme="dark"] .badge-admin { background: #4A3A7A; color: #E4D9FF; }
+html[data-bs-theme="dark"] .badge-customer { background: #55303C; color: #FFC7D3; }

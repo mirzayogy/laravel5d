@@ -38,6 +38,12 @@
                         <p>Beautician</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ url('/users') }}" class="nav-link {{ request()->is('users*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-people"></i>
+                        <p>Pengguna</p>
+                    </a>
+                </li>
                 @endif
                 <li class="nav-item">
                     <a href="{{ url('/bookings') }}" class="nav-link {{ request()->is('bookings*') ? 'active' : '' }}">
