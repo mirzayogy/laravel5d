@@ -1,23 +1,43 @@
-# Web Antrean Bimbingan Dosen
+# [Assignment 1] Sistem Booking Jadwal Bimbingan Dosen: Antre Bimbingan
 
-Aplikasi Laravel untuk booking jadwal bimbingan, antrean, dan catatan revisi.
+| | |
+|---|---|
+| Student | Nazwa Aulia Rizka |
+| NPM | 2410010338 |
+| Class | 5D TI BJB REG |
+| Phase | P01: Fondasi dan Login |
+| Status | Done (28 Desember 2026) |
+| Repository / branch | antre-bimbingan / `main` |
 
-## Pengguna
-- **Admin/prodi:** mengelola data mahasiswa, dosen, dan pembimbing
-- **Dosen:** membuka jadwal, menyetujui booking, menulis revisi
-- **Mahasiswa:** booking jadwal dan melihat revisi
+## What was done
 
-## Progres
-- [x] Assignment 1: Login dan level pengguna
-- [ ] Assignment 2: CRUD data master
-- [ ] Assignment 3: Jadwal dan booking
-- [ ] Assignment 4: Revisi dan cetak PDF
-- [ ] Assignment 5: Notifikasi
+| Job | Description | Status |
+|---|---|---|
+| J1 | Menentukan 3 level pengguna (admin, dosen, mahasiswa) | Done |
+| J2 | Menyiapkan project Laravel dari repo dosen dan database MySQL | Done |
+| J3 | Membuat migration kolom `role` pada tabel `users` | Done |
+| J4 | Membuat seeder akun contoh tiap level | Done |
+| J5 | Membuat login, logout, dashboard, dan pembatasan menu admin | Done |
+| J6 | Membuat rancangan ERD dan README | Done |
 
-## Teknologi
-Laravel 13, PHP 8.3+, MySQL, AdminLTE 4
+## ERD (rancangan)
 
-## Instalasi
+Pada Assignment 1 baru kolom `role` di tabel `users` yang ditambahkan.
+
+```mermaid
+erDiagram
+    USERS ||--o| DOSEN : "punya profil"
+    USERS ||--o| MAHASISWA : "punya profil"
+    DOSEN ||--o{ MAHASISWA : "membimbing"
+    DOSEN ||--o{ JADWAL : "membuka"
+    JADWAL ||--o{ BOOKING : "dipesan"
+    MAHASISWA ||--o{ BOOKING : "memesan"
+    BOOKING ||--o| REVISI : "menghasilkan"
+    USERS ||--o{ NOTIFICATIONS : "menerima"
+```
+
+## How to verify
+
 ```bash
 composer install
 cp .env.example .env
@@ -27,9 +47,17 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-## Akun Uji Coba (password: `password`)
-| Role | Email |
-|---|---|
-| Admin | admin@kampus.test |
-| Dosen | dosen@kampus.test |
-| Mahasiswa | mahasiswa@kampus.test |
+| Level | Email | Password |
+|---|---|---|
+| Admin | admin@kampus.test | password |
+| Dosen | dosen@kampus.test | password |
+| Mahasiswa | mahasiswa@kampus.test | password |
+
+Menu data master hanya muncul untuk admin.
+
+## Not done yet
+
+- CRUD data dosen, mahasiswa, dan pembimbing
+- Jadwal dan booking bimbingan
+- Catatan revisi dan cetak kartu bimbingan PDF
+- Notifikasi
