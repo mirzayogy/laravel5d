@@ -57,7 +57,22 @@ Menu data master hanya muncul untuk admin.
 
 ## Not done yet
 
-- CRUD data dosen, mahasiswa, dan pembimbing
+
 - Jadwal dan booking bimbingan
 - Catatan revisi dan cetak kartu bimbingan PDF
 - Notifikasi
+## Assignment 2: CRUD Data Master
+
+| Job | Description | Status |
+|---|---|---|
+| J1 | Tabel `dosen` dan `mahasiswa` beserta relasi pembimbing | Done |
+| J2 | CRUD data dosen (khusus admin) | Done |
+| J3 | CRUD data mahasiswa dan pemilihan pembimbing | Done |
+| J4 | Seeder data contoh dan perintah `antre:check` | Done |
+
+Cek relasi data:
+
+```bash
+php artisan db:seed --class=BimbinganSeeder
+php artisan antre:check
+```

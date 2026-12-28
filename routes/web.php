@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DosenController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\PraktikumController;
 use App\Http\Controllers\ProdiController;
@@ -17,6 +18,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::middleware('role:admin')->group(function () {
+        Route::resource('dosen', DosenController::class)->except('show');
+        Route::resource('mahasiswa', \App\Http\Controllers\MahasiswaController::class)->except('show')->parameters(['mahasiswa' => 'mahasiswa']);
         Route::resource('periode', PeriodeController::class)->except('show');
         Route::resource('prodi', ProdiController::class)->except('show');
         Route::resource('praktikum', PraktikumController::class)->except('show');

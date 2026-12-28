@@ -16,6 +16,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+    public function dosen() { return $this->hasOne(Dosen::class); }
 
     /**
      * Get the attributes that should be cast.
