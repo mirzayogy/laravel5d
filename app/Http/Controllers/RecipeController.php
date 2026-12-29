@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Recipe;
-use App\Models\User;
 use App\Models\Category;
 use App\Models\Ingredient;
 use App\Models\Review;
@@ -12,58 +12,61 @@ use Illuminate\Support\Str;
 
 class RecipeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // 1. Data counts untuk 4 Card Statistik di atas
         $categoriesCount  = Category::count();
         $recipesCount     = Recipe::count();
         $ingredientsCount = Ingredient::count();
         $reviewsCount     = Review::count();
 
-        // 2. Data recent recipes beserta relasi category dan author
-        $recentRecipes = Recipe::with(['category', 'user'])
-                                ->latest()
-                                ->take(5)
-                                ->get();
+        $categories = Category::all();
+        $selectedCategory = $request->query('category');
 
-        // 3. Semua resep untuk tabel lengkap
-        $recipes = Recipe::with(['category', 'user'])->latest()->get();
+        $recipesQuery = Recipe::with(['category', 'user', 'ingredients'])->latest();
+        if ($selectedCategory) {
+            $recipesQuery->where('category_id', $selectedCategory);
+        }
+        $recentRecipes = $recipesQuery->get();
 
         return view('resep.index', compact(
             'categoriesCount',
             'recipesCount',
             'ingredientsCount',
             'reviewsCount',
-            'recentRecipes',
-            'recipes'
+            'categories',
+            'selectedCategory',
+            'recentRecipes'
         ));
+    }
+
+    public function show(Recipe $recipe)
+    {
+        $recipe->load(['category', 'user', 'ingredients', 'reviews.user']);
+        return view('resep.show', compact('recipe'));
     }
 
     public function create()
     {
         $categories = Category::all();
-        return view('resep.create', compact('categories'));
+        $ingredients = Ingredient::all();
+        return view('resep.create', compact('categories', 'ingredients'));
     }
 
     public function store(Request $request)
-    { 
-        $request->validate([ 
+    {
+        $request->validate([
             'title'             => 'required|string|max:255',
             'category_id'       => 'required|exists:categories,id',
-            'cook_time_minutes' => 'required|integer',
-            'prep_time_minutes' => 'nullable|integer',
+            'cook_time_minutes' => 'required|integer|min:1',
+            'prep_time_minutes' => 'nullable|integer|min:0',
             'difficulty'        => 'required|in:easy,medium,hard',
             'description'       => 'required',
+            'ingredients'       => 'nullable|array',
+            'ingredients.*'     => 'exists:ingredients,id',
         ]);
 
-        // Pastikan user admin default selalu ada
-        $user = User::firstOrCreate(
-            ['email' => 'nazelaisha@gmail.com'],
-            ['name' => 'Aisha Nazela', 'password' => bcrypt('password')]
-        );
-
-        Recipe::create([
-            'user_id'           => $user->id,
+        $recipe = Recipe::create([
+            'user_id'           => Auth::id(),
             'category_id'       => $request->category_id,
             'title'             => $request->title,
             'slug'              => Str::slug($request->title) . '-' . time(),
@@ -74,22 +77,40 @@ class RecipeController extends Controller
             'is_published'      => true,
         ]);
 
-        return redirect('/')->with('success', 'Recipe successfully added!');
+        if ($request->filled('ingredients')) {
+            $attachData = [];
+            foreach ($request->ingredients as $ingredientId) {
+                $attachData[$ingredientId] = ['quantity' => 'secukupnya'];
+            }
+            $recipe->ingredients()->attach($attachData);
+        }
+
+        return redirect()->route('resep.show', $recipe->id)->with('success', 'Recipe successfully added!');
     }
 
     public function edit(Recipe $recipe)
     {
+        abort_if($recipe->user_id !== Auth::id(), 403, 'Unauthorized: You can only edit your own recipes.');
+
         $categories = Category::all();
-        return view('resep.edit', compact('recipe', 'categories'));
+        $ingredients = Ingredient::all();
+        $selectedIngredients = $recipe->ingredients()->pluck('ingredients.id')->toArray();
+
+        return view('resep.edit', compact('recipe', 'categories', 'ingredients', 'selectedIngredients'));
     }
 
     public function update(Request $request, Recipe $recipe)
-    { 
+    {
+        abort_if($recipe->user_id !== Auth::id(), 403, 'Unauthorized: You can only update your own recipes.');
+
         $request->validate([
             'title'             => 'required|string|max:255',
             'category_id'       => 'required|exists:categories,id',
-            'cook_time_minutes' => 'required|integer',
+            'cook_time_minutes' => 'required|integer|min:1',
+            'difficulty'        => 'nullable|in:easy,medium,hard',
             'description'       => 'required',
+            'ingredients'       => 'nullable|array',
+            'ingredients.*'     => 'exists:ingredients,id',
         ]);
 
         $recipe->update([
@@ -101,12 +122,22 @@ class RecipeController extends Controller
             'difficulty'        => $request->difficulty ?? $recipe->difficulty,
         ]);
 
-        return redirect('/')->with('success', 'Recipe successfully updated!');
+        $syncData = [];
+        if ($request->filled('ingredients')) {
+            foreach ($request->ingredients as $ingredientId) {
+                $syncData[$ingredientId] = ['quantity' => 'secukupnya'];
+            }
+        }
+        $recipe->ingredients()->sync($syncData);
+
+        return redirect()->route('resep.show', $recipe->id)->with('success', 'Recipe successfully updated!');
     }
 
     public function destroy(Recipe $recipe)
     {
+        abort_if($recipe->user_id !== Auth::id(), 403, 'Unauthorized: You can only delete your own recipes.');
+
         $recipe->delete();
-        return redirect('/')->with('success', 'Recipe successfully deleted!');
+        return redirect()->route('dashboard')->with('success', 'Recipe successfully deleted!');
     }
 }

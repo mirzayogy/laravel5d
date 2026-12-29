@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('recipe_ingredient', function (Blueprint $table) {
-            $table->foreignId('recipe_id')->constrained()->casecadeOnDelete();
-            $table->foreignId('ingredient_id')->constrained()->casecadeOnDelete();
+            $table->foreignId('recipe_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('ingredient_id')->constrained()->cascadeOnDelete();
             $table->string('quantity');
             $table->primary(['recipe_id', 'ingredient_id']);
         });
