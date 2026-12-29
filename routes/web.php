@@ -1,10 +1,6 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DosenController;
-use App\Http\Controllers\PeriodeController;
-use App\Http\Controllers\PraktikumController;
-use App\Http\Controllers\ProdiController;
+use App\Http\Controllers\{AuthController, BimbinganController, DosenController, MahasiswaController, PeriodeController, PraktikumController, ProdiController, ProfilController};
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -16,10 +12,32 @@ Route::middleware('auth')->group(function () {
     Route::view('/', 'dashboard');
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profil', [ProfilController::class, 'form'])->name('profil');
+    Route::post('/profil', [ProfilController::class, 'simpan'])->name('profil.simpan');
+    Route::get('/profil/foto', [ProfilController::class, 'foto'])->name('profil.foto');
+    Route::get('/profil/foto/{user}', [ProfilController::class, 'foto'])->name('profil.foto.user');
+    Route::get('/profil/{user}', [ProfilController::class, 'lihat'])->whereNumber('user')->name('profil.lihat');
+
+    Route::controller(BimbinganController::class)->group(function () {
+        Route::middleware('role:dosen,mahasiswa')->group(function () {
+            Route::get('/bimbingan', 'index')->name('bimbingan');
+            Route::get('/booking/{booking}/file', 'file')->name('booking.file');
+        });
+        Route::middleware('role:dosen')->group(function () {
+            Route::post('/jadwal', 'buka')->name('jadwal.buka');
+            Route::delete('/jadwal/{jadwal}', 'hapus')->name('jadwal.hapus');
+            Route::patch('/booking/{booking}/putuskan', 'putuskan')->name('booking.putuskan');
+            Route::patch('/booking/{booking}/selesai', 'selesai')->name('booking.selesai');
+        });
+        Route::middleware('role:mahasiswa')->group(function () {
+            Route::post('/jadwal/{jadwal}/booking', 'booking')->name('booking.simpan');
+            Route::patch('/booking/{booking}/batal', 'batal')->name('booking.batal');
+        });
+    });
 
     Route::middleware('role:admin')->group(function () {
         Route::resource('dosen', DosenController::class)->except('show');
-        Route::resource('mahasiswa', \App\Http\Controllers\MahasiswaController::class)->except('show')->parameters(['mahasiswa' => 'mahasiswa']);
+        Route::resource('mahasiswa', MahasiswaController::class)->except('show')->parameters(['mahasiswa' => 'mahasiswa']);
         Route::resource('periode', PeriodeController::class)->except('show');
         Route::resource('prodi', ProdiController::class)->except('show');
         Route::resource('praktikum', PraktikumController::class)->except('show');
