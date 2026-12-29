@@ -43,12 +43,9 @@
                                 @else
                                     {{ $b->status }} {{ $b->alasan }}
                                 @endif
-                                @if ($b->status === 'disetujui')
-                                    <form method="POST" action="{{ route('booking.selesai', $b) }}" class="d-block mt-2">
-                                        @csrf @method('PATCH')
-                                        <button class="btn btn-sm btn-outline-success">&#10003; Tandai selesai</button>
-                                    </form>
-                                @endif
+                                @if (in_array($b->status, ['disetujui', 'selesai']))
+@include('bimbingan.form-revisi')
+@endif
                             @endif
                         </td>
                     </tr>

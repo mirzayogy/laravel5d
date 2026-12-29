@@ -26,13 +26,17 @@
     @endforelse
 
     <h5 class="mt-3">Booking Saya</h5>
+    <a href="{{ route('kartu') }}" target="_blank" class="btn btn-sm btn-success mb-2">Cetak Kartu Bimbingan (PDF)</a>
     <div class="card"><div class="card-body table-responsive">
         <table class="table table-bordered">
             <tr><th>Tanggal</th><th>Topik</th><th>Status</th><th>Antrean</th><th>Opsi</th></tr>
             @foreach ($riwayat as $b)
                 <tr>
                     <td>{{ $b->jadwal->tanggal->format('d/m/Y') }}</td><td>{{ $b->topik }}</td>
-                    <td>@if ($b->status === 'selesai') <span class="badge text-bg-success">&#10003; Selesai</span> @else {{ $b->status }} {{ $b->alasan }} @endif</td><td>{{ $b->nomor_antrean ?? '-' }}</td>
+                    <td>@if ($b->status === 'selesai') <span class="badge text-bg-success">&#10003; Selesai</span> @else {{ $b->status }} {{ $b->alasan }} @endif
+                        @if ($b->revisi)
+                            <div class="mt-2"><strong>{{ $b->revisi->status }}:</strong> <span style="white-space:pre-line">{{ $b->revisi->catatan }}</span></div>
+                        @endif</td><td>{{ $b->nomor_antrean ?? '-' }}</td>
                     <td>
                         @if ($b->status === 'menunggu')
                             <form method="POST" action="{{ route('booking.batal', $b) }}" onsubmit="return confirm('Batalkan booking ini?')">

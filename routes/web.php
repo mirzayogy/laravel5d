@@ -28,10 +28,12 @@ Route::middleware('auth')->group(function () {
             Route::delete('/jadwal/{jadwal}', 'hapus')->name('jadwal.hapus');
             Route::patch('/booking/{booking}/putuskan', 'putuskan')->name('booking.putuskan');
             Route::patch('/booking/{booking}/selesai', 'selesai')->name('booking.selesai');
+            Route::post('/booking/{booking}/revisi', [\App\Http\Controllers\RevisiController::class, 'simpan'])->name('revisi.simpan');
         });
         Route::middleware('role:mahasiswa')->group(function () {
             Route::post('/jadwal/{jadwal}/booking', 'booking')->name('booking.simpan');
             Route::patch('/booking/{booking}/batal', 'batal')->name('booking.batal');
+            Route::get('/kartu', [\App\Http\Controllers\RevisiController::class, 'kartu'])->name('kartu');
         });
     });
 
