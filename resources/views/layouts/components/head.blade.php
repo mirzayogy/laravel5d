@@ -88,5 +88,6 @@
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="{{ asset('dist/css/adminlte.css') }}" />
     <!--end::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="{{ asset('css/tema.css') }}?v=3">
 </head>
 <!--end::Head-->

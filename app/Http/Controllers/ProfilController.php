@@ -75,6 +75,17 @@ class ProfilController extends Controller
         return back()->with('success', 'Profil tersimpan.');
     }
 
+    public function password(Request $request)
+    {
+        $data = $request->validate([
+            'password_lama' => ['required', 'current_password'],
+            'password' => ['required', 'min:6', 'confirmed'],
+        ]);
+        $request->user()->forceFill(['password' => $data['password']])->save();
+
+        return back()->with('success', 'Password diganti.');
+    }
+
     public function foto(?User $user = null)
     {
         $user ??= auth()->user();

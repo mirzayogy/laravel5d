@@ -12,6 +12,12 @@
         <input name="name" class="form-control mb-2" placeholder="Nama" value="{{ old('name', $dosen->user?->name) }}">
         <input type="email" name="email" class="form-control mb-2" placeholder="Email" value="{{ old('email', $dosen->user?->email) }}">
         <input type="password" name="password" class="form-control mb-2" placeholder="Password (kosongkan jika tidak diubah)">
+        <select name="prodi_id" class="form-select mb-2" required>
+            <option value="">-- Pilih program studi --</option>
+            @foreach (\App\Models\Prodi::orderBy('nama_prodi')->get() as $p)
+                <option value="{{ $p->id }}" @selected(old('prodi_id', $dosen->prodi_id) == $p->id)>{{ $p->nama_prodi }}</option>
+            @endforeach
+        </select>
         @foreach (['L' => 'Laki-laki', 'P' => 'Perempuan'] as $kode => $label)
             <label class="me-3"><input type="radio" name="jenis_kelamin" value="{{ $kode }}" @checked(old('jenis_kelamin', $dosen->jenis_kelamin) === $kode)> {{ $label }}</label>
         @endforeach

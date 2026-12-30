@@ -6,12 +6,23 @@
     @foreach ($errors->all() as $e) <div class="alert alert-danger py-1">{{ $e }}</div> @endforeach
 
     <h5>Jadwal Dosen Pembimbing</h5>
-    <a href="{{ route('profil.lihat', \App\Models\Mahasiswa::where('user_id', auth()->id())->first()->dosen->user) }}" class="btn btn-sm btn-outline-primary mb-2">Lihat profil dosen pembimbing</a>
+    @php($pembimbing = \App\Models\Mahasiswa::where('user_id', auth()->id())->first()?->dosen)
+    @if ($pembimbing)
+    <a href="{{ route('profil.lihat', $pembimbing->user) }}" class="btn btn-sm btn-outline-primary mb-2">Lihat profil dosen pembimbing</a>
+    @else
+    <p>Dosen pembimbingmu belum ditentukan admin.</p>
+    @endif
     @forelse ($jadwal as $j)
         <div class="card mb-2"><div class="card-body">
             <strong>{{ $j->tanggal->format('d/m/Y') }}, {{ substr($j->jam_mulai, 0, 5) }}-{{ substr($j->jam_selesai, 0, 5) }}</strong>
             <span class="badge text-bg-info">tersisa {{ $j->sisa() }} dari {{ $j->kuota }}</span>
-            @if ($j->sisa() > 0)
+            @php($sudah = $riwayat->where('jadwal_id', $j->id)->whereIn('status', ['menunggu', 'disetujui'])->first())
+            @if ($sudah)
+                <div class="mt-2">Kamu sudah terdaftar di jadwal ini ({{ $sudah->status }}).</div>
+            @elseif ($j->sisa() < 1)
+                <div class="mt-2">Kuota sudah penuh.</div>
+            @endif
+            @if (! $sudah && $j->sisa() > 0)
                 <form method="POST" action="{{ route('booking.simpan', $j) }}" enctype="multipart/form-data" class="row g-2 mt-1">
                     @csrf
                     <div class="col-md-4"><input name="topik" class="form-control" placeholder="Topik, misalnya Bab 2" required></div>

@@ -9,7 +9,7 @@
             <tr><th>NPM</th><th>Nama</th><th>L/P</th><th>Pembimbing</th><th>Opsi</th></tr>
             @forelse ($semua_mahasiswa as $m)
                 <tr>
-                    <td>{{ $m->nim }}</td><td>{{ $m->user->name }}</td><td>{{ $m->jenis_kelamin }}</td><td>{{ $m->dosen->user->name }}</td>
+                    <td>{{ $m->nim }}</td><td>{{ $m->user->name }}</td><td>{{ $m->jenis_kelamin }}</td><td>{{ $m->dosen?->user->name ?? 'Belum ditentukan' }}</td>
                     <td>
                         <a href="{{ route('mahasiswa.edit', $m) }}" class="btn btn-sm btn-warning">Ubah</a>
                         <form method="POST" action="{{ route('mahasiswa.destroy', $m) }}" class="d-inline" onsubmit="return confirm('Hapus mahasiswa ini?')">

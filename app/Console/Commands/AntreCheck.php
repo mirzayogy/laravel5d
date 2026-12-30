@@ -30,7 +30,7 @@ class AntreCheck extends Command
         $this->table(['NPM', 'Nama', 'L/P'], $dosen->mahasiswa->map(fn ($m) => [$m->nim, $m->user->name, $m->jenis_kelamin]));
 
         $this->info('3. Belongs-To: Mahasiswa -> Dosen');
-        $this->table(['Mahasiswa', 'Pembimbing'], Mahasiswa::with('user', 'dosen.user')->get()->map(fn ($m) => [$m->user->name, $m->dosen->user->name]));
+        $this->table(['Mahasiswa', 'Pembimbing'], Mahasiswa::with('user', 'dosen.user')->get()->map(fn ($m) => [$m->user->name, $m->dosen?->user->name ?? '-']));
 
         return self::SUCCESS;
     }

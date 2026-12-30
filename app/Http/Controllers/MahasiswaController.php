@@ -15,15 +15,23 @@ class MahasiswaController extends Controller
         $data = $request->validate([
             'name' => ['required', 'max:100'],
             'email' => ['required', 'email', 'unique:users,email,' . $mahasiswa->user_id],
-            'password' => [$mahasiswa->exists ? 'nullable' : 'required', 'min:6'],
+            'password' => ['nullable', 'min:6'],
             'nim' => ['required', 'max:20', 'unique:mahasiswa,nim,' . $mahasiswa->id],
             'jenis_kelamin' => ['required', 'in:L,P'],
-            'dosen_id' => ['required', 'exists:dosen,id'],
+            'prodi_id' => ['required', 'exists:prodi,id'],
+            'dosen_id' => ['nullable', 'exists:dosen,id', function ($a, $nilai, $gagal) use ($mahasiswa) {
+                if (Mahasiswa::where('dosen_id', $nilai)->whereKeyNot($mahasiswa->id ?? 0)->count() >= 5) {
+                    $gagal('Dosen ini sudah membimbing 5 mahasiswa.');
+                }
+            }],
         ]);
 
         DB::transaction(function () use ($data, $mahasiswa) {
             $user = $mahasiswa->user ?? new User(['role' => 'mahasiswa']);
             $user->fill(['name' => $data['name'], 'email' => $data['email']]);
+            if (! $user->exists && empty($data['password'])) {
+                $user->password = \App\Models\Prodi::find($data['prodi_id'])->kode_prodi;
+            }
             if (! empty($data['password'])) {
                 $user->password = $data['password'];
             }
@@ -33,7 +41,7 @@ class MahasiswaController extends Controller
                 'user_id' => $user->id,
                 'dosen_id' => $data['dosen_id'],
                 'nim' => $data['nim'],
-                'jenis_kelamin' => $data['jenis_kelamin'],
+                'jenis_kelamin' => $data['jenis_kelamin'], 'prodi_id' => $data['prodi_id'],
             ])->save();
         });
 

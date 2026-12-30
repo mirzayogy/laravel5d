@@ -14,20 +14,24 @@ class DosenController extends Controller
         $data = $request->validate([
             'name' => ['required', 'max:100'],
             'email' => ['required', 'email', 'unique:users,email,' . $dosen->user_id],
-            'password' => [$dosen->exists ? 'nullable' : 'required', 'min:6'],
+            'password' => ['nullable', 'min:6'],
             'nidn' => ['required', 'max:20', 'unique:dosen,nidn,' . $dosen->id],
             'jenis_kelamin' => ['required', 'in:L,P'],
+            'prodi_id' => ['required', 'exists:prodi,id'],
         ]);
 
         DB::transaction(function () use ($data, $dosen) {
             $user = $dosen->user ?? new User(['role' => 'dosen']);
             $user->fill(['name' => $data['name'], 'email' => $data['email']]);
+            if (! $user->exists && empty($data['password'])) {
+                $user->password = $data['nidn'];
+            }
             if (! empty($data['password'])) {
                 $user->password = $data['password'];
             }
             $user->save();
 
-            $dosen->fill(['user_id' => $user->id, 'nidn' => $data['nidn'], 'jenis_kelamin' => $data['jenis_kelamin']])->save();
+            $dosen->fill(['user_id' => $user->id, 'nidn' => $data['nidn'], 'jenis_kelamin' => $data['jenis_kelamin'], 'prodi_id' => $data['prodi_id']])->save();
         });
 
         return redirect()->route('dosen.index')->with('success', 'Data dosen tersimpan.');

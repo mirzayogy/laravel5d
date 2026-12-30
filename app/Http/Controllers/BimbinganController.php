@@ -69,7 +69,7 @@ class BimbinganController extends Controller
 
         $pesan = DB::transaction(function () use ($request, $jadwal, $mhs, $data) {
             $j = Jadwal::lockForUpdate()->findOrFail($jadwal->id);
-            if ($j->booking()->where('mahasiswa_id', $mhs->id)->whereIn('status', ['menunggu', 'disetujui', 'selesai'])->exists()) {
+            if ($j->booking()->where('mahasiswa_id', $mhs->id)->whereIn('status', ['menunggu', 'disetujui'])->exists()) {
                 return 'Kamu sudah booking jadwal ini.';
             }
             if ($j->sisa() < 1) {

@@ -11,7 +11,7 @@ class RevisiController extends Controller
     public function simpan(Request $request, Booking $booking)
     {
         $dosen = Dosen::where('user_id', auth()->id())->firstOrFail();
-        abort_unless($booking->jadwal->dosen_id === $dosen->id && in_array($booking->status, ['disetujui', 'selesai']), 403);
+        abort_unless($booking->jadwal->dosen_id === $dosen->id && $booking->mode === 'online' && in_array($booking->status, ['disetujui', 'selesai']), 403);
         $data = $request->validate([
             'catatan' => ['required', 'max:2000'],
             'status' => ['required', 'in:Revisi,ACC'],

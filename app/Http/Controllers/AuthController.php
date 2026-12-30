@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\{Mahasiswa, User};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -14,21 +15,24 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $data = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ], [
-            'email.required' => 'Email wajib diisi.',
-            'password.required' => 'Password wajib diisi.',
-        ]);
+        $data = $request->validate(['username' => ['required'], 'password' => ['required']]);
+        $nama = trim($data['username']);
 
-        if (! Auth::attempt($data)) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        // NPM untuk mahasiswa, nama untuk dosen, email untuk admin
+        $calon = User::whereIn('id', Mahasiswa::where('nim', $nama)->select('user_id'))
+            ->orWhere(fn ($q) => $q->where('role', 'dosen')->where('name', $nama))
+            ->orWhere(fn ($q) => $q->where('role', 'admin')->where('email', $nama))
+            ->get();
+
+        foreach ($calon as $user) {
+            if (Auth::attempt(['id' => $user->id, 'password' => $data['password']])) {
+                $request->session()->regenerate();
+
+                return redirect()->intended(route('dashboard'));
+            }
         }
 
-        $request->session()->regenerate();
-
-        return redirect()->intended(route('dashboard'));
+        return back()->withErrors(['username' => 'Username atau password salah.'])->onlyInput('username');
     }
 
     public function logout(Request $request)

@@ -18,6 +18,12 @@
                 <option value="{{ $d->id }}" @selected(old('dosen_id', $mahasiswa->dosen_id) == $d->id)>{{ $d->user->name }}</option>
             @endforeach
         </select>
+        <select name="prodi_id" class="form-select mb-2" required>
+            <option value="">-- Pilih program studi --</option>
+            @foreach (\App\Models\Prodi::orderBy('nama_prodi')->get() as $p)
+                <option value="{{ $p->id }}" @selected(old('prodi_id', $mahasiswa->prodi_id) == $p->id)>{{ $p->nama_prodi }}</option>
+            @endforeach
+        </select>
         @foreach (['L' => 'Laki-laki', 'P' => 'Perempuan'] as $kode => $label)
             <label class="me-3"><input type="radio" name="jenis_kelamin" value="{{ $kode }}" @checked(old('jenis_kelamin', $mahasiswa->jenis_kelamin) === $kode)> {{ $label }}</label>
         @endforeach

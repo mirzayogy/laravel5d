@@ -3,7 +3,7 @@
     <p>
         Nama : {{ $mhs->user->name }}<br>
         NPM : {{ $mhs->nim }}<br>
-        Pembimbing : {{ $mhs->dosen->user->name }}<br>
+        Pembimbing : {{ $mhs->dosen?->user->name ?? '-' }}<br>
         Judul Skripsi : {{ $mhs->judul_skripsi ?: '-' }}
     </p>
     <table border="1" cellpadding="4" style="width:100%; border-collapse:collapse">
