@@ -1,78 +1,168 @@
-# [Assignment 1] Sistem Booking Jadwal Bimbingan Dosen: Antre Bimbingan
+# ☕ GeoKafe BJB
 
-| | |
+
+**Direktori & Peta Interaktif Cafe — Banjarbaru & Martapura**
+
+WebGIS berbasis satu file HTML yang menampilkan persebaran cafe di wilayah Kota Banjarbaru dan Kabupaten Banjar (Martapura), dilengkapi filter, analitik, dan deteksi status buka/tutup secara real-time.
+
+---
+## Akses Github Pages
+URL : https://deadyiss.github.io/geokafe-bjb/
+
+## Scrernshots
+### Loading Screen
+<img width="1303" height="692" alt="image" src="https://github.com/user-attachments/assets/f0db4b4a-cbad-44f6-8d3a-b2e55b20d0f5" />
+
+### Tampilan Utama
+<img width="1839" height="832" alt="image" src="https://github.com/user-attachments/assets/f64051ee-2d62-45a5-8213-4a1f23c0e860" />
+
+### Dashboard Analitik
+<img width="1839" height="555" alt="image" src="https://github.com/user-attachments/assets/6754d7f1-acbe-4bf6-8d43-a65b403fbb64" />
+
+### Card Cafe
+<img width="934" height="500" alt="image" src="https://github.com/user-attachments/assets/da528e46-ce81-488d-921b-6daeadd44963" />
+
+
+
+
+---
+## Fitur
+
+- **Peta Interaktif** — marker berwarna per kategori cafe, cluster otomatis saat zoom out
+- **Cluster Tooltip** — hover pada cluster menampilkan rincian jumlah cafe per kategori di dalamnya
+- **Search Ganda** — cari berdasarkan nama cafe atau nama kecamatan secara bersamaan
+- **Quick Filter Kecamatan** — chip klik cepat untuk 8 kecamatan di Banjarbaru dan Martapura
+- **Filter Kategori & Harga** — pill toggle untuk Kopi / Non-Kopi / Keduanya dan Budget / Mid / Premium
+- **Filter Rating** — slider minimum rating 1.0–5.0
+- **Status Buka/Tutup** — deteksi otomatis berdasarkan jam browser vs. jam operasional, ditampilkan sebagai dot pada marker dan badge pada panel detail
+- **Panel Detail** — klik marker untuk membuka card detail di sisi kanan peta (nama, kecamatan, alamat, jam buka, rating)
+- **Heatmap** — toggle visualisasi kepadatan sebaran cafe
+- **Dashboard Analitik** — 3 chart (bar kategori, donut distribusi harga, bar horizontal top 5 rating), collapsible
+- **Upload CSV** — ganti data sample dengan data sendiri
+- **Sidebar Toggle** — sidebar bisa disembunyikan untuk memaksimalkan area peta
+
+---
+
+## Cara Pakai
+
+Tidak perlu instalasi, server, atau build tool.
+
+1. Download file `index.html`
+2. Buka langsung di browser (Chrome / Firefox / Edge)
+3. Koneksi internet diperlukan untuk memuat tile peta dan library CDN
+
+> Tile peta menggunakan **CartoDB Positron**, bukan OpenStreetMap default, sehingga tidak mengalami error `403 Access Blocked` saat dibuka dari `file://` lokal.
+
+---
+
+## Stack Teknologi
+
+| Library | Versi | Fungsi |
+|---|---|---|
+| [Leaflet.js](https://leafletjs.com) | 1.9.4 | Rendering peta interaktif |
+| [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) | 1.5.3 | Clustering marker |
+| [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat) | latest | Layer heatmap |
+| [Chart.js](https://www.chartjs.org) | 4.4.0 | Dashboard analitik |
+| [PapaParse](https://www.papaparse.com) | 5.4.1 | Parsing file CSV upload |
+| [Tailwind CSS](https://tailwindcss.com) | CDN | Utility styling |
+| CartoDB Positron | — | Tile basemap (tanpa API key) |
+
+Semua library dimuat via CDN. Tidak ada `npm install`, tidak ada build process.
+
+---
+
+## Struktur Data
+
+### Data Sample (Hardcoded)
+
+Data sample sudah tertanam di dalam file HTML sebagai JavaScript array `SAMPLE_DATA`, berisi 18 cafe di 8 kecamatan.
+
+### Upload CSV Kustom
+
+Untuk mengganti data sample dengan data sendiri, siapkan file `.csv` dengan kolom berikut:
+
+```
+nama_cafe,kecamatan,latitude,longitude,alamat,kategori,jam_buka,kisaran_harga,rating
+```
+
+| Kolom | Tipe | Nilai yang Valid |
+|---|---|---|
+| `nama_cafe` | string | Nama cafe |
+| `kecamatan` | string | Nama kecamatan |
+| `latitude` | number | Koordinat lintang (desimal) |
+| `longitude` | number | Koordinat bujur (desimal) |
+| `alamat` | string | Alamat lengkap |
+| `kategori` | string | `Kopi` / `Non-Kopi` / `Keduanya` |
+| `jam_buka` | string | Format `HH:MM – HH:MM` (contoh: `08:00 – 22:00`) |
+| `kisaran_harga` | string | `Budget` / `Mid` / `Premium` |
+| `rating` | number | Angka desimal `1.0` – `5.0` |
+
+Baris dengan `latitude` atau `longitude` kosong/tidak valid akan dilewati otomatis.
+
+#### Rentang Kisaran Harga
+
+| Label | Rentang |
 |---|---|
-| Student | Nazwa Aulia Rizka |
-| NPM | 2410010338 |
-| Class | 5D TI BJB REG |
-| Phase | P01: Fondasi dan Login |
-| Status | Done (28 Desember 2026) |
-| Repository / branch | antre-bimbingan / `main` |
+| Budget | < Rp 30.000 |
+| Mid | Rp 30.000 – Rp 70.000 |
+| Premium | > Rp 70.000 |
 
-## What was done
+---
 
-| Job | Description | Status |
-|---|---|---|
-| J1 | Menentukan 3 level pengguna (admin, dosen, mahasiswa) | Done |
-| J2 | Menyiapkan project Laravel dari repo dosen dan database MySQL | Done |
-| J3 | Membuat migration kolom `role` pada tabel `users` | Done |
-| J4 | Membuat seeder akun contoh tiap level | Done |
-| J5 | Membuat login, logout, dashboard, dan pembatasan menu admin | Done |
-| J6 | Membuat rancangan ERD dan README | Done |
+## Kecamatan yang Dicakup
 
-## ERD (rancangan)
+**Kota Banjarbaru**
+- Banjarbaru Utara
+- Banjarbaru Selatan
+- Cempaka
+- Landasan Ulin
+- Liang Anggang
 
-Pada Assignment 1 baru kolom `role` di tabel `users` yang ditambahkan.
+**Kabupaten Banjar (Martapura)**
+- Martapura Kota
+- Martapura Barat
+- Martapura Timur
 
-```mermaid
-erDiagram
-    USERS ||--o| DOSEN : "punya profil"
-    USERS ||--o| MAHASISWA : "punya profil"
-    DOSEN ||--o{ MAHASISWA : "membimbing"
-    DOSEN ||--o{ JADWAL : "membuka"
-    JADWAL ||--o{ BOOKING : "dipesan"
-    MAHASISWA ||--o{ BOOKING : "memesan"
-    BOOKING ||--o| REVISI : "menghasilkan"
-    USERS ||--o{ NOTIFICATIONS : "menerima"
+---
+
+## Struktur File
+
+```
+index.html   ← satu-satunya file yang diperlukan
+README.md
 ```
 
-## How to verify
+Seluruh HTML, CSS, dan JavaScript berada dalam satu file. Tidak ada dependensi eksternal selain koneksi internet untuk CDN.
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-# atur DB_DATABASE=db_antrean_bimbingan di .env
-php artisan migrate --seed
-php artisan serve
-```
+---
 
-| Level | Email | Password |
-|---|---|---|
-| Admin | admin@kampus.test | password |
-| Dosen | dosen@kampus.test | password |
-| Mahasiswa | mahasiswa@kampus.test | password |
+## Warna Marker
 
-Menu data master hanya muncul untuk admin.
+| Kategori | Warna |
+|---|---|
+| Kopi | Biru (#6366F1) |
+| Non-Kopi | Oranye (#F97316) |
+| Keduanya | Hijau (#10B981) |
 
-## Not done yet
+Dot kecil di pojok kanan atas marker menunjukkan status saat ini:
 
+| Warna dot | Status |
+|---|---|
+| Hijau | Buka sekarang |
+| Merah | Tutup |
 
-- Jadwal dan booking bimbingan
-- Catatan revisi dan cetak kartu bimbingan PDF
-- Notifikasi
-## Assignment 2: CRUD Data Master
+Status dihitung otomatis dengan membandingkan jam browser terhadap kolom `jam_buka`. Format `HH:MM – HH:MM` dengan midnight crossing (contoh: `22:00 – 02:00`) didukung.
 
-| Job | Description | Status |
-|---|---|---|
-| J1 | Tabel `dosen` dan `mahasiswa` beserta relasi pembimbing | Done |
-| J2 | CRUD data dosen (khusus admin) | Done |
-| J3 | CRUD data mahasiswa dan pemilihan pembimbing | Done |
-| J4 | Seeder data contoh dan perintah `antre:check` | Done |
+---
 
-Cek relasi data:
+## Catatan Pengembangan
 
-```bash
-php artisan db:seed --class=BimbinganSeeder
-php artisan antre:check
-```
+- Deteksi buka/tutup bergantung pada jam lokal browser pengguna dan akurasi data `jam_buka` di CSV
+- Data sample bersifat simulasi untuk keperluan demonstrasi — koordinat dan nama cafe bukan data resmi
+- Untuk deployment di web server publik, tidak ada konfigurasi tambahan yang diperlukan selain mengunggah file HTML
+
+---
+
+## Lisensi
+
+Proyek ini dibuat untuk keperluan tugas kuliah. Library yang digunakan masing-masing memiliki lisensi tersendiri (Leaflet: BSD 2-Clause, Chart.js: MIT, PapaParse: MIT).
