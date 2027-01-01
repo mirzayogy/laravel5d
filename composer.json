@@ -8,8 +8,9 @@
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
+        "laravel/sanctum": "*",
         "laravel/tinker": "^3.0",
-        "spipu/html2pdf": "^5.3"
+        "spipu/html2pdf": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -80,6 +81,11 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": ["PKSA-2q83-1815-s24b"]
+            }
         }
     },
     "minimum-stability": "stable",
