@@ -34,6 +34,14 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Staf = pemilik atau pengelola kos.
+     */
+    public function isStaf(): bool
+    {
+        return in_array($this->role, ['pemilik', 'pengelola'], true);
+    }
+
     public function kos(): HasMany
     {
         return $this->hasMany(Kos::class, 'pemilik_id');

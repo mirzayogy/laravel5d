@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Kos;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -17,7 +19,7 @@ class KosController extends Controller
     private function aturan(): array
     {
         return [
-            'pemilik_id' => ['required', Rule::exists('users', 'id')->where('role', 'pemilik')],
+            'pemilik_id' => ['required', Rule::in($this->semuaPemilik()->pluck('id'))],
             'nama_kos' => ['required', 'string', 'max:100'],
             'alamat' => ['required', 'string', 'max:255'],
             'kota' => ['required', 'string', 'max:50'],
@@ -27,9 +29,9 @@ class KosController extends Controller
         ];
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $semuaKos = Kos::with('pemilik')->withCount('kamar')->orderBy('nama_kos')->paginate(10);
+        $semuaKos = Kos::untuk($request->user())->with('pemilik')->withCount('kamar')->orderBy('nama_kos')->paginate(10);
 
         return view('kos.index', compact('semuaKos'));
     }
@@ -70,6 +72,21 @@ class KosController extends Controller
      */
     private function pilihan(): array
     {
-        return ['semuaPemilik' => User::where('role', 'pemilik')->orderBy('name')->get()];
+        return ['semuaPemilik' => $this->semuaPemilik()];
+    }
+
+    /**
+     * Pemilik hanya dapat mendaftarkan kos atas namanya sendiri.
+     *
+     * @return Collection<int, User>
+     */
+    private function semuaPemilik(): Collection
+    {
+        $user = Auth::user();
+
+        return User::where('role', 'pemilik')
+            ->when($user->role === 'pemilik', fn ($query) => $query->whereKey($user->id))
+            ->orderBy('name')
+            ->get();
     }
 }

@@ -10,6 +10,7 @@
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false">
                 <x-menu rute="dashboard" ikon="bi-speedometer">Dashboard</x-menu>
 
+                @if (auth()->user()->isStaf())
                 <li class="nav-header">DATA MASTER</li>
                 <x-menu rute="kos.index" aktif="kos.*" ikon="bi-houses">Kos</x-menu>
                 <x-menu rute="tipe-kamar.index" aktif="tipe-kamar.*" ikon="bi-tags">Tipe Kamar</x-menu>
@@ -19,6 +20,12 @@
                 <li class="nav-header">LAPORAN</li>
                 <x-menu rute="laporan.kamar" ikon="bi-file-earmark-pdf" target="_blank">Laporan Kamar</x-menu>
                 <x-menu rute="laporan.penghuni" ikon="bi-file-earmark-pdf" target="_blank">Laporan Penghuni</x-menu>
+                @endif
+
+                @if (auth()->user()->role === 'pemilik')
+                <li class="nav-header">PENGATURAN</li>
+                <x-menu rute="user.index" aktif="user.*" ikon="bi-person-gear">Pengguna</x-menu>
+                @endif
             </ul>
         </nav>
     </div>

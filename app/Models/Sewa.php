@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -43,5 +44,15 @@ class Sewa extends Model
     public function tagihan(): HasMany
     {
         return $this->hasMany(Tagihan::class);
+    }
+
+    /**
+     * Penghuni hanya melihat sewanya sendiri, staf melihat sewa di kosnya.
+     */
+    public function scopeUntuk(Builder $query, User $user): void
+    {
+        $user->role === 'penghuni'
+            ? $query->whereHas('penghuni', fn (Builder $q) => $q->where('user_id', $user->id))
+            : $query->whereHas('kamar', fn (Builder $q) => $q->untuk($user));
     }
 }

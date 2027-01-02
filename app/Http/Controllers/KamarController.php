@@ -8,6 +8,7 @@ use App\Models\TipeKamar;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -20,7 +21,7 @@ class KamarController extends Controller
     private function aturan(Request $request, ?Kamar $kamar = null): array
     {
         return [
-            'tipe_kamar_id' => ['required', 'exists:tipe_kamar,id'],
+            'tipe_kamar_id' => ['required', Rule::in(TipeKamar::untuk($request->user())->pluck('id'))],
             'nomor_kamar' => [
                 'required', 'string', 'max:10',
                 Rule::unique('kamar')
@@ -34,9 +35,9 @@ class KamarController extends Controller
         ];
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $semuaKamar = Kamar::with('kos', 'tipeKamar', 'fasilitas')->orderBy('kos_id')->orderBy('nomor_kamar')->paginate(10);
+        $semuaKamar = Kamar::untuk($request->user())->with('kos', 'tipeKamar', 'fasilitas')->orderBy('kos_id')->orderBy('nomor_kamar')->paginate(10);
 
         return view('kamar.index', compact('semuaKamar'));
     }
@@ -78,7 +79,7 @@ class KamarController extends Controller
     private function pilihan(): array
     {
         return [
-            'semuaTipe' => TipeKamar::with('kos')->orderBy('kos_id')->orderBy('nama_tipe')->get(),
+            'semuaTipe' => TipeKamar::untuk(Auth::user())->with('kos')->orderBy('kos_id')->orderBy('nama_tipe')->get(),
             'semuaFasilitas' => Fasilitas::orderBy('nama_fasilitas')->get(),
         ];
     }

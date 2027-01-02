@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\PenghuniFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -35,5 +36,17 @@ class Penghuni extends Model
     public function ulasan(): HasMany
     {
         return $this->hasMany(Ulasan::class);
+    }
+
+    /**
+     * Pemilik melihat penghuni di kosnya dan penghuni baru yang belum menyewa.
+     */
+    public function scopeUntuk(Builder $query, User $user): void
+    {
+        match ($user->role) {
+            'pengelola' => null,
+            'pemilik' => $query->where(fn (Builder $q) => $q->doesntHave('sewa')->orWhereHas('sewa', fn (Builder $s) => $s->untuk($user))),
+            default => $query->where('user_id', $user->id),
+        };
     }
 }

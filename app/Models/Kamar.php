@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\KamarFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,5 +54,13 @@ class Kamar extends Model
     public function keluhan(): HasMany
     {
         return $this->hasMany(Keluhan::class);
+    }
+
+    /**
+     * Batasi ke data milik kos yang boleh dilihat pengguna.
+     */
+    public function scopeUntuk(Builder $query, User $user): void
+    {
+        $query->whereHas('kos', fn (Builder $q) => $q->untuk($user));
     }
 }

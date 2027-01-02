@@ -15,6 +15,13 @@ class CrudMasterTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create(['role' => 'pengelola']));
+    }
+
     public function test_semua_halaman_master_tampil(): void
     {
         $this->seed(DatabaseSeeder::class);

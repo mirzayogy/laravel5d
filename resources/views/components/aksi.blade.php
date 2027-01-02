@@ -1,16 +1,19 @@
-@props(['rute', 'data', 'nama'])
+@props(['rute', 'data', 'nama', 'hapus' => true])
 
 <div class="btn-group btn-group-sm">
     {{ $slot }}
     <a href="{{ route($rute.'.edit', $data) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $nama }}">
         <i class="bi bi-pencil" aria-hidden="true"></i>
     </a>
+    @if ($hapus)
     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
         data-bs-target="#modal-hapus-{{ $data->id }}" aria-label="Hapus {{ $nama }}">
         <i class="bi bi-trash" aria-hidden="true"></i>
     </button>
+    @endif
 </div>
 
+@if ($hapus)
 <div class="modal fade" id="modal-hapus-{{ $data->id }}" tabindex="-1"
     aria-labelledby="label-hapus-{{ $data->id }}" aria-hidden="true">
     <div class="modal-dialog">
@@ -33,3 +36,4 @@
         </div>
     </div>
 </div>
+@endif

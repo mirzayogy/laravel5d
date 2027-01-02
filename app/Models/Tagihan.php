@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -35,5 +36,13 @@ class Tagihan extends Model
     public function pembayaran(): HasMany
     {
         return $this->hasMany(Pembayaran::class);
+    }
+
+    /**
+     * Batasi ke tagihan dari sewa yang boleh dilihat pengguna.
+     */
+    public function scopeUntuk(Builder $query, User $user): void
+    {
+        $query->whereHas('sewa', fn (Builder $q) => $q->untuk($user));
     }
 }

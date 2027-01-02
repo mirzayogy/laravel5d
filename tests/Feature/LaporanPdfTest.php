@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -24,7 +25,7 @@ class LaporanPdfTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $respons = $this->get($url)->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $respons = $this->actingAs(User::where('role', 'pemilik')->first())->get($url)->assertOk()->assertHeader('Content-Type', 'application/pdf');
 
         $this->assertStringStartsWith('%PDF-', $respons->getContent());
     }

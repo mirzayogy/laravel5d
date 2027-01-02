@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\KosFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,5 +48,17 @@ class Kos extends Model
     public function ulasan(): HasMany
     {
         return $this->hasMany(Ulasan::class);
+    }
+
+    /**
+     * Batasi ke kos yang boleh dilihat: pemilik hanya kosnya sendiri, pengelola semua kos.
+     */
+    public function scopeUntuk(Builder $query, User $user): void
+    {
+        match ($user->role) {
+            'pengelola' => null,
+            'pemilik' => $query->where('pemilik_id', $user->id),
+            default => $query->whereHas('kamar.sewa.penghuni', fn (Builder $q) => $q->where('user_id', $user->id)),
+        };
     }
 }
