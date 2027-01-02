@@ -1,4 +1,4 @@
-@props(['judul', 'data', 'kolom', 'tambah' => null])
+@props(['judul', 'data', 'kolom', 'tambah' => null, 'cari' => null])
 
 <div class="card mb-4">
     <div class="card-header d-flex align-items-center">
@@ -8,6 +8,15 @@
         @endif
     </div>
     <div class="card-body table-responsive">
+        @if ($cari)
+            <form method="GET" role="search" class="input-group mb-3" style="max-width: 420px">
+                <input type="search" name="cari" value="{{ request()->string('cari') }}" class="form-control" placeholder="{{ $cari }}" aria-label="{{ $cari }}" />
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i> Cari</button>
+                @if (request()->filled('cari'))
+                    <a href="{{ url()->current() }}" class="btn btn-outline-secondary">Reset</a>
+                @endif
+            </form>
+        @endif
         <table {{ $attributes->class("table table-bordered align-middle") }}>
             <thead>
                 <tr>
@@ -21,7 +30,7 @@
                 {{ $slot }}
                 @if ($data->isEmpty())
                     <tr>
-                        <td colspan="{{ count($kolom) + 1 }}" class="text-center text-secondary">Belum ada data.</td>
+                        <td colspan="{{ count($kolom) + 1 }}" class="text-center text-secondary">{{ $cari && request()->filled('cari') ? 'Data tidak ditemukan.' : 'Belum ada data.' }}</td>
                     </tr>
                 @endif
             </tbody>

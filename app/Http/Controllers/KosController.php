@@ -32,7 +32,7 @@ class KosController extends Controller
 
     public function index(Request $request): View
     {
-        $semuaKos = Kos::untuk($request->user())->with('pemilik')->withCount('kamar')->orderBy('nama_kos')->paginate(10);
+        $semuaKos = $this->daftar(Kos::untuk($request->user())->with('pemilik')->withCount('kamar')->orderBy('nama_kos'), $request);
 
         return view('kos.index', compact('semuaKos'));
     }

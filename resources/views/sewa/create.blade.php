@@ -34,6 +34,10 @@
                 <input type="hidden" name="perpanjang_otomatis" value="0" />
                 <input class="form-check-input" type="checkbox" name="perpanjang_otomatis" id="perpanjang_otomatis" value="1" @checked(old('perpanjang_otomatis')) />
                 <label class="form-check-label" for="perpanjang_otomatis">Perpanjang otomatis</label>
+                <div class="form-text mt-0">Tagihan sewa periode berikutnya dibuat otomatis (bulanan atau tahunan).</div>
+                @error('perpanjang_otomatis')
+                    <div class="text-danger small">{{ $message }}</div>
+                @enderror
             </div>
             <div>Harga sewa: <strong id="harga-sewa">-</strong></div>
         </div>

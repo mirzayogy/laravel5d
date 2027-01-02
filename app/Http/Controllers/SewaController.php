@@ -33,11 +33,10 @@ class SewaController extends Controller
 
     public function index(Request $request): View
     {
-        $semuaSewa = Sewa::untuk($request->user())
+        $semuaSewa = $this->daftar(Sewa::untuk($request->user())
             ->with('penghuni.user', 'kamar.kos')
             ->withSum('tagihan', 'jumlah')
-            ->latest('id')
-            ->paginate(10);
+            ->latest('id'), $request);
 
         return view('sewa.index', compact('semuaSewa'));
     }
@@ -65,7 +64,7 @@ class SewaController extends Controller
             'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['nullable', 'date', 'after:tanggal_mulai'],
             'periode' => ['required', Rule::in(Sewa::PERIODE)],
-            'perpanjang_otomatis' => ['sometimes', 'boolean'],
+            'perpanjang_otomatis' => ['sometimes', 'boolean', 'declined_if:periode,harian'],
             'tagihan' => ['required', 'array', 'min:1'],
             ...collect($this->aturanTagihan())->mapWithKeys(fn (array $aturan, string $kolom) => ["tagihan.*.{$kolom}" => $aturan])->all(),
         ], $this->pesan, self::NAMA_KOLOM);

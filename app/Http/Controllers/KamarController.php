@@ -19,7 +19,7 @@ class KamarController extends Controller
 
     public function index(Request $request): View
     {
-        $semuaKamar = Kamar::untuk($request->user())->with('kos', 'tipeKamar', 'fasilitas')->orderBy('kos_id')->orderBy('nomor_kamar')->paginate(10);
+        $semuaKamar = $this->daftar(Kamar::untuk($request->user())->with('kos', 'tipeKamar', 'fasilitas')->orderBy('kos_id')->orderBy('nomor_kamar'), $request);
 
         return view('kamar.index', compact('semuaKamar'));
     }

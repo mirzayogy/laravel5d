@@ -62,4 +62,15 @@ class Booking extends Model
     {
         return $this->status === 'pending' || $this->aktif();
     }
+
+    /**
+     * Cari berdasarkan status, pemesan, atau kamar.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->where('status', 'like', "%{$kata}%")
+            ->orWhereHas('calonPenghuni', fn (Builder $r) => $r->whereAny(['name', 'no_hp'], 'like', "%{$kata}%"))
+            ->orWhereHas('kamar', fn (Builder $r) => $r->cari($kata)));
+    }
 }

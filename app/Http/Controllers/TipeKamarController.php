@@ -33,7 +33,7 @@ class TipeKamarController extends Controller
 
     public function index(Request $request): View
     {
-        $semuaTipe = TipeKamar::untuk($request->user())->with('kos')->withCount('kamar')->orderBy('kos_id')->orderBy('nama_tipe')->paginate(10);
+        $semuaTipe = $this->daftar(TipeKamar::untuk($request->user())->with('kos')->withCount('kamar')->orderBy('kos_id')->orderBy('nama_tipe'), $request);
 
         return view('tipe-kamar.index', compact('semuaTipe'));
     }

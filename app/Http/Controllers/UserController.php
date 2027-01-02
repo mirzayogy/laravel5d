@@ -29,9 +29,9 @@ class UserController extends Controller
         ];
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        $semuaUser = User::orderBy('role')->orderBy('name')->paginate(10);
+        $semuaUser = $this->daftar(User::orderBy('role')->orderBy('name'), $request);
 
         return view('user.index', compact('semuaUser'));
     }

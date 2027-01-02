@@ -94,4 +94,15 @@ class Kamar extends Model
     {
         $query->whereHas('kos', fn (Builder $q) => $q->untuk($user));
     }
+
+    /**
+     * Cari berdasarkan nomor, status, nama kos, atau tipe.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->whereAny(['nomor_kamar', 'status'], 'like', "%{$kata}%")
+            ->orWhereHas('kos', fn (Builder $r) => $r->whereAny(['nama_kos'], 'like', "%{$kata}%"))
+            ->orWhereHas('tipeKamar', fn (Builder $r) => $r->whereAny(['nama_tipe'], 'like', "%{$kata}%")));
+    }
 }

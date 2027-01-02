@@ -4,7 +4,7 @@
 
 @section('content')
     @php($staf = auth()->user()->isStaf())
-    <x-tabel judul="Daftar Booking" :data="$semuaBooking" :tambah="auth()->user()->can('create', App\Models\Booking::class) ? route('booking.create') : null"
+    <x-tabel cari="Cari pemesan, kamar, atau status" judul="Daftar Booking" :data="$semuaBooking" :tambah="auth()->user()->can('create', App\Models\Booking::class) ? route('booking.create') : null"
         :kolom="['Pemesan', 'Kamar', 'Rencana Masuk', 'DP', 'Status', 'Opsi']">
         @foreach ($semuaBooking as $booking)
             <tr>

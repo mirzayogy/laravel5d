@@ -51,10 +51,7 @@
 @push('scripts')
     <script src="{{ asset('vendor/chartjs/chart.umd.min.js') }}"></script>
     <script>
-        const gaya = getComputedStyle(document.documentElement);
-        Chart.defaults.color = gaya.getPropertyValue('--bs-secondary-color');
-        Chart.defaults.font.family = gaya.getPropertyValue('--bs-body-font-family');
-        const garis = gaya.getPropertyValue('--bs-border-color-translucent');
+        let garis;
         const rupiah = (nilai) => 'Rp ' + Number(nilai).toLocaleString('id-ID');
 
         function buatGrafik(id, data, sumbu, formatNilai, formatSumbu) {
@@ -81,7 +78,15 @@
             });
         }
 
-        buatGrafik('grafik-pendapatan', @json($pendapatan), 'x', rupiah, (nilai) => rupiah(nilai));
-        buatGrafik('grafik-kamar', @json($statusKamar), 'y', (nilai) => nilai + ' kamar', (nilai) => nilai);
+        // AdminLTE baru memasang tema gelap atau terang saat DOMContentLoaded, jadi warna dibaca setelahnya
+        document.addEventListener('DOMContentLoaded', () => {
+            const gaya = getComputedStyle(document.documentElement);
+            Chart.defaults.color = gaya.getPropertyValue('--bs-secondary-color');
+            Chart.defaults.font.family = gaya.getPropertyValue('--bs-body-font-family');
+            garis = gaya.getPropertyValue('--bs-border-color-translucent');
+
+            buatGrafik('grafik-pendapatan', @json($pendapatan), 'x', rupiah, (nilai) => rupiah(nilai));
+            buatGrafik('grafik-kamar', @json($statusKamar), 'y', (nilai) => nilai + ' kamar', (nilai) => nilai);
+        });
     </script>
 @endpush

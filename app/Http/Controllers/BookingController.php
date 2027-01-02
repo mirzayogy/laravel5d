@@ -18,10 +18,9 @@ class BookingController extends Controller
 
     public function index(Request $request): View
     {
-        $semuaBooking = Booking::untuk($request->user())
+        $semuaBooking = $this->daftar(Booking::untuk($request->user())
             ->with('calonPenghuni', 'kamar.kos', 'kamar.tipeKamar', 'kamar.bookingDisetujui')
-            ->latest('id')
-            ->paginate(10);
+            ->latest('id'), $request);
 
         return view('booking.index', compact('semuaBooking'));
     }

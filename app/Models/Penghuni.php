@@ -49,4 +49,14 @@ class Penghuni extends Model
             default => $query->where('user_id', $user->id),
         };
     }
+
+    /**
+     * Cari berdasarkan NIK, pekerjaan, atau data akunnya.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->whereAny(['nik', 'pekerjaan'], 'like', "%{$kata}%")
+            ->orWhereHas('user', fn (Builder $r) => $r->whereAny(['name', 'email', 'no_hp'], 'like', "%{$kata}%")));
+    }
 }

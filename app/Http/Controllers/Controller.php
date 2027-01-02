@@ -3,14 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PesanValidasi;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 abstract class Controller
 {
     /** @var array<string, string> */
     protected array $pesan = PesanValidasi::SEMUA;
+
+    /**
+     * Terapkan kata kunci pencarian (?cari=) lalu bagi hasilnya per halaman.
+     */
+    protected function daftar(Builder $query, Request $request): LengthAwarePaginator
+    {
+        return $query
+            ->when($request->string('cari')->trim()->toString(), fn (Builder $q, string $kata) => $q->cari($kata))
+            ->paginate(10)
+            ->withQueryString();
+    }
 
     /**
      * Hapus data, atau tampilkan pesan bila masih dipakai tabel lain.

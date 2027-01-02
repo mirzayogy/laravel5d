@@ -20,6 +20,7 @@ class PesanValidasi
         'confirmed' => 'Konfirmasi :attribute tidak cocok.',
         'after' => ':Attribute harus setelah :date.',
         'date_format' => ':Attribute harus berformat tahun-bulan, contoh 2026-10.',
+        'declined_if' => ':Attribute hanya untuk sewa bulanan atau tahunan.',
         'image' => ':Attribute harus berupa gambar.',
         'mimes' => ':Attribute harus berformat :values.',
         'uploaded' => ':Attribute gagal diunggah.',

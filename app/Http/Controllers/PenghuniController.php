@@ -39,7 +39,7 @@ class PenghuniController extends Controller
 
     public function index(Request $request): View
     {
-        $semuaPenghuni = Penghuni::untuk($request->user())->with('user')->latest('id')->paginate(10);
+        $semuaPenghuni = $this->daftar(Penghuni::untuk($request->user())->with('user')->latest('id'), $request);
 
         return view('penghuni.index', compact('semuaPenghuni'));
     }

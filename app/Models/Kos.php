@@ -61,4 +61,13 @@ class Kos extends Model
             default => $query->whereHas('kamar.sewa.penghuni', fn (Builder $q) => $q->where('user_id', $user->id)),
         };
     }
+
+    /**
+     * Cari berdasarkan nama, alamat, atau kota.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->whereAny(['nama_kos', 'alamat', 'kota'], 'like', "%{$kata}%"));
+    }
 }

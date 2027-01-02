@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -61,5 +62,14 @@ class User extends Authenticatable
     public function notifikasi(): HasMany
     {
         return $this->hasMany(Notifikasi::class);
+    }
+
+    /**
+     * Cari berdasarkan nama, email, atau nomor HP.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->whereAny(['name', 'email', 'no_hp'], 'like', "%{$kata}%"));
     }
 }

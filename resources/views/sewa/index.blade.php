@@ -3,7 +3,7 @@
 @section('judul', 'Sewa')
 
 @section('content')
-    <x-tabel judul="Daftar Sewa" :data="$semuaSewa" :tambah="route('sewa.create')" :kolom="['Penghuni', 'Kamar', 'Mulai', 'Periode', 'Harga Sewa', 'Total Tagihan', 'Status', 'Opsi']">
+    <x-tabel cari="Cari penghuni, kamar, atau status" judul="Daftar Sewa" :data="$semuaSewa" :tambah="route('sewa.create')" :kolom="['Penghuni', 'Kamar', 'Mulai', 'Periode', 'Harga Sewa', 'Total Tagihan', 'Status', 'Opsi']">
         @foreach ($semuaSewa as $sewa)
             <tr>
                 <td>{{ $semuaSewa->firstItem() + $loop->index }}</td>

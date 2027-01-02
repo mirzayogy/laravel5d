@@ -47,4 +47,14 @@ class TipeKamar extends Model
     {
         $query->whereHas('kos', fn (Builder $q) => $q->untuk($user));
     }
+
+    /**
+     * Cari berdasarkan nama tipe atau nama kos.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->whereAny(['nama_tipe'], 'like', "%{$kata}%")
+            ->orWhereHas('kos', fn (Builder $r) => $r->whereAny(['nama_kos'], 'like', "%{$kata}%")));
+    }
 }

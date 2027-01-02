@@ -55,4 +55,15 @@ class Sewa extends Model
             ? $query->whereHas('penghuni', fn (Builder $q) => $q->where('user_id', $user->id))
             : $query->whereHas('kamar', fn (Builder $q) => $q->untuk($user));
     }
+
+    /**
+     * Cari berdasarkan status, nama penghuni, atau kamar.
+     */
+    public function scopeCari(Builder $query, string $kata): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->where('status', 'like', "%{$kata}%")
+            ->orWhereHas('penghuni.user', fn (Builder $r) => $r->whereAny(['name'], 'like', "%{$kata}%"))
+            ->orWhereHas('kamar', fn (Builder $r) => $r->cari($kata)));
+    }
 }
