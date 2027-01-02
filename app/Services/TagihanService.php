@@ -6,11 +6,14 @@ use App\Models\Pembayaran;
 use App\Models\Sewa;
 use App\Models\Tagihan;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class TagihanService
 {
+    public function __construct(private BerkasService $berkas) {}
+
     /**
      * @param  array{jenis: string, periode: string, jumlah: numeric, jatuh_tempo: string}  $data
      */
@@ -46,6 +49,10 @@ class TagihanService
                 throw ValidationException::withMessages([
                     'jumlah_bayar' => 'Jumlah bayar melebihi sisa tagihan (Rp '.number_format($sisa, 0, ',', '.').').',
                 ]);
+            }
+
+            if (($data['bukti_bayar'] ?? null) instanceof UploadedFile) {
+                $data['bukti_bayar'] = $this->berkas->simpan($data['bukti_bayar'], 'bukti');
             }
 
             $pembayaran = $tagihan->pembayaran()->create([

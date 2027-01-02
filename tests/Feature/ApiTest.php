@@ -8,6 +8,8 @@ use App\Models\Tagihan;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -77,6 +79,7 @@ class ApiTest extends TestCase
 
     public function test_penghuni_melihat_dan_membayar_tagihannya(): void
     {
+        Storage::fake('local');
         $penghuni = $this->masuk('penghuni@kos.test');
         $tagihan = Tagihan::untuk($penghuni)->where('status', 'belum_bayar')->firstOrFail();
         $tagihanLain = Tagihan::whereNotIn('id', Tagihan::untuk($penghuni)->pluck('id'))->firstOrFail();
@@ -85,7 +88,7 @@ class ApiTest extends TestCase
         $this->getJson('/api/v1/tagihan?status=belum_bayar')->assertOk()->assertJsonCount(2, 'data');
         $this->getJson("/api/v1/tagihan/{$tagihanLain->id}")->assertForbidden();
         $this->postJson("/api/v1/tagihan/{$tagihan->id}/pembayaran", [
-            'jumlah_bayar' => $tagihan->jumlah, 'tanggal_bayar' => today()->toDateString(), 'metode' => 'qris',
+            'jumlah_bayar' => $tagihan->jumlah, 'tanggal_bayar' => today()->toDateString(), 'metode' => 'qris', 'bukti_bayar' => UploadedFile::fake()->image('bukti.jpg'),
         ])->assertCreated()->assertJsonPath('data.status_verifikasi', 'menunggu');
     }
 }

@@ -8,7 +8,7 @@
         @endif
     </div>
     <div class="card-body table-responsive">
-        <table class="table table-bordered align-middle">
+        <table {{ $attributes->class("table table-bordered align-middle") }}>
             <thead>
                 <tr>
                     <th style="width: 10px">#</th>

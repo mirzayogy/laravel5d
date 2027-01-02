@@ -15,6 +15,8 @@ class PesanValidasi
         'email' => ':Attribute tidak valid.',
         'date' => ':Attribute harus berupa tanggal.',
         'digits' => ':Attribute harus :digits digit angka.',
+        'required_with' => ':Attribute wajib diisi untuk mengganti password.',
+        'current_password' => ':Attribute salah.',
         'confirmed' => 'Konfirmasi :attribute tidak cocok.',
         'after' => ':Attribute harus setelah :date.',
         'date_format' => ':Attribute harus berformat tahun-bulan, contoh 2026-10.',

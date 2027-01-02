@@ -3,7 +3,7 @@
 @section('judul', 'Tagihan Saya')
 
 @section('content')
-    <x-tabel judul="Daftar Tagihan" :data="$semuaTagihan" :kolom="['Kode', 'Kamar', 'Jenis', 'Periode', 'Jatuh Tempo', 'Jumlah', 'Status', 'Pembayaran', 'Opsi']">
+    <x-tabel class="text-nowrap" judul="Daftar Tagihan" :data="$semuaTagihan" :kolom="['Kode', 'Kamar', 'Jenis', 'Periode', 'Jatuh Tempo', 'Jumlah', 'Status', 'Pembayaran', 'Opsi']">
         @foreach ($semuaTagihan as $tagihan)
             <tr>
                 <td>{{ $semuaTagihan->firstItem() + $loop->index }}</td>

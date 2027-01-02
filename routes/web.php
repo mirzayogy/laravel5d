@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BerkasController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\KosController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PenghuniController;
+use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\SewaController;
 use App\Http\Controllers\TagihanSayaController;
 use App\Http\Controllers\TipeKamarController;
@@ -23,6 +25,13 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+
+    Route::get('/berkas/profil/{user}', [BerkasController::class, 'profil'])->name('berkas.profil');
+    Route::get('/berkas/ktp/{penghuni}', [BerkasController::class, 'ktp'])->name('berkas.ktp');
+    Route::get('/berkas/bukti/{pembayaran}', [BerkasController::class, 'bukti'])->name('berkas.bukti');
 
     Route::post('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
 

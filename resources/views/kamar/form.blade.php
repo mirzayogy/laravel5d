@@ -4,7 +4,7 @@
 </div>
 <div class="row">
     <div class="col-md-6"><x-input name="lantai" label="Lantai" :value="$kamar->lantai ?? 1" type="number" min="1" /></div>
-    <div class="col-md-6"><x-select name="status" label="Status" :pilihan="collect(App\Models\Kamar::STATUS)->mapWithKeys(fn ($i) => [$i => ucfirst($i)])" :value="$kamar->status ?? 'kosong'" /></div>
+    <div class="col-md-6"><x-select name="status" label="Status" :pilihan="collect(($kamar->status ?? null) === 'terisi' ? ['terisi'] : array_diff(App\Models\Kamar::STATUS, ['terisi']))->mapWithKeys(fn ($i) => [$i => ucfirst($i)])" :value="$kamar->status ?? 'kosong'" /></div>
 </div>
 <div class="mb-3">
     <span class="form-label d-block">Fasilitas</span>

@@ -14,3 +14,7 @@
     <div class="col-md-6"><x-input name="kontak_darurat_nama" label="Nama Kontak Darurat" :value="$penghuni->kontak_darurat_nama ?? null" /></div>
     <div class="col-md-6"><x-input name="kontak_darurat_hp" label="No. HP Kontak Darurat" :value="$penghuni->kontak_darurat_hp ?? null" /></div>
 </div>
+<x-input name="foto_ktp" type="file" label="Foto KTP (JPG, PNG, atau WebP, maks. 2 MB)" accept="image/jpeg,image/png,image/webp" />
+@if ($penghuni->foto_ktp ?? null)
+    <a href="{{ route('berkas.ktp', $penghuni) }}" target="_blank"><i class="bi bi-image me-1"></i> Lihat KTP tersimpan</a>
+@endif

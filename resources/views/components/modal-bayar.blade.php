@@ -30,6 +30,12 @@
                         @endforeach
                     </select>
                 </div>
+                <div>
+                    <label class="form-label" for="bukti-{{ $tagihan->id }}">
+                        Bukti Bayar (foto, maks. 2 MB{{ auth()->user()->isStaf() ? ', opsional' : ', wajib kecuali tunai' }})
+                    </label>
+                    <input class="form-control" type="file" id="bukti-{{ $tagihan->id }}" name="bukti_bayar" accept="image/jpeg,image/png,image/webp" />
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
