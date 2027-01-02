@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerkasController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\KosController;
@@ -35,6 +36,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
 
+    Route::get('/booking', [BookingController::class, 'index'])->name('booking.index');
+    Route::patch('/booking/{booking}/batal', [BookingController::class, 'batal'])->name('booking.batal');
+
     Route::middleware('role:pemilik,pengelola')->group(function () {
         Route::resource('kos', KosController::class)->except('show')->parameters(['kos' => 'kos']);
         Route::resource('tipe-kamar', TipeKamarController::class)->except('show')->parameters(['tipe-kamar' => 'tipeKamar']);
@@ -45,6 +49,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/sewa/{sewa}/tagihan', [SewaController::class, 'tambahTagihan'])->name('sewa.tagihan');
         Route::patch('/sewa/{sewa}/akhiri', [SewaController::class, 'akhiri'])->name('sewa.akhiri');
         Route::patch('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
+        Route::patch('/booking/{booking}/verifikasi', [BookingController::class, 'verifikasi'])->name('booking.verifikasi');
 
         Route::get('/laporan/kamar', [LaporanController::class, 'kamar'])->name('laporan.kamar');
         Route::get('/laporan/penghuni', [LaporanController::class, 'penghuni'])->name('laporan.penghuni');
@@ -52,6 +57,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:penghuni')->group(function () {
         Route::get('/tagihan-saya', TagihanSayaController::class)->name('tagihan-saya');
+        Route::resource('booking', BookingController::class)->only('create', 'store');
     });
 
     Route::middleware('role:pemilik')->group(function () {

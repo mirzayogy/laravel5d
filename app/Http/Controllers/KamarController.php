@@ -26,7 +26,7 @@ class KamarController extends Controller
 
     public function create(): View
     {
-        return view('kamar.create', $this->pilihan());
+        return view('kamar.create', $this->pilihan(new Kamar));
     }
 
     public function store(KamarRequest $request): RedirectResponse
@@ -40,7 +40,7 @@ class KamarController extends Controller
     {
         Gate::authorize('update', $kamar);
 
-        return view('kamar.edit', [...$this->pilihan(), 'kamar' => $kamar]);
+        return view('kamar.edit', [...$this->pilihan($kamar), 'kamar' => $kamar]);
     }
 
     public function update(KamarRequest $request, Kamar $kamar): RedirectResponse
@@ -62,11 +62,12 @@ class KamarController extends Controller
      *
      * @return array<string, mixed>
      */
-    private function pilihan(): array
+    private function pilihan(Kamar $kamar): array
     {
         return [
             'semuaTipe' => TipeKamar::untuk(Auth::user())->with('kos')->orderBy('kos_id')->orderBy('nama_tipe')->get(),
             'semuaFasilitas' => Fasilitas::orderBy('nama_fasilitas')->get(),
+            'semuaStatus' => $kamar->pilihanStatus(),
         ];
     }
 }

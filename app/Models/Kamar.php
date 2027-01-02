@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Kamar extends Model
 {
@@ -39,6 +40,36 @@ class Kamar extends Model
     public function booking(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    /**
+     * Booking terakhir yang disetujui; yang lebih lama sudah menjadi sewa.
+     */
+    public function bookingDisetujui(): HasOne
+    {
+        return $this->hasOne(Booking::class)->ofMany(['id' => 'max'], fn (Builder $query) => $query->where('status', 'disetujui'));
+    }
+
+    /**
+     * Booking yang sedang memesan kamar ini.
+     */
+    public function bookingAktif(): ?Booking
+    {
+        return $this->status === 'dibooking' ? $this->bookingDisetujui : null;
+    }
+
+    /**
+     * Status yang boleh dipilih manual. "Terisi" diatur oleh sewa dan "dibooking" oleh booking.
+     *
+     * @return list<string>
+     */
+    public function pilihanStatus(): array
+    {
+        return match (true) {
+            $this->sewa()->where('status', 'aktif')->exists() => ['terisi'],
+            $this->bookingAktif() !== null => ['dibooking'],
+            default => ['kosong', 'maintenance'],
+        };
     }
 
     public function sewa(): HasMany

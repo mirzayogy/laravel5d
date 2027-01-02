@@ -4,23 +4,29 @@
 
 @section('content')
     @php
-        $barisAwal = ['jenis' => 'sewa', 'periode' => now()->format('Y-m'), 'jatuh_tempo' => now()->addDays(7)->toDateString()];
+        $mulai = $booking?->tanggal_masuk_rencana ?? now();
+        $barisAwal = ['jenis' => 'sewa', 'periode' => $mulai->format('Y-m'), 'jatuh_tempo' => $mulai->copy()->addDays(7)->toDateString()];
         $semuaBaris = old('tagihan', [$barisAwal]);
     @endphp
+    @if ($booking)
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-calendar-check me-1"></i> Sewa dari booking {{ $booking->calonPenghuni->name }} dengan DP @rupiah($booking->dp). DP tidak otomatis mengurangi tagihan.
+        </div>
+    @endif
     <x-kartu-form :action="route('sewa.store')" :kembali="route('sewa.index')">
         <div class="row">
             <div class="col-md-6">
-                <x-select name="penghuni_id" label="Penghuni" :pilihan="$semuaPenghuni->mapWithKeys(fn ($p) => [$p->id => $p->user->name.' - '.$p->nik])" />
+                <x-select name="penghuni_id" label="Penghuni" :value="$booking?->calonPenghuni->penghuni?->id" :pilihan="$semuaPenghuni->mapWithKeys(fn ($p) => [$p->id => $p->user->name.' - '.$p->nik])" />
             </div>
             <div class="col-md-6">
-                <x-select name="kamar_id" label="Kamar (hanya yang kosong)" :pilihan="$semuaKamar->mapWithKeys(fn ($k) => [$k->id => $k->kos->nama_kos.' - '.$k->nomor_kamar.' ('.$k->tipeKamar->nama_tipe.')'])" />
+                <x-select name="kamar_id" label="Kamar (hanya yang kosong)" :value="$booking?->kamar_id" :pilihan="$semuaKamar->mapWithKeys(fn ($k) => [$k->id => $k->kos->nama_kos.' - '.$k->nomor_kamar.' ('.$k->tipeKamar->nama_tipe.')'])" />
             </div>
         </div>
         <div class="row">
             <div class="col-md-4">
                 <x-select name="periode" label="Periode Sewa" value="bulanan" :pilihan="collect(App\Models\Sewa::PERIODE)->mapWithKeys(fn ($p) => [$p => ucfirst($p)])" />
             </div>
-            <div class="col-md-4"><x-input name="tanggal_mulai" type="date" label="Tanggal Mulai" :value="now()->toDateString()" /></div>
+            <div class="col-md-4"><x-input name="tanggal_mulai" type="date" label="Tanggal Mulai" :value="$mulai->toDateString()" /></div>
             <div class="col-md-4"><x-input name="tanggal_selesai" type="date" label="Tanggal Selesai (opsional)" /></div>
         </div>
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -105,6 +111,7 @@
         daftar.addEventListener('input', hitungTotal);
         kamar.addEventListener('change', () => tampilkanHarga(true));
         periode.addEventListener('change', () => tampilkanHarga(true));
-        tampilkanHarga(false);
+        // Isi jumlah dari harga kamar bila kamar sudah terpilih dari booking
+        tampilkanHarga(@json($booking && ! old('_token')));
     </script>
 @endpush

@@ -18,6 +18,6 @@ class DatabaseSeeder extends Seeder
         User::factory()->create(['name' => 'Budi Pemilik', 'email' => 'pemilik@kos.test', 'role' => 'pemilik']);
         User::factory()->create(['name' => 'Sari Pengelola', 'email' => 'pengelola@kos.test', 'role' => 'pengelola']);
 
-        $this->call([KosSeeder::class, SewaSeeder::class]);
+        $this->call([KosSeeder::class, SewaSeeder::class, BookingSeeder::class]);
     }
 }

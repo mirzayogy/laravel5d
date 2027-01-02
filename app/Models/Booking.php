@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use Database\Factories\BookingFactory;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Booking extends Model
 {
+    /** @use HasFactory<BookingFactory> */
+    use HasFactory;
+
     protected $table = 'booking';
 
     protected $guarded = [];
@@ -32,5 +38,28 @@ class Booking extends Model
     public function calonPenghuni(): BelongsTo
     {
         return $this->belongsTo(User::class, 'calon_penghuni_id');
+    }
+
+    /**
+     * Penghuni hanya melihat bookingnya sendiri, staf melihat booking di kosnya.
+     */
+    public function scopeUntuk(Builder $query, User $user): void
+    {
+        $user->role === 'penghuni'
+            ? $query->where('calon_penghuni_id', $user->id)
+            : $query->whereHas('kamar', fn (Builder $q) => $q->untuk($user));
+    }
+
+    /**
+     * Sudah disetujui dan kamarnya masih dipesankan, jadi belum menjadi sewa.
+     */
+    public function aktif(): bool
+    {
+        return $this->status === 'disetujui' && $this->is($this->kamar->bookingAktif());
+    }
+
+    public function bisaDibatalkan(): bool
+    {
+        return $this->status === 'pending' || $this->aktif();
     }
 }

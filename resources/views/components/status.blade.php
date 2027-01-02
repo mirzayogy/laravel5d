@@ -2,9 +2,9 @@
 
 @php
     $warna = match ($nilai) {
-        'kosong', 'lunas', 'valid', 'aktif' => 'success',
+        'kosong', 'lunas', 'valid', 'aktif', 'disetujui' => 'success',
         'terisi', 'pemilik' => 'primary',
-        'dibooking', 'menunggu', 'sebagian', 'belum_bayar' => 'warning',
+        'dibooking', 'menunggu', 'pending', 'sebagian', 'belum_bayar' => 'warning',
         'terlambat', 'ditolak', 'diputus' => 'danger',
         'pengelola' => 'info',
         default => 'secondary',

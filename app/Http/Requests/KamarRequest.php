@@ -23,11 +23,6 @@ class KamarRequest extends FormRequest
     {
         $kamar = $this->route('kamar');
 
-        // Status "terisi" diatur oleh transaksi sewa, bukan dipilih manual
-        $status = $kamar?->sewa()->where('status', 'aktif')->exists()
-            ? ['terisi']
-            : array_diff(Kamar::STATUS, ['terisi']);
-
         return [
             'tipe_kamar_id' => ['required', Rule::in(TipeKamar::untuk($this->user())->pluck('id'))],
             'nomor_kamar' => [
@@ -37,7 +32,7 @@ class KamarRequest extends FormRequest
                     ->ignore($kamar),
             ],
             'lantai' => ['required', 'integer', 'min:1', 'max:50'],
-            'status' => ['required', Rule::in($status)],
+            'status' => ['required', Rule::in(($kamar ?? new Kamar)->pilihanStatus())],
             'fasilitas' => ['array'],
             'fasilitas.*' => ['exists:fasilitas,id'],
         ];

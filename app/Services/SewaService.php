@@ -24,7 +24,10 @@ class SewaService
             // Kunci baris kamar agar dua sewa tidak mengambil kamar yang sama bersamaan
             $kamar = Kamar::with('tipeKamar')->lockForUpdate()->findOrFail($data['kamar_id']);
 
-            if ($kamar->status !== 'kosong') {
+            // Kamar yang dibooking hanya boleh disewa oleh pemesannya
+            $pemesan = $kamar->bookingAktif()?->calonPenghuni->penghuni;
+
+            if ($kamar->status !== 'kosong' && $pemesan?->id !== (int) $data['penghuni_id']) {
                 throw ValidationException::withMessages(['kamar_id' => 'Kamar ini sudah tidak kosong.']);
             }
 

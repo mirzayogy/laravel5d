@@ -18,6 +18,7 @@
                 <x-menu rute="penghuni.index" aktif="penghuni.*" ikon="bi-people">Penghuni</x-menu>
 
                 <li class="nav-header">TRANSAKSI</li>
+                <x-menu rute="booking.index" ikon="bi-calendar-check">Booking</x-menu>
                 <x-menu rute="sewa.index" aktif="sewa.*" ikon="bi-receipt">Sewa dan Tagihan</x-menu>
 
                 <li class="nav-header">LAPORAN</li>
@@ -27,6 +28,7 @@
 
                 @if (auth()->user()->role === 'penghuni')
                 <x-menu rute="tagihan-saya" ikon="bi-receipt">Tagihan Saya</x-menu>
+                <x-menu rute="booking.index" aktif="booking.*" ikon="bi-calendar-check">Booking Kamar</x-menu>
                 @endif
 
                 @if (auth()->user()->role === 'pemilik')

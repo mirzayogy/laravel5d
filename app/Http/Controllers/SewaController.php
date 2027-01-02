@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\Kamar;
 use App\Models\Penghuni;
 use App\Models\Sewa;
 use App\Models\Tagihan;
+use App\Models\User;
 use App\Services\SewaService;
 use App\Services\TagihanService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -41,16 +44,23 @@ class SewaController extends Controller
 
     public function create(Request $request): View
     {
+        // Dari tombol "Buat Sewa" pada booking yang sudah disetujui
+        $booking = Booking::untuk($request->user())->find($request->integer('booking'));
+        $booking = $booking?->aktif() ? $booking : null;
+
         return view('sewa.create', [
-            'semuaPenghuni' => Penghuni::untuk($request->user())->with('user')->get()->sortBy('user.name'),
-            'semuaKamar' => Kamar::untuk($request->user())->with('kos', 'tipeKamar')->where('status', 'kosong')->orderBy('kos_id')->orderBy('nomor_kamar')->get(),
+            'booking' => $booking,
+            'semuaPenghuni' => $this->calonPenyewa($request->user())->with('user')->get()->sortBy('user.name'),
+            'semuaKamar' => Kamar::untuk($request->user())->with('kos', 'tipeKamar')
+                ->where(fn (Builder $q) => $q->where('status', 'kosong')->orWhere('id', $booking?->kamar_id))
+                ->orderBy('kos_id')->orderBy('nomor_kamar')->get(),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'penghuni_id' => ['required', Rule::in(Penghuni::untuk($request->user())->pluck('id'))],
+            'penghuni_id' => ['required', Rule::in($this->calonPenyewa($request->user())->pluck('id'))],
             'kamar_id' => ['required', Rule::in(Kamar::untuk($request->user())->pluck('id'))],
             'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['nullable', 'date', 'after:tanggal_mulai'],
@@ -92,6 +102,19 @@ class SewaController extends Controller
         $this->sewaService->akhiri($sewa, $data['status']);
 
         return back()->with('success', 'Sewa berakhir dan kamar kembali kosong.');
+    }
+
+    /**
+     * Penghuni yang boleh dipilih: yang terlihat oleh staf, ditambah pemesan kamar di kosnya.
+     *
+     * @return Builder<Penghuni>
+     */
+    private function calonPenyewa(User $user): Builder
+    {
+        return Penghuni::whereIn('id', Penghuni::untuk($user)->select('id'))
+            ->orWhereHas('user.booking', fn (Builder $q) => $q->untuk($user)
+                ->where('status', 'disetujui')
+                ->whereHas('kamar', fn (Builder $k) => $k->where('status', 'dibooking')));
     }
 
     /**
