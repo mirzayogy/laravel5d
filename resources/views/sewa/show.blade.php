@@ -55,7 +55,7 @@
                             <td>{{ $tagihan->jatuh_tempo->format('d-m-Y') }}</td>
                             <td class="text-end">@rupiah($tagihan->jumlah)</td>
                             <td><x-status :nilai="$tagihan->status" /></td>
-                            <td><x-daftar-pembayaran :tagihan="$tagihan" /></td>
+                            <td class="text-wrap"><x-daftar-pembayaran :tagihan="$tagihan" /></td>
                             <td>
                                 @if ($tagihan->sisaBisaDibayar() > 0)
                                     <x-modal-bayar :tagihan="$tagihan" />
