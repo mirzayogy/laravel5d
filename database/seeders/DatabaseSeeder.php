@@ -21,5 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call(PraktikumSeeder::class);
         $this->call(BimbinganSeeder::class);
         $this->call(DataSeeder::class);
+        $this->call(AktifSeeder::class);
+        $this->call(KodeBayarSeeder::class);
     }
 }

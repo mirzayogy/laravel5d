@@ -13,7 +13,8 @@
             @error('username') <div class="alert alert-danger">{{ $message }}</div> @enderror
             <form method="POST" action="{{ route('login') }}">
                 @csrf
-                <label for="username">NPM (mahasiswa), nama (dosen), atau email (admin)</label>
+                <label for="username" class="d-block fw-semibold">Username</label>
+                <small class="text-muted d-block mb-2">Mahasiswa: NPM. Dosen: nama. Admin: email.</small>
                 <input id="username" name="username" value="{{ old('username') }}" class="form-control mb-3" required autofocus>
                 <label for="password">Password</label>
                 <input id="password" type="password" name="password" class="form-control mb-4" required>

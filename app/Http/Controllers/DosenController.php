@@ -37,9 +37,14 @@ class DosenController extends Controller
         return redirect()->route('dosen.index')->with('success', 'Data dosen tersimpan.');
     }
 
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        return view('dosen.index', ['semua_dosen' => Dosen::with('user')->orderBy('nidn')->get()]);
+        $semua_dosen = Dosen::with('user')
+            ->when($request->query('q'), fn ($s, $q) => $s->where(fn ($w) => $w->where('nidn', 'like', "%$q%")->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%$q%"))))
+            ->when($request->query('prodi'), fn ($s, $id) => $s->where('prodi_id', $id))
+            ->orderBy('nidn')->paginate(20)->withQueryString();
+
+        return view('dosen.index', compact('semua_dosen'));
     }
 
     public function create()

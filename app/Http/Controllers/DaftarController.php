@@ -21,11 +21,10 @@ class DaftarController extends Controller
             'nim' => ['required', 'max:20', 'unique:mahasiswa,nim'],
             'jenis_kelamin' => ['required', 'in:L,P'],
             'prodi_id' => ['required', 'exists:prodi,id'],
-            'password' => ['required', 'min:6', 'confirmed'],
         ]);
 
         $user = DB::transaction(function () use ($data) {
-            $user = User::create(['name' => $data['name'], 'email' => $data['email'], 'password' => $data['password'], 'role' => 'mahasiswa']);
+            $user = User::create(['name' => $data['name'], 'email' => $data['email'], 'password' => \Illuminate\Support\Str::random(20), 'role' => 'mahasiswa']);
             Mahasiswa::create(['user_id' => $user->id, 'nim' => $data['nim'], 'jenis_kelamin' => $data['jenis_kelamin'], 'prodi_id' => $data['prodi_id']]);
 
             return $user;
@@ -34,6 +33,6 @@ class DaftarController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard');
+        return redirect()->route('profil')->with('success', 'Akun dibuat. Catat kode pembayaranmu, itu password untuk login.');
     }
 }

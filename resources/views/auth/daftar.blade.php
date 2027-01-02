@@ -20,8 +20,6 @@
                 <option value="L">Laki-laki</option>
                 <option value="P" @selected(old('jenis_kelamin') === 'P')>Perempuan</option>
             </select>
-            <input type="password" name="password" class="form-control mb-2" placeholder="Password (minimal 6)" required>
-            <input type="password" name="password_confirmation" class="form-control mb-3" placeholder="Ulangi password" required>
             <button class="btn btn-primary w-100">Buat akun</button>
         </form>
         <p class="text-center mt-3 mb-0">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>

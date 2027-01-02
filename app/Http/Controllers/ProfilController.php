@@ -79,7 +79,7 @@ class ProfilController extends Controller
     {
         $data = $request->validate([
             'password_lama' => ['required', 'current_password'],
-            'password' => ['required', 'min:6', 'confirmed'],
+            'password' => ['required', 'min:6', 'confirmed', 'different:password_lama'],
         ]);
         $request->user()->forceFill(['password' => $data['password']])->save();
 

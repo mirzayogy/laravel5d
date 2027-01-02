@@ -6,7 +6,7 @@
     $kartu = [];
     $dekat = null;
     if ($u->role === 'admin') {
-        $kartu = ['Dosen' => \App\Models\Dosen::count(), 'Mahasiswa' => \App\Models\Mahasiswa::count()];
+        $kartu = [];
         [$pesan, $tombol, $rute] = ['Kelola data dosen, mahasiswa, dan pembimbingnya.', 'Kelola mahasiswa', 'mahasiswa.index'];
     } elseif ($u->role === 'dosen') {
         $q = \App\Models\Booking::whereHas('jadwal', fn ($j) => $j->whereIn('dosen_id', \App\Models\Dosen::where('user_id', $u->id)->pluck('id')))->get();
@@ -46,4 +46,7 @@
         <div class="angka">{{ $nilai }}</div>{{ $judul }}
     </div></div></div>
 @endforeach
+@if ($u->role === 'admin')
+    @include('dashboard-admin')
+@endif
 @endsection

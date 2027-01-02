@@ -53,9 +53,17 @@ class MahasiswaController extends Controller
         return view('mahasiswa.form', ['mahasiswa' => $mahasiswa, 'semua_dosen' => Dosen::with('user')->get()]);
     }
 
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        return view('mahasiswa.index', ['semua_mahasiswa' => Mahasiswa::with('user', 'dosen.user')->orderBy('nim')->get()]);
+        $semua_mahasiswa = Mahasiswa::with('user', 'dosen.user')
+            ->when($request->query('q'), fn ($s, $q) => $s->where(fn ($w) => $w->where('nim', 'like', "%$q%")->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%$q%"))))
+            ->when($request->query('prodi'), fn ($s, $id) => $s->where('prodi_id', $id))
+            ->when($request->query('pembimbing') === 'sudah', fn ($s) => $s->whereNotNull('dosen_id'))
+            ->when($request->query('pembimbing') === 'belum', fn ($s) => $s->whereNull('dosen_id'))
+            ->orderBy('nim')->paginate(20)->withQueryString();
+        $prodi = \App\Models\Prodi::orderBy('nama_prodi')->get();
+
+        return view('mahasiswa.index', compact('semua_mahasiswa', 'prodi'));
     }
 
     public function create()

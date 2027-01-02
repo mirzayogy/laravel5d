@@ -11,7 +11,6 @@
         <input name="nim" class="form-control mb-2" placeholder="NPM" value="{{ old('nim', $mahasiswa->nim) }}">
         <input name="name" class="form-control mb-2" placeholder="Nama" value="{{ old('name', $mahasiswa->user?->name) }}">
         <input type="email" name="email" class="form-control mb-2" placeholder="Email" value="{{ old('email', $mahasiswa->user?->email) }}">
-        <input type="password" name="password" class="form-control mb-2" placeholder="Password (kosongkan jika tidak diubah)">
         <select name="dosen_id" class="form-select mb-2">
             <option value="">-- Pilih pembimbing --</option>
             @foreach ($semua_dosen as $d)

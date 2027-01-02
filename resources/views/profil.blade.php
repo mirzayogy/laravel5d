@@ -6,6 +6,9 @@
     @foreach ($errors->all() as $e) <div class="alert alert-danger py-1">{{ $e }}</div> @endforeach
     <div class="card mb-3"><div class="card-body">
         <h5>Profil Saya</h5>
+        @if (auth()->user()->role === 'mahasiswa')
+            <p>Kode pembayaran: <strong>{{ $data?->kode_bayar }}</strong></p>
+        @endif
         <form method="POST" action="{{ route('profil.simpan') }}" enctype="multipart/form-data">
             @csrf
             <div class="text-center mb-3">
