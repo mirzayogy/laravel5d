@@ -11,15 +11,13 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Akun contoh, semuanya memakai password "password".
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory()->create(['name' => 'Budi Pemilik', 'email' => 'pemilik@kos.test', 'role' => 'pemilik']);
+        User::factory()->create(['name' => 'Sari Pengelola', 'email' => 'pengelola@kos.test', 'role' => 'pengelola']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $this->call(KosSeeder::class);
     }
 }
