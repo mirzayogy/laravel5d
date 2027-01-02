@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Kos;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class KosController extends Controller
+{
+    /**
+     * @return array<string, mixed>
+     */
+    private function aturan(): array
+    {
+        return [
+            'pemilik_id' => ['required', Rule::exists('users', 'id')->where('role', 'pemilik')],
+            'nama_kos' => ['required', 'string', 'max:100'],
+            'alamat' => ['required', 'string', 'max:255'],
+            'kota' => ['required', 'string', 'max:50'],
+            'jenis' => ['required', Rule::in(Kos::JENIS)],
+            'peraturan' => ['nullable', 'string', 'max:2000'],
+            'no_rekening' => ['nullable', 'string', 'max:50'],
+        ];
+    }
+
+    public function index(): View
+    {
+        $semuaKos = Kos::with('pemilik')->withCount('kamar')->orderBy('nama_kos')->paginate(10);
+
+        return view('kos.index', compact('semuaKos'));
+    }
+
+    public function create(): View
+    {
+        return view('kos.create', $this->pilihan());
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        Kos::create($request->validate($this->aturan(), $this->pesan));
+
+        return redirect()->route('kos.index')->with('success', 'Kos berhasil ditambahkan.');
+    }
+
+    public function edit(Kos $kos): View
+    {
+        return view('kos.edit', [...$this->pilihan(), 'kos' => $kos]);
+    }
+
+    public function update(Request $request, Kos $kos): RedirectResponse
+    {
+        $kos->update($request->validate($this->aturan(), $this->pesan));
+
+        return redirect()->route('kos.index')->with('success', 'Kos berhasil diubah.');
+    }
+
+    public function destroy(Kos $kos): RedirectResponse
+    {
+        return $this->hapus($kos, 'kos.index', 'Kos');
+    }
+
+    /**
+     * Data pilihan untuk combobox dan checkbox pada form.
+     *
+     * @return array<string, mixed>
+     */
+    private function pilihan(): array
+    {
+        return ['semuaPemilik' => User::where('role', 'pemilik')->orderBy('name')->get()];
+    }
+}

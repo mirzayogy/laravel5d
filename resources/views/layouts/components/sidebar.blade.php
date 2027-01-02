@@ -1,0 +1,21 @@
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+        <a href="{{ route('dashboard') }}" class="brand-link">
+            <i class="bi bi-houses-fill fs-4"></i>
+            <span class="brand-text fw-light ms-2">Manajemen Kos</span>
+        </a>
+    </div>
+    <div class="sidebar-wrapper">
+        <nav class="mt-2" aria-label="Menu utama">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false">
+                <x-menu rute="dashboard" ikon="bi-speedometer">Dashboard</x-menu>
+
+                <li class="nav-header">DATA MASTER</li>
+                <x-menu rute="kos.index" aktif="kos.*" ikon="bi-houses">Kos</x-menu>
+                <x-menu rute="tipe-kamar.index" aktif="tipe-kamar.*" ikon="bi-tags">Tipe Kamar</x-menu>
+                <x-menu rute="kamar.index" aktif="kamar.*" ikon="bi-door-closed">Kamar</x-menu>
+                <x-menu rute="penghuni.index" aktif="penghuni.*" ikon="bi-people">Penghuni</x-menu>
+            </ul>
+        </nav>
+    </div>
+</aside>
