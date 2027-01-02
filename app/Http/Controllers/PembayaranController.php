@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PembayaranRequest;
 use App\Models\Pembayaran;
 use App\Models\Tagihan;
 use App\Services\TagihanService;
@@ -14,17 +15,9 @@ class PembayaranController extends Controller
 {
     public function __construct(private TagihanService $tagihanService) {}
 
-    public function store(Request $request, Tagihan $tagihan): RedirectResponse
+    public function store(PembayaranRequest $request, Tagihan $tagihan): RedirectResponse
     {
-        Gate::authorize('bayar', $tagihan);
-
-        $data = $request->validate([
-            'jumlah_bayar' => ['required', 'numeric', 'gt:0'],
-            'tanggal_bayar' => ['required', 'date'],
-            'metode' => ['required', Rule::in(Pembayaran::METODE)],
-        ], $this->pesan);
-
-        $this->tagihanService->bayar($tagihan, $data, $request->user());
+        $this->tagihanService->bayar($tagihan, $request->validated(), $request->user());
 
         return back()->with('success', $request->user()->isStaf() ? 'Pembayaran berhasil dicatat.' : 'Pembayaran terkirim dan menunggu verifikasi.');
     }
