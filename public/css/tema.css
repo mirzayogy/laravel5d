@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap');
+:root, [data-bs-theme="light"] {
+    --biru: #176B87; --biru-tua: #0e4255; --biru-sedang: #86B6F6; --biru-muda: #B4D4FF; --kertas: #EEF5FF;
+    --bs-body-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bs-link-color-rgb: 23, 107, 135; --bs-link-hover-color-rgb: 14, 66, 85;
+}
+body { font-family: var(--bs-body-font-family); background: linear-gradient(160deg, #EEF5FF 0%, #dbeaff 55%, #B4D4FF 100%) fixed !important; min-height: 100vh; }
+.app-wrapper, .app-main { background: transparent !important; }
+.app-main { padding: 1rem .5rem; }
+.app-header { background: rgba(255,255,255,.75) !important; backdrop-filter: blur(8px); border: 0; }
+.app-sidebar { background: linear-gradient(180deg, #176B87, #0e4255) !important; }
+.app-sidebar .brand-text { color: #fff; font-weight: 800; }
+.app-sidebar .nav-link { color: #EEF5FF !important; border-radius: 12px; margin: 2px 0; }
+.app-sidebar .nav-link:hover { background: rgba(255,255,255,.12) !important; }
+.app-sidebar .nav-link.aktif { background: #EEF5FF !important; color: #0e4255 !important; font-weight: 600; }
+.card { border: 0; border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(14,66,85,.45); }
+.card-body { padding: 1.4rem; }
+h4, h5 { font-weight: 800; color: var(--biru-tua); }
+.form-control, .form-select { border-radius: 10px; border-color: var(--biru-muda); background-color: #fff; padding: .6rem .85rem; }
+.form-control:focus, .form-select:focus { border-color: var(--biru); box-shadow: 0 0 0 .25rem rgba(134,182,246,.45); }
+.btn { border-radius: 10px; font-weight: 600; }
+.btn-primary, .btn-success { --bs-btn-bg: #176B87; --bs-btn-border-color: #176B87; --bs-btn-hover-bg: #0e4255; --bs-btn-hover-border-color: #0e4255; --bs-btn-active-bg: #0e4255; --bs-btn-active-border-color: #0e4255; }
+.btn-outline-primary, .btn-outline-success { --bs-btn-color: #176B87; --bs-btn-border-color: #176B87; --bs-btn-hover-bg: #176B87; --bs-btn-hover-border-color: #176B87; --bs-btn-active-bg: #176B87; }
+.table { --bs-table-bg: transparent; vertical-align: middle; }
+.table-bordered > :not(caption) > * > * { border-width: 0 0 1px; border-color: #e3eefc; }
+.table th { background: var(--kertas); color: var(--biru-tua); font-weight: 600; }
+.text-bg-info { background: var(--biru-muda) !important; color: var(--biru-tua) !important; }
+.alert-info { background: #fff; border: 0; border-left: 5px solid var(--biru); border-radius: 12px; color: var(--biru-tua); }
+.app-main .row > [class*="col-"]:only-child { margin-left: auto; margin-right: auto; }
+
+.sapa { background: linear-gradient(120deg, #176B87, #0e4255); color: #fff; border-radius: 22px; padding: 1.8rem; }
+.sapa h2 { font-weight: 800; margin: 0 0 .3rem; }
+.sapa .btn { background: #EEF5FF; color: #0e4255; margin-top: 1rem; }
+.angka { font-size: 2.6rem; font-weight: 800; color: var(--biru); line-height: 1.1; }
+/* tiket antrean */
+.tiket { display: flex; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(14,66,85,.45); }
+.tiket-nomor { background: var(--biru-muda); color: var(--biru-tua); padding: 1.2rem 1.8rem; text-align: center; border-right: 3px dashed #fff; }
+.tiket-nomor b { display: block; font-size: 3.4rem; line-height: 1; }
+.tiket-isi { padding: 1.2rem 1.5rem; align-self: center; }
+
+.login-page { display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.masuk { display: flex; flex-wrap: wrap; width: min(820px, 100%); background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(14,66,85,.6); }
+.masuk > div { flex: 1 1 320px; padding: 2.5rem; }
+.masuk-kiri { background: linear-gradient(150deg, #176B87, #0e4255); color: #EEF5FF; }
+.masuk-kiri h1 { font-weight: 800; font-size: 2rem; }
+.masuk-kiri .tiket { color: #0e4255; margin-top: 2rem; }
