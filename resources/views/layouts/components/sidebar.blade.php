@@ -17,9 +17,16 @@
                 <x-menu rute="kamar.index" aktif="kamar.*" ikon="bi-door-closed">Kamar</x-menu>
                 <x-menu rute="penghuni.index" aktif="penghuni.*" ikon="bi-people">Penghuni</x-menu>
 
+                <li class="nav-header">TRANSAKSI</li>
+                <x-menu rute="sewa.index" aktif="sewa.*" ikon="bi-receipt">Sewa dan Tagihan</x-menu>
+
                 <li class="nav-header">LAPORAN</li>
                 <x-menu rute="laporan.kamar" ikon="bi-file-earmark-pdf" target="_blank">Laporan Kamar</x-menu>
                 <x-menu rute="laporan.penghuni" ikon="bi-file-earmark-pdf" target="_blank">Laporan Penghuni</x-menu>
+                @endif
+
+                @if (auth()->user()->role === 'penghuni')
+                <x-menu rute="tagihan-saya" ikon="bi-receipt">Tagihan Saya</x-menu>
                 @endif
 
                 @if (auth()->user()->role === 'pemilik')

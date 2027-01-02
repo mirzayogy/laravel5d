@@ -45,4 +45,12 @@ class Tagihan extends Model
     {
         $query->whereHas('sewa', fn (Builder $q) => $q->untuk($user));
     }
+
+    /**
+     * Sisa tagihan setelah dikurangi pembayaran valid dan yang masih menunggu verifikasi.
+     */
+    public function sisaBisaDibayar(): float
+    {
+        return (float) $this->jumlah - (float) $this->pembayaran->where('status_verifikasi', '!=', 'ditolak')->sum('jumlah_bayar');
+    }
 }

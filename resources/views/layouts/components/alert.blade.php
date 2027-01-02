@@ -6,3 +6,9 @@
         </div>
     @endif
 @endforeach
+
+@foreach (['jumlah_bayar', 'tanggal_bayar', 'metode', 'bukti_bayar', 'status'] as $kolom)
+    @error($kolom)
+        <div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-triangle me-1"></i> {{ $message }}</div>
+    @enderror
+@endforeach

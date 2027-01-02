@@ -5,7 +5,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\KosController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PenghuniController;
+use App\Http\Controllers\SewaController;
+use App\Http\Controllers\TagihanSayaController;
 use App\Http\Controllers\TipeKamarController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -27,8 +30,18 @@ Route::middleware('auth')->group(function () {
         Route::resource('kamar', KamarController::class)->except('show')->parameters(['kamar' => 'kamar']);
         Route::resource('penghuni', PenghuniController::class)->except('show')->parameters(['penghuni' => 'penghuni']);
 
+        Route::resource('sewa', SewaController::class)->only('index', 'create', 'store', 'show')->parameters(['sewa' => 'sewa']);
+        Route::post('/sewa/{sewa}/tagihan', [SewaController::class, 'tambahTagihan'])->name('sewa.tagihan');
+        Route::patch('/sewa/{sewa}/akhiri', [SewaController::class, 'akhiri'])->name('sewa.akhiri');
+        Route::post('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
+        Route::patch('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
+
         Route::get('/laporan/kamar', [LaporanController::class, 'kamar'])->name('laporan.kamar');
         Route::get('/laporan/penghuni', [LaporanController::class, 'penghuni'])->name('laporan.penghuni');
+    });
+
+    Route::middleware('role:penghuni')->group(function () {
+        Route::get('/tagihan-saya', TagihanSayaController::class)->name('tagihan-saya');
     });
 
     Route::middleware('role:pemilik')->group(function () {

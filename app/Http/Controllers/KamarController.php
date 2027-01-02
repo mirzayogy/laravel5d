@@ -20,6 +20,11 @@ class KamarController extends Controller
      */
     private function aturan(Request $request, ?Kamar $kamar = null): array
     {
+        // Status "terisi" diatur oleh transaksi sewa, bukan dipilih manual
+        $status = $kamar?->sewa()->where('status', 'aktif')->exists()
+            ? ['terisi']
+            : array_diff(Kamar::STATUS, ['terisi']);
+
         return [
             'tipe_kamar_id' => ['required', Rule::in(TipeKamar::untuk($request->user())->pluck('id'))],
             'nomor_kamar' => [
@@ -29,7 +34,7 @@ class KamarController extends Controller
                     ->ignore($kamar),
             ],
             'lantai' => ['required', 'integer', 'min:1', 'max:50'],
-            'status' => ['required', Rule::in(Kamar::STATUS)],
+            'status' => ['required', Rule::in($status)],
             'fasilitas' => ['array'],
             'fasilitas.*' => ['exists:fasilitas,id'],
         ];
