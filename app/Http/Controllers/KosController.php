@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -50,11 +51,15 @@ class KosController extends Controller
 
     public function edit(Kos $kos): View
     {
+        Gate::authorize('update', $kos);
+
         return view('kos.edit', [...$this->pilihan(), 'kos' => $kos]);
     }
 
     public function update(Request $request, Kos $kos): RedirectResponse
     {
+        Gate::authorize('update', $kos);
+
         $kos->update($request->validate($this->aturan(), $this->pesan));
 
         return redirect()->route('kos.index')->with('success', 'Kos berhasil diubah.');
@@ -62,6 +67,8 @@ class KosController extends Controller
 
     public function destroy(Kos $kos): RedirectResponse
     {
+        Gate::authorize('delete', $kos);
+
         return $this->hapus($kos, 'kos.index', 'Kos');
     }
 

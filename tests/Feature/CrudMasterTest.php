@@ -46,7 +46,8 @@ class CrudMasterTest extends TestCase
         $this->put("/kos/{$kos->id}", [...$data, 'nama_kos' => 'Kos Anggrek'])->assertRedirect('/kos');
         $this->assertDatabaseHas('kos', ['nama_kos' => 'Kos Anggrek']);
 
-        $this->delete("/kos/{$kos->id}")->assertSessionHas('success');
+        $this->delete("/kos/{$kos->id}")->assertForbidden();
+        $this->actingAs($pemilik)->delete("/kos/{$kos->id}")->assertSessionHas('success');
         $this->assertDatabaseEmpty('kos');
     }
 
@@ -54,7 +55,7 @@ class CrudMasterTest extends TestCase
     {
         $kamar = Kamar::factory()->create();
 
-        $this->delete("/kos/{$kamar->kos_id}")->assertSessionHas('error');
+        $this->actingAs($kamar->kos->pemilik)->delete("/kos/{$kamar->kos_id}")->assertSessionHas('error');
 
         $this->assertDatabaseHas('kos', ['id' => $kamar->kos_id]);
     }

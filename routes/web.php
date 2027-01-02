@@ -24,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::post('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
+
     Route::middleware('role:pemilik,pengelola')->group(function () {
         Route::resource('kos', KosController::class)->except('show')->parameters(['kos' => 'kos']);
         Route::resource('tipe-kamar', TipeKamarController::class)->except('show')->parameters(['tipe-kamar' => 'tipeKamar']);
@@ -33,7 +35,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('sewa', SewaController::class)->only('index', 'create', 'store', 'show')->parameters(['sewa' => 'sewa']);
         Route::post('/sewa/{sewa}/tagihan', [SewaController::class, 'tambahTagihan'])->name('sewa.tagihan');
         Route::patch('/sewa/{sewa}/akhiri', [SewaController::class, 'akhiri'])->name('sewa.akhiri');
-        Route::post('/tagihan/{tagihan}/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
         Route::patch('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
 
         Route::get('/laporan/kamar', [LaporanController::class, 'kamar'])->name('laporan.kamar');

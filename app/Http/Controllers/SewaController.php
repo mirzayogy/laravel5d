@@ -10,6 +10,7 @@ use App\Services\SewaService;
 use App\Services\TagihanService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -66,6 +67,8 @@ class SewaController extends Controller
 
     public function show(Sewa $sewa): View
     {
+        Gate::authorize('view', $sewa);
+
         $sewa->load('penghuni.user', 'kamar.kos', 'kamar.tipeKamar', 'tagihan.pembayaran');
 
         return view('sewa.show', compact('sewa'));
@@ -73,6 +76,8 @@ class SewaController extends Controller
 
     public function tambahTagihan(Request $request, Sewa $sewa): RedirectResponse
     {
+        Gate::authorize('update', $sewa);
+
         $this->tagihanService->tambah($sewa, $request->validate($this->aturanTagihan(), $this->pesan));
 
         return back()->with('success', 'Tagihan berhasil ditambahkan.');
@@ -80,6 +85,8 @@ class SewaController extends Controller
 
     public function akhiri(Request $request, Sewa $sewa): RedirectResponse
     {
+        Gate::authorize('update', $sewa);
+
         $data = $request->validate(['status' => ['required', Rule::in(['selesai', 'diputus'])]], $this->pesan);
 
         $this->sewaService->akhiri($sewa, $data['status']);

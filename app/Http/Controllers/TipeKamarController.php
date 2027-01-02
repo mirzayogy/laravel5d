@@ -7,6 +7,7 @@ use App\Models\TipeKamar;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -51,11 +52,15 @@ class TipeKamarController extends Controller
 
     public function edit(TipeKamar $tipeKamar): View
     {
+        Gate::authorize('update', $tipeKamar);
+
         return view('tipe-kamar.edit', [...$this->pilihan(), 'tipeKamar' => $tipeKamar]);
     }
 
     public function update(Request $request, TipeKamar $tipeKamar): RedirectResponse
     {
+        Gate::authorize('update', $tipeKamar);
+
         // Kos tidak boleh pindah bila tipe ini sudah dipakai kamar, agar kamar tetap berada di kos yang sama
         if ($request->integer('kos_id') !== $tipeKamar->kos_id && $tipeKamar->kamar()->exists()) {
             return back()->withInput()->withErrors(['kos_id' => 'Kos tidak dapat diganti karena tipe ini sudah dipakai kamar.']);
@@ -68,6 +73,8 @@ class TipeKamarController extends Controller
 
     public function destroy(TipeKamar $tipeKamar): RedirectResponse
     {
+        Gate::authorize('delete', $tipeKamar);
+
         return $this->hapus($tipeKamar, 'tipe-kamar.index', 'Tipe kamar');
     }
 

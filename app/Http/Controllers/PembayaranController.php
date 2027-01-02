@@ -7,6 +7,7 @@ use App\Models\Tagihan;
 use App\Services\TagihanService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class PembayaranController extends Controller
@@ -15,6 +16,8 @@ class PembayaranController extends Controller
 
     public function store(Request $request, Tagihan $tagihan): RedirectResponse
     {
+        Gate::authorize('bayar', $tagihan);
+
         $data = $request->validate([
             'jumlah_bayar' => ['required', 'numeric', 'gt:0'],
             'tanggal_bayar' => ['required', 'date'],
@@ -28,6 +31,8 @@ class PembayaranController extends Controller
 
     public function verifikasi(Request $request, Pembayaran $pembayaran): RedirectResponse
     {
+        Gate::authorize('verifikasi', $pembayaran);
+
         $data = $request->validate(['status' => ['required', Rule::in(['valid', 'ditolak'])]], $this->pesan);
 
         $this->tagihanService->verifikasi($pembayaran, $data['status'], $request->user());

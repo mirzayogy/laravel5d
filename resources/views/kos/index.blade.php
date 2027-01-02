@@ -13,7 +13,7 @@
                 <td>{{ ucfirst($kos->jenis) }}</td>
                 <td>{{ $kos->kamar_count }}</td>
                 <td class="text-end">
-                    <x-aksi rute="kos" :data="$kos" :nama="$kos->nama_kos" />
+                    <x-aksi rute="kos" :data="$kos" :nama="$kos->nama_kos" :hapus="auth()->user()->can('delete', $kos)" />
                 </td>
             </tr>
         @endforeach

@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -61,11 +62,15 @@ class KamarController extends Controller
 
     public function edit(Kamar $kamar): View
     {
+        Gate::authorize('update', $kamar);
+
         return view('kamar.edit', [...$this->pilihan(), 'kamar' => $kamar]);
     }
 
     public function update(Request $request, Kamar $kamar): RedirectResponse
     {
+        Gate::authorize('update', $kamar);
+
         $this->simpan($kamar, $request->validate($this->aturan($request, $kamar), $this->pesan));
 
         return redirect()->route('kamar.index')->with('success', 'Kamar berhasil diubah.');
@@ -73,6 +78,8 @@ class KamarController extends Controller
 
     public function destroy(Kamar $kamar): RedirectResponse
     {
+        Gate::authorize('delete', $kamar);
+
         return $this->hapus($kamar, 'kamar.index', 'Kamar');
     }
 

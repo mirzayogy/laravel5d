@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -59,11 +60,15 @@ class PenghuniController extends Controller
 
     public function edit(Penghuni $penghuni): View
     {
+        Gate::authorize('update', $penghuni);
+
         return view('penghuni.edit', compact('penghuni'));
     }
 
     public function update(Request $request, Penghuni $penghuni): RedirectResponse
     {
+        Gate::authorize('update', $penghuni);
+
         $data = $request->validate($this->aturan($penghuni), $this->pesan, ['name' => 'nama']);
 
         DB::transaction(function () use ($data, $penghuni) {
@@ -77,6 +82,8 @@ class PenghuniController extends Controller
 
     public function destroy(Penghuni $penghuni): RedirectResponse
     {
+        Gate::authorize('delete', $penghuni);
+
         return $this->hapus($penghuni, 'penghuni.index', 'Penghuni');
     }
 }

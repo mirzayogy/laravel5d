@@ -3,7 +3,7 @@
 @section('judul', 'Tagihan Saya')
 
 @section('content')
-    <x-tabel judul="Daftar Tagihan" :data="$semuaTagihan" :kolom="['Kode', 'Kamar', 'Jenis', 'Periode', 'Jatuh Tempo', 'Jumlah', 'Status', 'Pembayaran']">
+    <x-tabel judul="Daftar Tagihan" :data="$semuaTagihan" :kolom="['Kode', 'Kamar', 'Jenis', 'Periode', 'Jatuh Tempo', 'Jumlah', 'Status', 'Pembayaran', 'Opsi']">
         @foreach ($semuaTagihan as $tagihan)
             <tr>
                 <td>{{ $semuaTagihan->firstItem() + $loop->index }}</td>
@@ -15,6 +15,11 @@
                 <td class="text-end">@rupiah($tagihan->jumlah)</td>
                 <td><x-status :nilai="$tagihan->status" /></td>
                 <td><x-daftar-pembayaran :tagihan="$tagihan" /></td>
+                <td>
+                    @if ($tagihan->sisaBisaDibayar() > 0)
+                        <x-modal-bayar :tagihan="$tagihan" />
+                    @endif
+                </td>
             </tr>
         @endforeach
     </x-tabel>
